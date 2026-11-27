@@ -174,7 +174,7 @@ h1 em, h2 em, h3 em { font-family:var(--serif); font-style:italic; font-weight:4
 
 .section-head { display:flex; justify-content:space-between; align-items:flex-end; gap:1.5rem; padding-bottom:1.5rem; border-bottom:1px solid var(--line-strong); flex-wrap:wrap; }
 /* one display voice below the cover: same serif as .proof-intro h2 */
-.section-head h2,.kbd-header-row h2,.skills-copy h2,.skills-copy h1,.foot-display,.essay-block h3 { font-family:var(--serif); font-weight:400; letter-spacing:-.045em; line-height:1; }
+.section-head h2,.section-head h1,.kbd-header-row h2,.skills-copy h2,.skills-copy h1,.foot-display,.essay-block h3 { font-family:var(--serif); font-weight:400; letter-spacing:-.045em; line-height:1; }
 .section-head h2 { font-size:clamp(2.9rem, 5.6vw, 5.4rem); }
 
 
@@ -1284,7 +1284,8 @@ h1 em, h2 em, h3 em { font-family:var(--serif); font-style:italic; font-weight:4
 
 .blog,.article,.writing { padding-block:clamp(3rem,6vw,5rem); }
 .blog { min-height:66vh; }
-.blog h1,.article-head h1 { font-weight:700; letter-spacing:-.055em; font-size:clamp(2.5rem,5.5vw,5rem); line-height:1; }
+.blog h1 { font-size:clamp(2.9rem, 5.6vw, 5.4rem); }
+.article-head h1 { font-weight:700; letter-spacing:-.055em; font-size:clamp(2.5rem,5.5vw,5rem); line-height:1; }
 .blog-intro { color:var(--dim); max-width:54ch; margin-top:1.2rem; font-size:1.05rem; }
 .writefreely-ledger { margin-top:2rem; max-width:44rem; }
 .wf-note { margin-top:1rem; font-size:.9rem; color:var(--dim); }
