@@ -560,3 +560,9 @@ summary.trace-row:hover .trace-name { text-decoration:none; }
   .trace-body { padding-left:calc(var(--depth,0) * .9rem + 1.1em); }
   .trace-head .trace-text { display:none; }
 }
+
+/* Guided replay */
+.trace-playhead { left:0; transition:transform .6s ease-out, opacity .2s ease-out; }
+.trace .is-current > summary,.trace .trace-event.is-current > .trace-row { background:color-mix(in srgb, var(--ink) 5%, transparent); box-shadow:inset 2px 0 0 var(--danger); }
+.trace-span,.trace-event { scroll-margin-top:6rem; }
+@media (prefers-reduced-motion:reduce) { .trace-playhead { transition:none; } }

@@ -469,37 +469,80 @@
   window.addEventListener('hashchange', openSpanFromHash);
   openSpanFromHash();
 
-  // Replay: a playhead sweeps the month axis and opens each span as it starts, like a trace viewer streaming a run.
+  // Replay: a guided tour. Each step opens one span, brings it into view and moves the playhead to its date.
+  // Any scroll, key or tap from the visitor stops the tour; reduced motion just opens everything.
   function initTraceReplay() {
     const btn = document.querySelector('[data-trace-replay]');
     const trace = btn && btn.closest('.trace');
     if (!trace) return;
+    const label = btn.textContent;
     const track = trace.querySelector('.trace-head .trace-track');
     const head = document.createElement('i');
     head.className = 'trace-playhead';
     trace.appendChild(head);
-    const spans = [...trace.querySelectorAll('details.trace-span')].map(d => {
-      const bar = d.querySelector(':scope > summary .trace-bar');
-      return { d, at: bar ? parseFloat(bar.style.getPropertyValue('--start')) : null };
-    }).filter(s => s.at !== null);
-    let raf = 0;
+    const steps = [...trace.querySelectorAll('.trace-span, .trace-event')].map(el => {
+      const bar = el.querySelector(':scope > summary .trace-bar, :scope > .trace-row .trace-tick');
+      const hasFigure = !!el.querySelector(':scope > .trace-body > figure');
+      const ms = el.classList.contains('is-job') || el.classList.contains('trace-event') ? 1700 : hasFigure ? 2600 : 1300;
+      return { el, at: bar ? parseFloat(bar.style.getPropertyValue('--start')) : null, ms };
+    });
+    const finish = trace.querySelector('.trace-finish');
+    let timer = 0, running = false;
+
+    const bringIntoView = el => {
+      const top = el.getBoundingClientRect().top + scrollY - innerHeight * 0.22;
+      scrollTo({ top, behavior: 'smooth' });
+    };
+    const movePlayhead = pct => {
+      const tr = track.getBoundingClientRect(), base = trace.getBoundingClientRect();
+      head.style.transform = `translateX(${tr.left - base.left + tr.width * pct / 100}px)`;
+    };
+    const stop = () => {
+      if (!running) return;
+      running = false;
+      clearTimeout(timer);
+      trace.classList.remove('is-replaying');
+      trace.querySelectorAll('.is-current').forEach(e => e.classList.remove('is-current'));
+      btn.textContent = label;
+      btn.setAttribute('aria-pressed', 'false');
+      ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(t => removeEventListener(t, onUser, true));
+    };
+    const onUser = e => { if (e.target === btn) return; stop(); };
+
+    const run = i => {
+      if (!running) return;
+      const prev = steps[i - 1];
+      if (prev) {
+        prev.el.classList.remove('is-current');
+        // Close the moment we just read so the page doesn't balloon; chapters stay open.
+        if (prev.el.matches('details:not(.is-job)')) prev.el.open = false;
+      }
+      if (i >= steps.length) {
+        if (finish) bringIntoView(finish);
+        movePlayhead(100);
+        timer = setTimeout(stop, 1200);
+        return;
+      }
+      const step = steps[i];
+      for (let d = step.el; d; d = d.parentElement && d.parentElement.closest('details')) if (d.tagName === 'DETAILS') d.open = true;
+      step.el.classList.add('is-current');
+      if (step.at !== null) movePlayhead(step.at);
+      bringIntoView(step.el);
+      timer = setTimeout(() => run(i + 1), step.ms);
+    };
+
     btn.hidden = false;
     btn.addEventListener('click', () => {
-      cancelAnimationFrame(raf);
+      if (running) { stop(); return; }
+      if (REDUCED_MOTION) { trace.querySelectorAll('details.trace-span').forEach(d => { d.open = true; }); return; }
       trace.querySelectorAll('details.trace-span').forEach(d => { d.open = false; });
-      const openUpTo = pct => spans.forEach(s => { if (s.at <= pct) s.d.open = true; });
-      if (REDUCED_MOTION) { openUpTo(100); return; }
-      const t0 = performance.now(), DUR = 8000;
+      running = true;
+      btn.textContent = '■ Stop';
+      btn.setAttribute('aria-pressed', 'true');
       trace.classList.add('is-replaying');
-      const frame = now => {
-        const pct = Math.min(100, (now - t0) / DUR * 100);
-        const tr = track.getBoundingClientRect(), base = trace.getBoundingClientRect();
-        head.style.left = (tr.left - base.left + tr.width * pct / 100) + 'px';
-        openUpTo(pct);
-        if (pct < 100) raf = requestAnimationFrame(frame);
-        else trace.classList.remove('is-replaying');
-      };
-      raf = requestAnimationFrame(frame);
+      movePlayhead(0);
+      ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, onUser, { capture: true, passive: true }));
+      run(0);
     });
   }
   initTraceReplay();
