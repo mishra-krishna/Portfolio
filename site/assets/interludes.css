@@ -35,3 +35,29 @@
   .interlude-calls { height:auto; }
   .calls-pin { position:static; min-height:0; }
 }
+
+/* Two acts. Act I (the work) sits on the page ground; Act II (the person) on one continuous second tone. */
+.trace-section,.skills-section { background:var(--bg) !important; }
+.act-two { background:var(--bg-alt) !important; border-bottom:0 !important; }
+#keyboard.act-two { border-top:1px solid var(--line); }
+.interlude-calls { height:200vh; border-bottom:0; }
+@media (max-width:760px) { .interlude-calls { height:170vh; } }
+
+/* Chapter numerals: the sections really are a sequence. */
+.chapter-no { display:block; margin-bottom:.6rem; font:400 1rem/1 var(--serif); letter-spacing:.08em; color:var(--dim); }
+
+/* Header nav shows where you are. */
+.mast nav a[aria-current] { color:var(--ink); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.45em; }
+
+/* A quiet numeral rail in the left gutter, only where there is a gutter. */
+.chapter-rail { position:fixed; left:clamp(12px,2vw,32px); top:50%; transform:translateY(-50%); z-index:20; display:none; flex-direction:column; gap:.2rem; opacity:0; transition:opacity .2s ease-out; }
+.chapter-rail.is-visible { opacity:1; }
+.chapter-rail a { display:flex; align-items:center; gap:.6rem; min-height:32px; color:var(--dim); text-decoration:none; font:400 .875rem var(--serif); letter-spacing:.06em; }
+.chapter-rail a span { font:400 .75rem Desk,Inter,Arial,sans-serif; letter-spacing:0; opacity:0; transform:translateX(-4px); transition:opacity .15s ease-out, transform .15s ease-out; }
+.chapter-rail a[aria-current] { color:var(--ink); }
+.chapter-rail a[aria-current] span,.chapter-rail a:hover span,.chapter-rail a:focus-visible span { opacity:1; transform:none; }
+.chapter-rail a[aria-current] b::after { content:''; display:inline-block; width:14px; height:1px; margin-left:.5rem; vertical-align:middle; background:currentColor; }
+.chapter-rail b { font-weight:400; }
+@media (min-width:1500px) { .chapter-rail { display:flex; } }
+@media (prefers-reduced-motion:reduce) { .chapter-rail,.chapter-rail a span { transition:none; } }
+.kbd-tabs button[aria-selected="true"] { background:var(--ink); color:var(--bg); font-weight:500; }
