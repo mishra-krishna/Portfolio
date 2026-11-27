@@ -1,4 +1,4 @@
-{% macro icon(item,group) %}{% if item.slug in icons %}<img class="skill-icon" src="/assets/icons/{{ item.slug }}.svg" width="24" height="24" alt="">{% else %}<span class="family-icon" aria-hidden="true">{{ {'Languages & backend':'{ }','Data & storage':'▤','Generative AI':'✳','Speech, vision & language':'∿','Cloud & infrastructure':'☁','Observability & delivery':'◎'}.get(group.name,'◇') }}</span>{% endif %}{% endmacro %}
+{% macro icon(item,group) %}{% if item.slug in icons %}<img class="skill-icon" src="/assets/icons/{{ item.slug }}.svg" width="24" height="24" alt="">{% else %}<span class="family-icon" aria-hidden="true">{{ item.name[0]|upper }}</span>{% endif %}{% endmacro %}
 {% macro mini_icon(item,group) %}{% if item.slug in icons %}<img class="folder-mini-svg" src="/assets/icons/{{ item.slug }}.svg" width="14" height="14" alt="">{% else %}<span class="folder-mini-glyph">{{ {'Languages & backend':'{}','Data & storage':'▤','Generative AI':'✳','Speech, vision & language':'∿','Cloud & infrastructure':'☁','Observability & delivery':'◎'}.get(group.name,'◇') }}</span>{% endif %}{% endmacro %}
 {% if entry %}
 {% set ns = namespace(idx=0) %}
@@ -42,10 +42,10 @@
 {% else %}
 <div class="phone-home-head">
   <div>
-    <span class="phone-eyebrow">58 tools, indexed on device</span>
-    <h2 tabindex="-1">Skill library</h2>
+    <span class="phone-eyebrow">58, indexed on device</span>
+    <h2 tabindex="-1">Tools</h2>
   </div>
-  <button type="button" class="phone-shuffle-btn" data-phone-random hidden title="Jump to a random skill">↻ Random</button>
+  <button type="button" class="phone-shuffle-btn" data-phone-random hidden title="Jump to a random skill">Random</button>
 </div>
 <label class="search" hidden><span aria-hidden="true">⌕</span><input type="search" placeholder="Search 58 skills or tools" aria-label="Search all skills"><button type="button" class="search-clear" data-search-clear hidden aria-label="Clear search">✕</button></label>
 <div class="phone-filter-row" data-filter-row hidden role="group" aria-label="Filter skills by case study">

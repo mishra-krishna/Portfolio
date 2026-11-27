@@ -76,9 +76,9 @@ async function checkPhone() {
   panel.querySelector('[data-pager="prev"]').click();
   assert.equal(document.activeElement.textContent, 'Redis');
 
-  // Home gesture pill returns to Skill library
+  // Home gesture pill returns to the Tools home
   document.querySelector('[data-phone-home]').click();
-  assert.equal(panel.querySelector('h2').textContent, 'Skill library');
+  assert.equal(panel.querySelector('h2').textContent, 'Tools');
 
   // Random skill jump navigates to a valid skill detail screen
   panel.querySelector('[data-phone-random]').click();

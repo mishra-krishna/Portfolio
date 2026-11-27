@@ -1,0 +1,274 @@
+/* Pixel 8a, reskinned in the site's own language.
+   Real proportions (20:9), the real finishes (Porcelain, Bay, Aloe, Obsidian), and a screen set in the page's type.
+   Scoped under .phone.pixel-chassis so it wins over the older rules in style.css without touching behaviour. */
+
+.phone.pixel-chassis {
+  /* frame */
+  --frame-a:#f3efe6; --frame-b:#e0dbcf; --frame-edge:rgba(40,36,28,.14);
+  /* screen */
+  --sc-bg:#f8f7f2; --sc-ink:#1b1d1c; --sc-dim:#6a6e69; --sc-line:#e2e1da; --sc-surface:#efeee7; --sc-press:#e6e5dd;
+  --sc-signal:#0f716b;
+  position:relative;
+  width:min(100%, 318px);
+  padding:3px;
+  border-radius:50px;
+  color:var(--sc-ink);
+  background:linear-gradient(160deg, var(--frame-a) 0%, var(--frame-b) 48%, var(--frame-a) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.75),
+    inset 0 0 0 1px var(--frame-edge),
+    0 2px 3px rgba(27,32,30,.10),
+    0 26px 44px -22px rgba(27,32,30,.42),
+    0 60px 90px -50px rgba(27,32,30,.40);
+  transition:background .4s ease, box-shadow .4s ease;
+}
+.phone.pixel-chassis::before { display:none; }
+
+/* Finishes. "nocturne" follows the page theme: Porcelain on light, Obsidian on dark. */
+.phone.pixel-chassis[data-calyx-accent="miku"] { --frame-a:#dfe8ef; --frame-b:#bccddb; }      /* Bay */
+.phone.pixel-chassis[data-calyx-accent="imperial"] { --frame-a:#e4ece0; --frame-b:#c4d3be; }  /* Aloe */
+.phone.pixel-chassis[data-calyx-accent="obsidian"],
+:root[data-theme="indigo"] .phone.pixel-chassis[data-calyx-accent="nocturne"] {
+  --frame-a:#3a3c40; --frame-b:#222427; --frame-edge:rgba(255,255,255,.10);
+  --sc-bg:#111214; --sc-ink:#ecebe6; --sc-dim:#9a9c97; --sc-line:#26282b; --sc-surface:#1b1c1f; --sc-press:#232528;
+  --sc-signal:#39c5bb;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.16),
+    inset 0 0 0 1px var(--frame-edge),
+    0 26px 44px -22px rgba(0,0,0,.6),
+    0 60px 90px -50px rgba(0,0,0,.55);
+}
+
+/* Glass and the black bezel around it */
+.phone.pixel-chassis .screen {
+  display:flex; flex-direction:column;
+  aspect-ratio:9 / 20;
+  border:7px solid #0c0d0e;
+  border-radius:47px;
+  background:var(--sc-bg);
+  box-shadow:none;
+  transition:background .4s ease;
+}
+.phone.pixel-chassis .phone-aura { display:none; }
+.phone.pixel-chassis .phone-glare {
+  background:linear-gradient(118deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 32%);
+  mix-blend-mode:normal; opacity:1;
+}
+.phone.pixel-chassis .pixel-speaker { display:none; }
+.phone.pixel-chassis .camera {
+  width:11px; height:11px; border-radius:50%;
+  background:radial-gradient(circle at 35% 35%, #2a2d33 0 30%, #050506 60%);
+  box-shadow:0 0 0 1.5px #000;
+}
+
+/* Side buttons in the frame colour */
+.phone.pixel-chassis .pixel-hw-btn {
+  right:-3px; width:3px; border-radius:0 2px 2px 0;
+  background:linear-gradient(90deg, var(--frame-b), var(--frame-a));
+  box-shadow:inset 0 0 0 1px var(--frame-edge);
+}
+.phone.pixel-chassis .pixel-hw-btn:hover { background:var(--frame-b); }
+.phone.pixel-chassis .pixel-pill { height:4px; width:34%; border-radius:4px; background:var(--sc-ink); opacity:.35; }
+
+/* Status bar: quiet, like the real one */
+.phone.pixel-chassis .calyx-bar {
+  padding:.75rem 1.25rem .35rem;
+  background:transparent;
+  color:var(--sc-ink);
+  font:500 .75rem/1 Desk, Inter, Arial, sans-serif;
+  border:0; backdrop-filter:none;
+}
+.phone.pixel-chassis .calyx-time { font-variant-numeric:tabular-nums; letter-spacing:0; color:var(--sc-ink); }
+.phone.pixel-chassis .calyx-privacy-dot { width:5px; height:5px; background:var(--sc-signal); box-shadow:none; }
+.phone.pixel-chassis .calyx-badges {
+  display:flex; align-items:center; justify-content:flex-end; gap:.4rem;
+  min-height:0; padding:0; border:0; background:transparent; color:var(--sc-ink); font:inherit;
+}
+.phone.pixel-chassis .calyx-vpn { padding:0; border:0; background:transparent; color:var(--sc-dim); font:500 .7rem Desk, Inter, Arial, sans-serif; letter-spacing:.02em; }
+.phone.pixel-chassis .calyx-signal i { background:var(--sc-ink); }
+.phone.pixel-chassis .calyx-batt {
+  position:relative; width:20px; height:10px; padding:1.5px;
+  border:1.2px solid var(--sc-ink); border-radius:3px; opacity:.85; color:transparent; font-size:0;
+}
+.phone.pixel-chassis .calyx-batt::after { content:''; position:absolute; right:-3.5px; top:2.5px; width:1.6px; height:3.5px; border-radius:0 1px 1px 0; background:var(--sc-ink); }
+.phone.pixel-chassis .calyx-batt i { display:block; width:var(--batt,90%); height:100%; border-radius:1px; background:var(--sc-ink); }
+
+/* The scrolling screen fills the glass */
+.phone.pixel-chassis #phone-panel {
+  flex:1; min-height:0; height:auto;
+  padding:.6rem 1.25rem 1.6rem;
+  color:var(--sc-ink);
+  scrollbar-width:none;
+}
+.phone.pixel-chassis #phone-panel::-webkit-scrollbar { display:none; }
+.phone.pixel-chassis h2[tabindex="-1"]:focus { outline:none; }
+
+/* Home: a title in the page's serif, a calm search, hairline chips */
+.phone.pixel-chassis .phone-home-head { display:flex; align-items:flex-end; justify-content:space-between; gap:.5rem; margin:.9rem 0 .9rem; }
+.phone.pixel-chassis .phone-eyebrow { display:block; margin-bottom:.2rem; font:400 .75rem Desk, Inter, Arial, sans-serif; letter-spacing:0; text-transform:none; color:var(--sc-dim); }
+.phone.pixel-chassis .phone-home-head h2 { font:400 2.3rem/1 var(--serif); letter-spacing:-.03em; color:var(--sc-ink); }
+.phone.pixel-chassis .phone-shuffle-btn {
+  min-height:32px; padding:.3rem .75rem; border-radius:99px;
+  border:1px solid var(--sc-line); background:transparent; color:var(--sc-ink);
+  font:400 .75rem Desk, Inter, Arial, sans-serif; letter-spacing:0;
+}
+.phone.pixel-chassis .search {
+  display:flex; align-items:center; gap:.5rem;
+  min-height:42px; padding:0 .9rem; margin:0 0 .75rem;
+  border:0; border-radius:99px; background:var(--sc-surface); color:var(--sc-dim);
+  box-shadow:none;
+}
+.phone.pixel-chassis .search:focus-within { box-shadow:inset 0 0 0 1.5px var(--sc-ink); }
+.phone.pixel-chassis .search input { color:var(--sc-ink); font:400 .9rem Desk, Inter, Arial, sans-serif; }
+.phone.pixel-chassis .search input::placeholder { color:var(--sc-dim); }
+.phone.pixel-chassis .search-clear { background:transparent; border:0; color:var(--sc-dim); }
+.phone.pixel-chassis .phone-filter-row { gap:.35rem; margin:0 0 .4rem; padding-bottom:.2rem; }
+.phone.pixel-chassis .phone-chip {
+  min-height:30px; padding:.25rem .7rem; border-radius:99px;
+  border:1px solid var(--sc-line); background:transparent; color:var(--sc-ink);
+  font:400 .75rem Desk, Inter, Arial, sans-serif; letter-spacing:0; text-transform:none; box-shadow:none;
+}
+.phone.pixel-chassis .phone-chip.is-active { background:var(--sc-ink); border-color:var(--sc-ink); color:var(--sc-bg); }
+
+/* Folders: an index, not a grid of cards */
+.phone.pixel-chassis .folders { display:block; margin-top:.4rem; }
+.phone.pixel-chassis .folders a {
+  display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"title count" "sub count";
+  column-gap:.75rem; row-gap:.1rem; align-items:center;
+  min-height:0; padding:.8rem 0; margin:0;
+  border:0; border-bottom:1px solid var(--sc-line); border-radius:0;
+  background:transparent; box-shadow:none; color:var(--sc-ink); text-decoration:none;
+}
+.phone.pixel-chassis .folders a:first-child { border-top:1px solid var(--sc-line); }
+.phone.pixel-chassis .folders a:hover,.phone.pixel-chassis .folders a:focus-visible { background:transparent; }
+.phone.pixel-chassis .folders a:hover .folder-title { text-decoration:underline; text-underline-offset:.2em; text-decoration-thickness:1px; }
+.phone.pixel-chassis .folder-art { grid-area:count; display:block; width:auto; height:auto; padding:0; margin:0; border:0; background:none; box-shadow:none; }
+.phone.pixel-chassis .folder-art > i,.phone.pixel-chassis .folder-mini-grid,.phone.pixel-chassis .folder-glyph-mark { display:none; }
+.phone.pixel-chassis .folder-count {
+  position:static; display:block; padding:0; border:0; background:none;
+  font:400 1.35rem/1 var(--serif); color:var(--sc-ink); font-variant-numeric:tabular-nums;
+}
+.phone.pixel-chassis .folder-title { grid-area:title; font:400 .95rem/1.25 Desk, Inter, Arial, sans-serif; color:var(--sc-ink); }
+.phone.pixel-chassis .folder-sub { grid-area:sub; font:400 .75rem/1.3 Desk, Inter, Arial, sans-serif; color:var(--sc-dim); }
+
+/* Folder and search lists */
+.phone.pixel-chassis .phone-topbar { margin:.6rem 0 .2rem; padding:0; border:0; background:none; }
+.phone.pixel-chassis .phone-back {
+  min-height:36px; gap:.2rem; color:var(--sc-dim);
+  font:400 .8rem Desk, Inter, Arial, sans-serif; letter-spacing:0; text-transform:none;
+}
+.phone.pixel-chassis .phone-back:hover { color:var(--sc-ink); }
+.phone.pixel-chassis .phone-count-pill { padding:0; border:0; background:none; color:var(--sc-dim); font:400 .75rem Desk, Inter, Arial, sans-serif; }
+.phone.pixel-chassis .folder-banner { display:block; margin:.2rem 0 .8rem; padding:0; border:0; background:none; box-shadow:none; }
+.phone.pixel-chassis .folder-banner-glyph { display:none; }
+.phone.pixel-chassis .folder-banner h2 { font:400 1.9rem/1.02 var(--serif); letter-spacing:-.025em; color:var(--sc-ink); }
+.phone.pixel-chassis .skill-links li { border-bottom:1px solid var(--sc-line); }
+.phone.pixel-chassis .skill-links li:first-child { border-top:1px solid var(--sc-line); }
+.phone.pixel-chassis .skill-links a { min-height:46px; gap:.7rem; color:var(--sc-ink); background:transparent; }
+.phone.pixel-chassis .skill-links a:hover .skill-link-name { text-decoration:underline; text-underline-offset:.2em; text-decoration-thickness:1px; }
+.phone.pixel-chassis .skill-link-name { font:400 .92rem Desk, Inter, Arial, sans-serif; }
+.phone.pixel-chassis .skill-link-badge {
+  margin-left:auto; padding:0; border:0; background:none; box-shadow:none;
+  font:400 .72rem Desk, Inter, Arial, sans-serif; letter-spacing:0; text-transform:none; color:var(--sc-dim);
+}
+.phone.pixel-chassis .skill-link-badge::before { content:'case study'; }
+.phone.pixel-chassis .skill-link-badge { font-size:0; }
+.phone.pixel-chassis .skill-link-badge::before { font-size:.72rem; }
+.phone.pixel-chassis .skill-link-chev { color:var(--sc-dim); }
+.phone.pixel-chassis .skill-link-badge + .skill-link-chev { margin-left:.35rem; }
+.phone.pixel-chassis .skill-links a > .skill-link-name:nth-last-child(2) { margin-right:auto; }
+.phone.pixel-chassis .skill-icon,.phone.pixel-chassis .family-icon {
+  width:22px; height:22px; padding:0; border-radius:5px;
+  background:transparent; color:var(--sc-ink); filter:grayscale(1) contrast(1.05);
+  font:400 .8rem var(--mono);
+}
+:root[data-theme="indigo"] .phone.pixel-chassis[data-calyx-accent="nocturne"] .skill-icon,
+.phone.pixel-chassis[data-calyx-accent="obsidian"] .skill-icon { filter:grayscale(1) invert(1) brightness(1.4); }
+.phone.pixel-chassis .result-count { color:var(--sc-dim); font:400 .75rem Desk, Inter, Arial, sans-serif; }
+
+/* A skill entry: plain sections and hairlines */
+.phone.pixel-chassis .entry-hero { display:flex; gap:.8rem; align-items:flex-start; margin:.3rem 0 1rem; padding:0; border:0; background:none; box-shadow:none; }
+.phone.pixel-chassis .entry-badge { width:auto; height:auto; padding:.25rem 0 0; border:0; background:none; box-shadow:none; }
+.phone.pixel-chassis .entry-badge .skill-icon,.phone.pixel-chassis .entry-badge .family-icon { width:26px; height:26px; }
+.phone.pixel-chassis .entry-group-tag { padding:0; border:0; background:none; color:var(--sc-dim); font:400 .75rem Desk, Inter, Arial, sans-serif; letter-spacing:0; text-transform:none; }
+.phone.pixel-chassis .entry-hero-meta h2 { margin-top:.15rem; font:400 1.9rem/1.02 var(--serif); letter-spacing:-.025em; color:var(--sc-ink); }
+.phone.pixel-chassis .project-link {
+  display:flex; flex-direction:column; gap:.1rem;
+  margin:0 0 .9rem; padding:.7rem 0; border:0; border-block:1px solid var(--sc-line); border-radius:0;
+  background:none; box-shadow:none; color:var(--sc-ink); text-decoration:none; font:400 .9rem Desk, Inter, Arial, sans-serif;
+}
+.phone.pixel-chassis .project-link:hover span:last-child { text-decoration:underline; text-underline-offset:.2em; }
+.phone.pixel-chassis .project-link-kicker { color:var(--sc-dim); font:400 .72rem Desk, Inter, Arial, sans-serif; letter-spacing:0; text-transform:none; }
+.phone.pixel-chassis .entry-card { margin:0 0 1rem; padding:0; border:0; border-radius:0; background:none; box-shadow:none; }
+.phone.pixel-chassis .entry h3 { margin:0 0 .25rem; color:var(--sc-dim); font:400 .75rem Desk, Inter, Arial, sans-serif; letter-spacing:0; text-transform:none; }
+.phone.pixel-chassis .entry p { color:var(--sc-ink); font:400 .88rem/1.55 Desk, Inter, Arial, sans-serif; }
+.phone.pixel-chassis .source { color:var(--sc-dim); font:400 .75rem Desk, Inter, Arial, sans-serif; }
+.phone.pixel-chassis .entry-pager { display:flex; justify-content:space-between; gap:.5rem; margin-top:1.2rem; padding-top:.8rem; border-top:1px solid var(--sc-line); }
+.phone.pixel-chassis .entry-pager-btn {
+  min-height:36px; padding:0; border:0; background:none; color:var(--sc-dim);
+  font:400 .78rem Desk, Inter, Arial, sans-serif; letter-spacing:0; text-transform:none; text-decoration:none;
+}
+.phone.pixel-chassis .entry-pager-btn:hover { color:var(--sc-ink); }
+
+/* Quick settings, lock screen and volume, in the same neutral surfaces */
+.phone.pixel-chassis .calyx-shade {
+  background:color-mix(in srgb, var(--sc-bg) 94%, transparent); color:var(--sc-ink);
+  border:0; border-bottom:1px solid var(--sc-line); box-shadow:0 18px 30px -18px rgba(0,0,0,.25); backdrop-filter:blur(8px);
+}
+.phone.pixel-chassis .calyx-shade-head,.phone.pixel-chassis .calyx-shade-footer { color:var(--sc-dim); font:400 .72rem Desk, Inter, Arial, sans-serif; letter-spacing:0; text-transform:none; }
+.phone.pixel-chassis .calyx-shade-footer strong { color:var(--sc-ink); font-weight:500; }
+.phone.pixel-chassis .calyx-mini-btn { border:1px solid var(--sc-line); background:transparent; color:var(--sc-ink); border-radius:99px; font:400 .72rem Desk, Inter, Arial, sans-serif; }
+.phone.pixel-chassis .calyx-tile {
+  border:0; border-radius:18px; background:var(--sc-surface); color:var(--sc-ink); box-shadow:none; text-align:left;
+}
+.phone.pixel-chassis .calyx-tile.is-active { background:var(--sc-ink); color:var(--sc-bg); }
+.phone.pixel-chassis .calyx-tile-kicker,.phone.pixel-chassis .calyx-tile small { color:inherit; opacity:.7; font:400 .68rem Desk, Inter, Arial, sans-serif; letter-spacing:0; text-transform:none; }
+.phone.pixel-chassis .calyx-tile strong { font:500 .85rem Desk, Inter, Arial, sans-serif; }
+.phone.pixel-chassis .phone-lock { background:var(--sc-bg); color:var(--sc-ink); }
+.phone.pixel-chassis .phone-lock-badge { color:var(--sc-dim); border:0; background:none; font:400 .75rem Desk, Inter, Arial, sans-serif; letter-spacing:0; text-transform:none; }
+.phone.pixel-chassis .phone-lock-clock { font:400 4.6rem/1 var(--serif); letter-spacing:-.04em; color:var(--sc-ink); text-shadow:none; }
+.phone.pixel-chassis .phone-lock-date { color:var(--sc-dim); font:400 .85rem Desk, Inter, Arial, sans-serif; letter-spacing:0; text-transform:none; }
+.phone.pixel-chassis .phone-lock-card { border:0; border-radius:18px; background:var(--sc-surface); color:var(--sc-ink); box-shadow:none; }
+.phone.pixel-chassis .phone-lock-card span { color:var(--sc-dim); }
+.phone.pixel-chassis .phone-lock-dot { background:var(--sc-signal); box-shadow:none; }
+.phone.pixel-chassis .phone-unlock-btn { color:var(--sc-dim); background:none; border:0; font:400 .78rem Desk, Inter, Arial, sans-serif; letter-spacing:0; text-transform:none; }
+.phone.pixel-chassis .phone-fp-ring { border-color:var(--sc-line); box-shadow:none; }
+.phone.pixel-chassis .phone-fp-ring span { border-color:var(--sc-dim); }
+.phone.pixel-chassis .phone-vol-hud { background:var(--sc-surface); color:var(--sc-ink); border:0; box-shadow:0 10px 24px -12px rgba(0,0,0,.35); }
+.phone.pixel-chassis .phone-vol-track { background:var(--sc-line); }
+.phone.pixel-chassis .phone-vol-fill { background:var(--sc-ink); }
+
+@media (max-width:760px) {
+  .phone.pixel-chassis { width:min(100%, 300px); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .phone.pixel-chassis,.phone.pixel-chassis .screen { transition:none; }
+}
+
+/* Tools without a logo get a quiet monogram, not a glyph */
+.phone.pixel-chassis .family-icon {
+  display:inline-grid; place-items:center; width:22px; height:22px; padding:0;
+  border:1px solid var(--sc-line); border-radius:6px; background:transparent; filter:none;
+  font:400 .78rem/1 var(--serif); color:var(--sc-ink); white-space:nowrap;
+}
+.phone.pixel-chassis .entry-badge .family-icon { width:26px; height:26px; font-size:.95rem; }
+.phone.pixel-chassis .project-link { align-items:flex-start; text-align:left; }
+.phone.pixel-chassis .source {
+  display:inline-block; margin-top:.35rem; padding:0; border:0; border-radius:0; background:none; box-shadow:none;
+  color:var(--sc-dim); text-decoration:underline; text-underline-offset:.2em; text-decoration-thickness:1px;
+}
+.phone.pixel-chassis .source:hover { color:var(--sc-ink); }
+
+/* Quick-settings values and lock card follow the screen palette */
+.phone.pixel-chassis .calyx-tile strong,.phone.pixel-chassis .calyx-tile [data-tile-vpn-label],.phone.pixel-chassis .calyx-tile [data-tile-fw-label] { color:inherit; }
+.phone.pixel-chassis .phone-lock-card strong { color:var(--sc-ink); font:500 .9rem Desk, Inter, Arial, sans-serif; }
+.phone.pixel-chassis .phone-lock-card span { font:400 .78rem Desk, Inter, Arial, sans-serif; }
+/* A visible, on-palette focus ring for keyboard users */
+.phone.pixel-chassis :focus-visible { outline:2px solid var(--sc-ink); outline-offset:2px; border-radius:10px; box-shadow:none; }
+/* Finishes read at the frame: a slightly thicker rail and truer colours */
+.phone.pixel-chassis { padding:4px; }
+.phone.pixel-chassis[data-calyx-accent="miku"] { --frame-a:#d3e0ec; --frame-b:#a5bdd2; }
+.phone.pixel-chassis[data-calyx-accent="imperial"] { --frame-a:#d9e6d2; --frame-b:#adc4a2; }
+/* The standalone skills page speaks like the homepage */
+.skills-section.standalone .eyebrow { display:block; margin:1.2rem 0 .6rem; color:var(--dim); font:400 .875rem Desk, Inter, Arial, sans-serif; letter-spacing:0; text-transform:none; }
+.skills-section.standalone .skill-chips a { font:400 .8rem Desk, Inter, Arial, sans-serif; letter-spacing:0; text-transform:none; border-radius:99px; }

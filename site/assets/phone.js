@@ -9,9 +9,10 @@
 
   // --- CalyxOS Pixel 8a Hardware & OS Shell ---
   const ACCENTS = [
-    { id: 'nocturne', label: 'Nocturne' },
-    { id: 'miku', label: 'Tokyo 01' },
-    { id: 'imperial', label: 'Imperial' },
+    // The real Pixel 8a finishes; the first follows the page theme.
+    { id: 'nocturne', label: 'Match page' },
+    { id: 'miku', label: 'Bay' },
+    { id: 'imperial', label: 'Aloe' },
     { id: 'obsidian', label: 'Obsidian' },
   ];
   const VPN_NODES = [
