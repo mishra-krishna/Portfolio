@@ -530,3 +530,33 @@
 
 /* Bleeds sized with 100vw include the scrollbar; never let them scroll the page sideways. */
 html { overflow-x:clip; }
+
+/* Trace, readable: a headline people can scan, the trace detail underneath, time on the right. */
+.trace { font:inherit; }
+.trace-row { grid-template-columns:minmax(0,1fr) minmax(0,32%); gap:clamp(1rem,3vw,2.5rem); align-items:center; padding:.85rem 0; }
+.trace-text { display:flex; flex-direction:column; gap:.2rem; min-width:0; padding-left:calc(var(--depth,0) * 1.6rem); }
+.trace-headline { font:400 1.05rem/1.35 Desk,Inter,Arial,sans-serif; color:var(--ink); }
+.trace-meta { font:.75rem/1.4 var(--mono); color:var(--dim); }
+.trace-meta .trace-name { padding:0; }
+.trace-meta .trace-name::before { content:none; }
+.trace-meta .is-error { font-style:normal; color:var(--danger); }
+.trace-meta .is-running { font-style:normal; color:var(--miku); }
+/* Jobs read as chapter headings. */
+.trace-span.is-job > summary { padding:1.6rem 0 1rem; }
+.trace-span.is-job > summary .trace-headline { font:400 clamp(1.5rem,2.6vw,2.1rem)/1.1 var(--serif); letter-spacing:-.02em; }
+/* A clear open/close mark on every row that opens. */
+summary.trace-row .trace-headline::before { content:'+'; display:inline-block; width:1.1em; margin-left:-1.1em; color:var(--dim); font:400 1rem var(--mono); }
+details[open] > summary.trace-row .trace-headline::before { content:'−'; }
+.trace-text { padding-left:calc(var(--depth,0) * 1.6rem + 1.1em); }
+summary.trace-row:hover .trace-headline { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.2em; }
+summary.trace-row:hover .trace-name { text-decoration:none; }
+.trace-body { padding:.2rem 0 1.6rem calc(var(--depth,0) * 1.6rem + 1.1em); }
+.trace-event .trace-headline { font-style:italic; font-family:var(--serif); font-size:1.25rem; }
+.trace-head { padding:.5rem 0; }
+.trace-head .trace-text { padding-left:0; }
+@media (max-width:760px) {
+  .trace-row { grid-template-columns:minmax(0,1fr); gap:.45rem; }
+  .trace-text { padding-left:calc(var(--depth,0) * .9rem + 1.1em); }
+  .trace-body { padding-left:calc(var(--depth,0) * .9rem + 1.1em); }
+  .trace-head .trace-text { display:none; }
+}
