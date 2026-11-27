@@ -181,17 +181,27 @@ h1 em, h2 em, h3 em { font-family:var(--serif); font-style:italic; font-weight:4
 .cover {
   display:grid;
   grid-template-columns:minmax(0, .82fr) minmax(0, 1.18fr);
-  align-items:center;
-  gap:clamp(2rem, 4.4vw, 5rem);
+  grid-template-areas:"loc loc" "name name" "copy fig";
+  align-items:start;
+  column-gap:clamp(2rem, 4.4vw, 5rem);
   padding-block:clamp(2.5rem, 4.8vw, 5.25rem);
 }
+.cover > .cover-location { grid-area:loc; }
+.cover > h1 { grid-area:name; position:relative; z-index:2; pointer-events:none; }
+.cover-copy { grid-area:copy; padding-top:clamp(1.5rem,3vw,3rem); }
+/* The photo rises under the name, so "Misra" crosses onto it. */
+.cover-object { grid-area:fig; margin-top:clamp(-9rem,-8.5vw,-3rem); }
+.cover-live { display:inline-flex; align-items:center; gap:.55em; min-height:44px; margin-top:.4rem; font:.76rem var(--mono); color:var(--dim); text-decoration:none; }
+.cover-live:hover { color:var(--ink); }
+.cover-live i { width:7px; height:7px; border-radius:50%; background:var(--miku); animation:trace-live 2s ease-in-out infinite; }
 .cover-location,.cover-index h2 {
   font:500 .78rem/1.45 var(--mono);
   text-transform:uppercase;
   letter-spacing:.11em;
 }
 .cover-location { color:var(--dim); }
-.cover h1 { font:400 clamp(5rem, 8.65vw, 8.2rem)/.78 var(--serif); letter-spacing:-.057em; margin:.21em 0 .25em -.025em; }
+.cover h1 { font:400 clamp(4rem, 15.4vw, 15.5rem)/.8 var(--serif); letter-spacing:-.06em; margin:.12em 0 0 -.04em; white-space:nowrap; }
+.cover h1 > * { display:inline-block; }
 .cover h1 em { letter-spacing:-.066em; }
 .cover-role { font-size:clamp(1rem,1.3vw,1.16rem); line-height:1.45; letter-spacing:-.02em; }
 .cover-role strong { font-weight:620; }
@@ -275,10 +285,10 @@ details[open] > summary .trace-name::before { transform:rotate(90deg); }
 @media (prefers-reduced-motion:reduce) { .fig-dots i,.trace-name::before { transition:none; } [data-status="running"] > summary .trace-bar::after { animation:none; } }
 [id] { scroll-margin-top:6rem; }
 @media(max-width:760px) {
-  .cover { grid-template-columns:1fr; gap:1.55rem; padding-block:2rem 2.5rem; }
-  .cover h1 { font-size:clamp(3.85rem,12.9vw,6rem); margin:.28em 0 .24em; line-height:.9; }
-  .cover h1 br { display:none; }
-  .cover h1 em { margin-left:.12em; }
+  .cover { grid-template-columns:1fr; grid-template-areas:"loc" "name" "copy" "fig"; gap:0; padding-block:2rem 2.5rem; }
+  .cover h1 { font-size:clamp(3.4rem,17vw,6rem); margin:.2em 0 .1em; line-height:.9; white-space:normal; }
+  .cover-copy { padding-top:.6rem; }
+  .cover-object { margin-top:1.6rem; }
   .cover-index { max-width:none; margin-top:1.5rem; }
   .cover-object figcaption { font-size:.83rem; }
   .proof-intro { grid-template-columns:1fr; gap:1rem; }
@@ -1285,6 +1295,8 @@ details[open] > summary .trace-name::before { transform:rotate(90deg); }
   line-height:.95;
 }
 .foot-display em { color:#9fb6ff; }
+.foot-display a { color:inherit; text-decoration:none; }
+.foot-display a:hover em { text-decoration:underline; text-decoration-thickness:.04em; text-underline-offset:.12em; }
 .foot-jp { font-size:.95rem; letter-spacing:.28em; color:#8689b8; }
 
 .foot-cols {
@@ -1418,4 +1430,22 @@ details[open] > summary .trace-name::before { transform:rotate(90deg); }
 @media print {
   .mast,.foot,.skip,.atelier-toast,.resume-links { display:none; }
   body { background:#fff; color:#000; }
+}
+
+/* Motion: the name arrives once; headings and trace bars arrive as they scroll in. CSS only. */
+@media (prefers-reduced-motion:no-preference) {
+  .cover h1 > * { animation:name-rise 1.1s cubic-bezier(.2,.7,.1,1) both; }
+  .cover h1 > em { animation-delay:.12s; }
+  .cover-still { animation:still-settle 1.6s cubic-bezier(.2,.7,.1,1) both; }
+  @keyframes name-rise { from { opacity:0; transform:translateY(.28em); clip-path:inset(0 0 100% 0); } to { opacity:1; transform:none; clip-path:inset(-20% -5% -30% -5%); } }
+  @keyframes still-settle { from { opacity:0; transform:scale(1.06); } }
+  .cover-plate { overflow:hidden; }
+  @supports (animation-timeline:view()) {
+    .section-head h2,.kbd-header-row h2,.skills-copy h2,.proof-intro h2,.foot-display {
+      animation:head-rise linear both; animation-timeline:view(); animation-range:entry 10% entry 70%;
+    }
+    @keyframes head-rise { from { opacity:0; transform:translateY(.3em); } }
+    .trace-bar { transform-origin:left; animation:bar-draw linear both; animation-timeline:view(); animation-range:entry 0% cover 30%; }
+    @keyframes bar-draw { from { transform:scaleX(0); } }
+  }
 }

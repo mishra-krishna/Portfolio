@@ -1,10 +1,11 @@
 {% extends "base.html" %}
 {% block main %}
 <section class="cover wrap" id="story" aria-labelledby="name">
+  <p class="cover-location">Bengaluru, India</p>
+  <h1 id="name"><span>Krishna</span> <em>Misra</em></h1>
   <div class="cover-copy">
-    <p class="cover-location">Bengaluru, India</p>
-    <h1 id="name">Krishna<br><em>Misra</em></h1>
     <p class="cover-role">Founding AI Engineer at <strong>AuditSail</strong></p>
+    <a class="cover-live" href="#span-auditsail"><i aria-hidden="true"></i>auditsail.ai · running · since Sep 2026</a>
     <nav id="work" class="cover-index" aria-labelledby="cover-work-heading">
       <h2 id="cover-work-heading">Selected engineering</h2>
       {% for item in work %}
@@ -109,7 +110,7 @@
         <div class="essay-block">
           <span class="sub-label">Books &amp; history</span>
           <h3>On the <em>shelf.</em></h3>
-          <p>I’m an atheist, politically on the left, and interested in Greek and Roman history. My recent reading has taken me from Orwell to Marcus Aurelius to Kafka.</p>
+          <p>Mostly Greek and Roman history. Lately, a farm, an emperor and a man who wakes up as an insect: Orwell, Marcus Aurelius, Kafka.</p>
         </div>
       </div>
     </div>
@@ -196,9 +197,9 @@
 <section id="skills" class="skills-section">
   <div class="wrap skills-layout">
     <div class="skills-copy">
-      <span class="folio-tag">Digital Autonomy · CalyxOS &amp; Proton</span>
+      <span class="folio-tag">Tools</span>
       <h2>Every tool,<br><em>indexed</em><span class="period">.</span></h2>
-      <p>Outside AI engineering, I keep my computing quiet and private: Manjaro on my personal laptop, Pop!_OS at work, CalyxOS on a Pixel 8a, and the full Proton suite. Open the drawer to inspect the 58 tools I ship with—each linked to where I used it and how it began.</p>
+      <p>Manjaro at home, Pop!_OS at work, CalyxOS on the phone. The phone holds the 58 tools I’ve shipped with, each linked to where I used it.</p>
       <a class="btn-rule" href="/skills/redis/">Inspect Redis &amp; Lua ↗</a>
     </div>
     <div class="device-float" data-tilt data-tilt-max="7">
@@ -241,7 +242,7 @@
       </div>
 
       <div class="node-spec">
-        <p class="node-lede">Rather than renting surveillance-heavy cloud platforms, <strong>this website is running on a Raspberry Pi</strong> on my desk. My long-form writing lives separately on a distraction-free <strong>WriteFreely</strong> instance (Go, Markdown, and ActivityPub) hosted on the very same machine.</p>
+        <p class="node-lede"><strong>The page you’re reading is served from a Raspberry Pi</strong> on my desk. Longer writing lives on a <strong>WriteFreely</strong> instance on the same board.</p>
         <dl class="spec-table">
           <div><dt>Portfolio Host</dt><dd>Raspberry Pi 4B · Static HTML with atomic <code>flock</code> releases</dd></div>
           <div><dt>Journal Platform</dt><dd><a href="/blog/">WriteFreely</a> (Go + Markdown + ActivityPub / Fediverse)</dd></div>

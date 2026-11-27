@@ -589,12 +589,22 @@
       return;
     }
 
+    // Unlisted on purpose.
+    if (cmd === 'porygon') {
+      appendCliEntry(trimmed, 'No. 137 PORYGON\nA Pokémon that consists entirely of programming code.\nCapable of moving freely in cyberspace.');
+      return;
+    }
+    if (cmd === 'missingno' || cmd === 'missingno.') {
+      appendCliEntry(trimmed, 'Rule 03: no verdict. The model ran out of tokens.\nOnce it counted as a pass. Now it is undetermined.', 'accent');
+      return;
+    }
+
     if (cmd === 'whoami') {
       appendCliEntry(
         trimmed,
         [
           'Krishna Misra (23 · Bengaluru, India)',
-          'Role    : Founding AI Engineer at AuditSail (formal title: AI Developer)',
+          'Role    : Founding AI Engineer at AuditSail',
           'Thesis  : Evidence over authority — deterministic rules for severity,',
           '          timestamp/span-grounded quotes, and loud undetermined guards.',
           'Mail    : mishra-krishna@proton.me',
@@ -609,7 +619,7 @@
         trimmed,
         [
           'Production AI & Platform Stack:',
-          '  Models / Audio : Gemini 2.0 Flash Audio · WhisperX · PyAnnote · AssemblyAI',
+          '  Models / Audio : Gemini 2.5 Flash · WhisperX · pyannote · AssemblyAI',
           '  Contracts      : Python · FastAPI · Pydantic · auditsail_ai (15 live services)',
           '  Concurrency    : Redis/Lua semaphore (500 concurrent jobs, SQS TTL sync)',
           '  Data / Storage : PostgreSQL on RDS (1M -> 4.5M ETL) · S3 · CUDA OCR',

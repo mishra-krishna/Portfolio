@@ -1,5 +1,5 @@
 <figure class="trace-fig" data-sim="dashboard-average">
-  <div class="fig-calls" aria-hidden="true">{% for i in range(39) %}<i{% if loop.last %} class="is-lost">87{% else %}>{% endif %}</i>{% endfor %}</div>
+  <div class="fig-calls" aria-hidden="true">{% for i in range(39) %}<i{% if loop.last %} class="is-lost" title="MissingNo.">87{% else %}>{% endif %}</i>{% endfor %}</div>
   <div class="fig-out" role="status">
     <div data-show="before"><code>SET total</code> on every 10-second flush. The dashboard said <strong>count 38 · avg 87</strong>, and 87 was the score of the call it had lost.</div>
     <div data-show="after"><code>exactly one writer</code>, increments only, and the average derived inside one transaction: <strong>count 39</strong>, with every scored call in the average.</div>
