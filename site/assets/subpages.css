@@ -485,3 +485,10 @@
 .foot-cols { grid-template-columns:repeat(2, minmax(0,1fr)); }
 @media (max-width:760px) { .foot-cols { grid-template-columns:minmax(0,1fr); } }
 .phone-eyebrow { text-transform:none; letter-spacing:.02em; }
+
+/* Subpages speak in the homepage's voice: serif titles, plain labels, ink instead of blue. */
+.article-head h1 { font-family:var(--serif); font-weight:400; letter-spacing:-.045em; font-size:clamp(2.8rem,6vw,5.6rem); line-height:.98; }
+.article-head > .eyebrow,.back { color:var(--dim); font-family:Desk,Inter,Arial,sans-serif; font-size:.875rem; letter-spacing:0; text-transform:none; }
+.back:hover { color:var(--ink); }
+.cv-meta { color:var(--dim); }
+.cv-filter-bar .lab-btn.is-active,.cv-filter-bar .lab-btn[aria-pressed="true"] { background:var(--ink); border-color:var(--ink); color:var(--bg); }

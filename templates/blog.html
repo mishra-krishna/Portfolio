@@ -20,43 +20,5 @@
     </div>
   {% endif %}
 
-  <details class="wf-inspector">
-    <summary>Inspect ActivityPub / WebFinger Payload</summary>
-    <div class="wf-inspector-body">
-      <p class="wf-meta-line">WriteFreely runs as an isolated Go + Markdown binary alongside this static portfolio on the Raspberry Pi, exposing standard RFC 7033 WebFinger discovery and ActivityStreams JSON-LD objects to the Fediverse.</p>
-      <div class="wf-tabs" role="tablist" aria-label="ActivityPub federation payload format">
-        <button type="button" class="lab-btn is-active" role="tab" aria-selected="true" aria-controls="wf-panel-webfinger" data-wf-tab="webfinger">WebFinger (RFC 7033)</button>
-        <button type="button" class="lab-btn" role="tab" aria-selected="false" aria-controls="wf-panel-note" data-wf-tab="note">ActivityPub Note (JSON-LD)</button>
-      </div>
-      <pre class="wf-payload" id="wf-panel-webfinger" role="tabpanel" data-wf-panel="webfinger"><code>GET /.well-known/webfinger?resource=acct:krishna@writefreely.local
-Accept: application/jrd+json
-
-{
-  "subject": "acct:krishna@writefreely.local",
-  "aliases": [
-    "https://writefreely.local/krishna"
-  ],
-  "links": [
-    {
-      "rel": "self",
-      "type": "application/activity+json",
-      "href": "https://writefreely.local/api/collections/krishna"
-    }
-  ]
-}</code></pre>
-      <pre class="wf-payload" id="wf-panel-note" role="tabpanel" data-wf-panel="note" hidden><code>GET /api/collections/krishna/posts/evidence-over-authority
-Accept: application/activity+json
-
-{
-  "@context": "https://www.w3.org/ns/activitystreams",
-  "id": "https://writefreely.local/api/posts/evidence-over-authority",
-  "type": "Note",
-  "attributedTo": "https://writefreely.local/api/collections/krishna",
-  "to": ["https://www.w3.org/ns/activitystreams#Public"],
-  "mediaType": "text/markdown",
-  "content": "&lt;p&gt;Long-form Markdown rendered by WriteFreely (Go) and federated out-of-band from the static portfolio root.&lt;/p&gt;"
-}</code></pre>
-    </div>
-  </details>
 </section>
 {% endblock %}
