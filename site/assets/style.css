@@ -400,11 +400,18 @@ h1 em, h2 em, h3 em { font-family:var(--serif); font-style:italic; font-weight:4
 .astrolabe-readout { margin-top:.75rem; color:var(--miku); text-align:center; }
 
 /* Skills: CalyxOS Pixel 8a */
-.skills-section { background:#050712; color:#eef0ff; border-bottom:1px solid var(--line); scroll-margin-top:4rem; }
+.skills-section {
+  background:
+    radial-gradient(42rem 30rem at 76% 50%, color-mix(in srgb, var(--orange) 10%, transparent), transparent 68%),
+    radial-gradient(30rem 24rem at 88% 86%, color-mix(in srgb, var(--miku) 8%, transparent), transparent 70%),
+    var(--bg-alt);
+  color:var(--ink);
+  border-bottom:1px solid var(--line);
+  scroll-margin-top:4rem;
+}
 .skills-layout { display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; align-items:center; padding-block:5rem; }
 .skills-copy h2,.skills-copy h1 { font-size:clamp(3.4rem, 6.4vw, 5.8rem); }
-.skills-copy>p { color:#a6aad6; max-width:44ch; margin:1.1rem 0 1.75rem; line-height:1.68; }
-.skills-copy .btn-rule { background:transparent; color:#eef0ff; border-color:rgba(145,134,255,.42); }
+.skills-copy>p { color:var(--dim); max-width:44ch; margin:1.1rem 0 1.75rem; line-height:1.68; }
 
 .device-float { display:grid; place-items:center; padding-inline:10px; }
 .phone {
@@ -437,6 +444,14 @@ h1 em, h2 em, h3 em { font-family:var(--serif); font-style:italic; font-weight:4
   filter:blur(20px);
   pointer-events:none;
   transition:background .35s ease;
+}
+/* on cream, a softer daylight shadow; the screen glow stays */
+:root[data-theme="porcelain"] .phone {
+  box-shadow:
+    0 30px 60px -12px rgba(27, 32, 30, .32),
+    0 0 0 1px rgba(145, 134, 255, .28),
+    inset 0 1px 1px rgba(255, 255, 255, .22),
+    inset 0 -2px 4px rgba(0, 0, 0, .55);
 }
 .phone[data-calyx-accent="miku"] { --phone-accent:#39c5bb; --phone-accent-2:#7ef9e8; }
 .phone[data-calyx-accent="imperial"] { --phone-accent:#9969ff; --phone-accent-2:#d6a954; }
