@@ -527,3 +527,6 @@
 .qr-steps li:last-child { color:var(--ink); }
 .qr[data-verdict="rejected"] .qr-steps li:last-child { color:var(--danger); }
 .qr mark { background:color-mix(in srgb, var(--miku) 22%, transparent); color:inherit; }
+
+/* Bleeds sized with 100vw include the scrollbar; never let them scroll the page sideways. */
+html { overflow-x:clip; }
