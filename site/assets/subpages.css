@@ -505,3 +505,8 @@
 [data-proof-verdict].is-stamped { display:inline-block; padding:.02em .22em; border:3px double currentColor; transform:rotate(-3deg); animation:stamp .32s cubic-bezier(.2,.9,.3,1.2) both; }
 @keyframes stamp { from { opacity:0; transform:rotate(-3deg) scale(1.6); } 60% { opacity:1; transform:rotate(-3deg) scale(.96); } }
 @media (prefers-reduced-motion:reduce) { [data-proof-verdict].is-stamped { animation:none; } }
+@media (max-width:760px) {
+  .sliders { min-width:0; }
+  .sliders label { grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); }
+  .sliders input { width:100%; min-width:0; }
+}
