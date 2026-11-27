@@ -1,0 +1,69 @@
+/* Case-study title cards: full-bleed, ink-only, ragged serif composition. */
+.article.has-card { padding-top:0; }
+
+.tc {
+  --gutter:max(5.5vw, calc(50vw - 620px));
+  position:relative;
+  width:100vw;
+  margin-inline:calc(50% - 50vw);
+  min-height:calc(100svh - 70px);
+  padding:clamp(1.25rem,3vw,2.5rem) var(--gutter) clamp(1.5rem,4vw,3rem);
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  overflow:clip;
+  color:var(--ink);
+  background:var(--bg);
+  border-bottom:1px solid var(--line);
+}
+
+.tc-meta {
+  position:absolute;
+  top:clamp(1.25rem,3vw,2.5rem);
+  right:var(--gutter);
+  margin:0;
+  font:.75rem/1.6 var(--mono);
+  color:var(--dim);
+  text-align:right;
+}
+
+.tc-title {
+  margin:0;
+  display:flex;
+  flex-direction:column;
+  font-family:var(--serif);
+  font-style:normal;
+  font-weight:400;
+  letter-spacing:-.035em;
+  line-height:.86;
+  font-size:clamp(2.1rem,6.6vw,7.25rem);
+}
+
+.tc-line { display:block; white-space:nowrap; }
+.tc-line.at-mid { padding-left:34%; }
+.tc-line.at-right { align-self:flex-end; }
+
+/* Size the blown-up line by its length so it always spans, and bleeds past, the card edges. */
+.tc-line.is-big {
+  font-size:min(calc(255vw / max(var(--n), 3)), 52svh);
+  line-height:.74;
+  letter-spacing:-.05em;
+  margin-block:.06em .02em;
+  margin-inline:calc(-1 * var(--gutter) - .04em);
+}
+.tc-line.is-big.at-right { margin-right:calc(-1 * var(--gutter) - .1em); margin-left:0; }
+/* A short line after the blown-up one tucks up beside it, on its baseline. */
+.is-big + .tc-line.at-right { margin-top:-1.1em; }
+
+@media (max-width:700px) {
+  .tc { min-height:66svh; }
+  .tc-title { font-size:10vw; }
+  .tc-line.at-mid { padding-left:18%; }
+  .is-big + .tc-line.at-right { margin-top:0; }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .tc-line,.tc-meta { animation:tc-cut 1ms steps(1,end) both; animation-delay:calc(120ms + var(--i,0) * 60ms); }
+  .tc-meta { --i:5; }
+}
+@keyframes tc-cut { from { visibility:hidden; } }

@@ -30,6 +30,19 @@ def articles(directory):
         yield dict(data, slug=path.stem, body=Markup(markdown.render(body)))
 
 
+def card_lines(item):
+    """Title-card lines: strings, or {big: text} / {line: text} with optional at: left|mid|right."""
+    lines = []
+    for entry in item.get('card') or [item['title']]:
+        entry = entry if isinstance(entry, dict) else {'line': entry}
+        text = entry.get('big') or entry['line']
+        lines.append(dict(text=text, big='big' in entry, at=entry.get('at', 'left'),
+                          sep='' if text.endswith('-') else ' '))
+    if ''.join(l['text']+l['sep'] for l in lines).strip() != item['title']:
+        raise ValueError(f"Title card for {item['slug']} must read as its title")
+    return lines
+
+
 def month(value):
     if not re.fullmatch(r'\d{4}-(0[1-9]|1[0-2])', str(value)):
         raise ValueError(f'Use YYYY-MM for trace months, not {value!r}')
@@ -65,6 +78,8 @@ def build(output=ROOT/'dist', posts_dir=SITE/'posts', pi=False):
     groups = json.loads((SITE/'skills.json').read_text())
     work = sorted(articles(SITE/'work'), key=lambda item: item['order'])
     stories = {item['slug']: item for item in work}
+    for item in work:
+        item['card'] = card_lines(item)
     posts = sorted(articles(posts_dir), key=lambda item: (item['date'], item['slug']), reverse=True)
     for post in posts:
         if not isinstance(post['date'], date) or not post['summary'].strip():

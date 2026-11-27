@@ -23,6 +23,13 @@ class Links(HTMLParser):
 
 
 class Portfolio(unittest.TestCase):
+    def test_title_card_reads_as_title(self):
+        from build import card_lines
+        item = dict(slug='x', title='A call-auditing tool', card=['A call-', {'big': 'auditing', 'at': 'right'}, 'tool'])
+        self.assertEqual([l['sep'] for l in card_lines(item)], ['', ' ', ' '])
+        with self.assertRaises(ValueError):
+            card_lines(dict(item, title='Something else'))
+
     def test_public_journeys_and_publication(self):
         from build import build
         with TemporaryDirectory() as tmp:

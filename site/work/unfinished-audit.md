@@ -6,6 +6,11 @@ category: Model reliability
 summary: A missing verdict could quietly clear a compliance check. Here’s how I found it.
 next: reading-the-same-ad
 skills: [llm-evaluation, pydantic]
+card:
+  - When an
+  - {line: unfinished audit, at: right}
+  - {line: got a, at: mid}
+  - {big: pass, at: right}
 ---
 ## The missing answer
 

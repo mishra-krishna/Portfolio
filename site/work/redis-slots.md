@@ -6,6 +6,11 @@ category: Pipeline note
 summary: A shared pool of expiring slots kept independently scaling workers within one provider account’s limit.
 next: call-platform
 skills: [redis, lua, sqs]
+card:
+  - How Redis kept
+  - {line: transcription within, at: right}
+  - big: '500'
+  - {line: concurrent jobs, at: right}
 ---
 ## One account, many workers
 

@@ -6,6 +6,10 @@ category: Multimodal AI
 summary: One benchmark bundle went from $1.27 to $0.17, with matching verdicts on 10 of 10 rules.
 next: unfinished-audit
 skills: [multimodal-models, llm-evaluation, google-gemini]
+card:
+  - Reading
+  - {line: the same ad, at: mid}
+  - {big: once, at: right}
 ---
 ## What the exhaustive checker kept rereading
 

@@ -6,6 +6,11 @@ category: Speech systems
 summary: From the first recording to 40+ call centers and 2.5M+ recordings ingested at QwikGig.
 next: redis-slots
 skills: [sqs, assemblyai, redis]
+card:
+  - Building AuditSail’s
+  - {line: call-, at: right}
+  - big: auditing
+  - {line: platform, at: mid}
 ---
 ## Follow one recording
 
