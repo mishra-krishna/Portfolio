@@ -594,6 +594,20 @@
       appendCliEntry(trimmed, 'No. 137 PORYGON\nA Pokémon that consists entirely of programming code.\nCapable of moving freely in cyberspace.');
       return;
     }
+    if (cmd === 'magi') {
+      appendCliEntry(trimmed, [
+        'MAGI SYSTEM · ad bundle review',
+        '  MELCHIOR-1   confident, evidence verified   → stands',
+        '  BALTHASAR-2  uncertain                      → second model',
+        '  CASPER-3     still undecided                → strict default',
+        'Resolution: undetermined. No vote is cast without evidence.',
+      ].join('\n'), 'accent');
+      return;
+    }
+    if (cmd === 'nhk') {
+      appendCliEntry(trimmed, 'N.H.K. conspiracy check: inconclusive.\nAuthority claimed, evidence absent. Marked undetermined.');
+      return;
+    }
     if (cmd === 'missingno' || cmd === 'missingno.') {
       appendCliEntry(trimmed, 'Rule 03: no verdict. The model ran out of tokens.\nOnce it counted as a pass. Now it is undetermined.', 'accent');
       return;
