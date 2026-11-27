@@ -207,21 +207,6 @@
     });
   });
 
-  const coverKey = document.querySelector('.cover-key');
-  if (coverKey) {
-    const still = document.querySelector('.cover-still');
-    const released = still.src;
-    const pressed = new Image();
-    pressed.onload = () => { coverKey.hidden = false; };
-    pressed.src = new URL('keyboard-cover-pressed.webp', released).href;
-    let releaseTimer;
-    coverKey.addEventListener('click', () => {
-      clearTimeout(releaseTimer);
-      still.src = pressed.src;
-      releaseTimer = setTimeout(() => { still.src = released; }, 210);
-    });
-  }
-
   const callSim = document.querySelector('[data-sim="call-platform"]');
   if (callSim) {
     const cursor = callSim.querySelector('.wave-cursor');

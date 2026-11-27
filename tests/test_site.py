@@ -38,7 +38,7 @@ class Portfolio(unittest.TestCase):
             cover = page('').partition('</section>')[0]
             for slug in ('call-platform', 'unfinished-audit', 'reading-the-same-ad'):
                 self.assertIn(f'href="/work/{slug}/"', cover)
-            self.assertIn('keyboard-cover.webp', cover)
+            self.assertIn('data-cover-model', cover)
             self.assertNotIn('world-3d', page(''))
             home = page('')
             spans = re.findall(r'\bid: (\S+)', (ROOT/'site/trace.yaml').read_text())

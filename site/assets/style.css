@@ -211,10 +211,16 @@ h1 em, h2 em, h3 em { font-family:var(--serif); font-style:italic; font-weight:4
 .cover-index a:last-child { border-bottom:1px solid var(--line); }
 .cover-index a:hover span:first-child,.cover-object a:hover,.trace-link:hover { text-decoration:underline; text-underline-offset:.2em; }
 .index-arrow { font-family:Arial,sans-serif; color:var(--dim); }
-.cover-plate { position:relative; background:#88847b; }
-.cover-still { width:100%; height:auto; aspect-ratio:5/4; }
-.cover-key { position:absolute; left:26.01%; top:41.32%; width:14%; height:18%; min-width:44px; min-height:44px; transform:translate(-50%,-50%); padding:0; background:transparent; border:0; border-radius:12%; cursor:pointer; }
-.cover-key:focus-visible { outline:2px solid white; outline-offset:4px; }
+.cover-plate { position:relative; aspect-ratio:5/4; background:radial-gradient(120% 90% at 60% 40%, var(--surface), var(--bg-alt)); border:1px solid var(--line); overflow:hidden; }
+.cover-canvas { position:absolute; inset:0; width:100%; height:100%; cursor:grab; touch-action:pan-y; }
+/* Without WebGL the same spans draw as a flat, tilted gantt. */
+.cover-slabs { position:absolute; inset:18% 10%; margin:0; padding:0; list-style:none; display:flex; flex-direction:column; justify-content:space-between; transform:perspective(900px) rotateX(38deg) rotateZ(-8deg); }
+.cover-slabs li[data-id] { position:relative; left:var(--start); width:max(var(--len),4px); height:9px; border-radius:2px; background:var(--line-strong); }
+.cover-slabs li[data-depth="0"] { height:14px; background:var(--ink); }
+.cover-slabs li[data-status="error"] { background:var(--danger); }
+.cover-slabs li[data-status="running"] { background:var(--miku); }
+.cover-tick { position:absolute; top:-6%; bottom:-6%; left:var(--start); width:1px; background:var(--line); }
+.is-live .cover-slabs { display:none; }
 .cover-object figcaption { margin-top:.7rem; display:flex; justify-content:space-between; align-items:baseline; gap:.7rem; font-size:.86rem; color:var(--dim); }
 .cover-object figcaption i { margin-inline:.27em; }
 .cover-object a,.trace-link { color:var(--ink); text-underline-offset:.32em; }
@@ -329,16 +335,10 @@ details[open] > summary .trace-name::before { transform:rotate(90deg); }
 .editorial-feature {
   margin-top:2.5rem;
   display:grid;
-  grid-template-columns:1.08fr .92fr;
-  gap:clamp(2rem, 4.5vw, 4.5rem);
-  align-items:center;
   padding-bottom:3.5rem;
   border-bottom:1px solid var(--line);
 }
-.editorial-photo { overflow:hidden; }
-.editorial-photo img { width:100%; border-radius:4px; will-change:transform; }
-.editorial-photo figcaption { margin-top:.7rem; font-family:var(--serif); font-style:italic; font-size:1.05rem; color:var(--dim); }
-.editorial-essays { display:grid; gap:2.2rem; }
+.editorial-essays { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2.2rem clamp(2rem,5vw,5rem); }
 .essay-block h3 { font-size:clamp(1.9rem, 3vw, 2.6rem); letter-spacing:-.03em; margin:.45rem 0 .75rem; }
 .essay-block p { color:var(--dim); line-height:1.68; font-size:1.01rem; }
 .essay-block strong { color:var(--ink); }
@@ -1414,7 +1414,7 @@ details[open] > summary .trace-name::before { transform:rotate(90deg); }
   *,::before,::after { animation-duration:.001ms!important; transition-duration:.001ms!important; }
 }
 @media(max-width:920px) {
-  .editorial-feature,.skills-layout,.node-grid-open,.monograph-grid,.cv-item { grid-template-columns:minmax(0,1fr); }
+  .editorial-essays,.editorial-feature,.skills-layout,.node-grid-open,.monograph-grid,.cv-item { grid-template-columns:minmax(0,1fr); }
   .foot-cols { grid-template-columns:repeat(2, minmax(0,1fr)); }
 }
 @media(max-width:590px) {
@@ -1436,10 +1436,7 @@ details[open] > summary .trace-name::before { transform:rotate(90deg); }
 @media (prefers-reduced-motion:no-preference) {
   .cover h1 > * { animation:name-rise 1.1s cubic-bezier(.2,.7,.1,1) both; }
   .cover h1 > em { animation-delay:.12s; }
-  .cover-still { animation:still-settle 1.6s cubic-bezier(.2,.7,.1,1) both; }
   @keyframes name-rise { from { opacity:0; transform:translateY(.28em); clip-path:inset(0 0 100% 0); } to { opacity:1; transform:none; clip-path:inset(-20% -5% -30% -5%); } }
-  @keyframes still-settle { from { opacity:0; transform:scale(1.06); } }
-  .cover-plate { overflow:hidden; }
   @supports (animation-timeline:view()) {
     .section-head h2,.kbd-header-row h2,.skills-copy h2,.proof-intro h2,.foot-display {
       animation:head-rise linear both; animation-timeline:view(); animation-range:entry 10% entry 70%;
@@ -1449,3 +1446,5 @@ details[open] > summary .trace-name::before { transform:rotate(90deg); }
     @keyframes bar-draw { from { transform:scaleX(0); } }
   }
 }
+
+@media (prefers-reduced-motion:no-preference) { .cover-plate { animation:plate-in 1.4s cubic-bezier(.2,.7,.1,1) both; } @keyframes plate-in { from { opacity:0; transform:translateY(1.2rem); } } }

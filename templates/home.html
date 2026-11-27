@@ -20,12 +20,20 @@
       {% endfor %}
     </nav>
   </div>
-  <figure class="cover-object">
+  <figure class="cover-object" data-cover-model>
     <div class="cover-plate">
-      <img class="cover-still" src="/assets/keyboard-cover.webp" fetchpriority="high" alt="A mechanical keyboard seen close up, with a cyan Escape key among ivory keys.">
-      <button type="button" class="cover-key" aria-label="Press the cyan Escape key" hidden></button>
+      <ol class="cover-slabs" aria-hidden="true">
+        {% for year, at in trace.ticks %}<li class="cover-tick" style="--start:{{ at }}"></li>{% endfor %}
+        {% for job in trace.children if job.get('bar') and not job.get('event') %}
+        <li data-id="{{ job.id }}" data-name="{{ job.name }}" data-status="{{ job.status }}" data-depth="0" data-months="{{ job.months }}" style="{{ job.bar }}"></li>
+        {% for beat in job.get('children', []) if beat.get('bar') %}
+        <li data-id="{{ beat.id }}" data-name="{{ beat.name }}" data-status="{{ beat.status }}" data-depth="1" data-months="{{ beat.months }}" style="{{ beat.bar }}"></li>
+        {% endfor %}
+        {% endfor %}
+      </ol>
+      <canvas class="cover-canvas" aria-hidden="true"></canvas>
     </div>
-    <figcaption><span>Mechanical keyboard <i>/</i> Detail</span><a href="#keyboard">Explore the keyboard</a></figcaption>
+    <figcaption><span data-cover-label>{{ trace.name }} <i>/</i> each slab is a span</span><a href="#trace">Open the trace</a></figcaption>
   </figure>
 </section>
 
@@ -95,10 +103,6 @@
     </div>
 
     <div class="editorial-feature">
-      <figure class="editorial-photo" data-tilt data-tilt-max="4">
-        <img src="/assets/editorial-shelf.webp" width="1200" height="896" alt="Still life with cloth-bound books, a Roman bronze coin, a Japanese ceramic vessel, a mechanical keycap, and a cyan silhouette">
-        <figcaption>Still life with a bronze medal and a keycap.</figcaption>
-      </figure>
 
       <div class="editorial-essays">
         <div class="essay-block">
