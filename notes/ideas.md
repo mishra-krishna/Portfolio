@@ -38,3 +38,20 @@ Effort: S = an hour or two, M = half a day, L = more.
 ## Bugs found while ideating
 - `/work/redis-slots/` isn't reachable from the homepage trace, and the hero's title map would raise an error if it were ever included.
 - Some figures in the context file disagree (QwikGig start: Mar vs Aug 2025). Keep date-derived details off that span.
+
+## Round 2: extravaganza (2026-11-28)
+
+Big moments, each showing something true about the work. ✅ = built.
+
+| # | Idea | What happens | Effort |
+|---|------|--------------|--------|
+| 24 ✅ | **Out of tokens** | A full-bleed inverted band. A huge serif sentence streams in token by token, stops mid-word ("ran out of tok"), and gets stamped `finish_reason: "MAX_TOKENS"`. Then: "Most scorers counted that as a pass. Mine marks it undetermined." | S |
+| 25 ✅ | **1,250 → 22** | A pinned scroll set piece: 1,250 dots, one per model call, drain as you scroll while a giant counter runs down to 22. It ends on $1.27 → $0.17 and 10/10 agreement. | S |
+| 26 🛠 | **Case-study title cards** | Each /work page opens on a full-viewport, Evangelion-grade typographic card: ragged breaks, one line blown up, the lines snapping in like cuts. No Eva colours. (Subagent building it.) | M |
+| 27 | **Diarization ribbon** | Hovering the case-study timestamps (`02:14`) lights the matching speaker turn on a waveform ribbon that runs across the call-platform page. Evidence and audio, linked. | M |
+| 28 | **Trace replay** | A ▶ on `career.run` replays the whole trace the way a trace viewer streams one: spans open in time order with a scrubbing playhead. Two years in eight seconds. | M |
+| 29 | **The scoring sheet as a stamp** | When "With guard" lands on *Undetermined*, a stamp presses onto the sheet with a slight ink bleed, like a ledger stamp. One physical moment. | S |
+| 30 | **Monograph spread** | The reading section becomes a true two-page magazine spread with a gutter shadow down the middle. Clicking a spine swings the book open in 3D to its margin note. | L |
+| 31 | **Pi heartbeat** | The 3D Pi's ACT LED blinks at the real request rate from the Pi's own access log (via the cron JSON from idea 9). It's the only live data on the page. | M |
+| 32 | **Footer night mode** | Between 00:00 and 05:00 IST the footer tagline quietly gains "still up" in the clock line. A Welcome to NHK nod that is also true of engineers. | S |
+| 33 | **Name in kana on hover** | Hovering the giant hero name crossfades it to クリシュナ・ミスラ, set in the same scale. Once, then back. | S |
