@@ -1,7 +1,7 @@
 {% macro span(s, depth=0) %}
 {% if s.get('event') %}
 <div class="trace-event" id="span-{{ s.id }}" style="--depth:{{ depth }}">
-  <div class="trace-row"><span class="trace-name">{{ s.name }}</span><span class="trace-status">event</span><span class="trace-dur"></span><span class="trace-track"><i class="trace-tick" style="{{ s.bar }}"></i></span></div>
+  <div class="trace-row"><span class="trace-name">{{ s.name }}</span><span class="trace-status">event</span><span class="trace-usage"></span><span class="trace-dur"></span><span class="trace-track"><i class="trace-tick" style="{{ s.bar }}"></i></span></div>
   <div class="trace-body">{{ s.body }}</div>
 </div>
 {% else %}
@@ -9,8 +9,9 @@
   <summary class="trace-row">
     <span class="trace-name">{{ s.name }}{% if s.get('role') %}<small>{{ s.role }}</small>{% endif %}</span>
     <span class="trace-status">{{ s.get('reason') or s.status }}</span>
+    <span class="trace-usage">{{ s.get('usage') or '—' }}</span>
     <span class="trace-dur">{% if s.get('months') %}{{ s.months }} mo{% endif %}</span>
-    <span class="trace-track">{% if s.get('bar') %}<i class="trace-bar" style="{{ s.bar }}"></i>{% endif %}</span>
+    <span class="trace-track">{% if s.get('bar') %}<i class="trace-bar" style="{{ s.bar }}"></i>{% else %}<i class="trace-unknown" title="No verified month"></i>{% endif %}</span>
   </summary>
   <div class="trace-body">
     {{ s.body }}
@@ -29,7 +30,7 @@
     </header>
     <div class="trace" role="group" aria-label="Career trace, {{ trace.start }} to {{ trace.end }}">
       <div class="trace-row trace-head" aria-hidden="true">
-        <span class="trace-name">{{ trace.name }}</span><span class="trace-status">status</span><span class="trace-dur">dur</span>
+        <span class="trace-name">{{ trace.name }}</span><span class="trace-status">status</span><span class="trace-usage">usage</span><span class="trace-dur">dur</span>
         <span class="trace-track">{% for year, at in trace.ticks %}<b style="--start:{{ at }}">{{ year }}</b>{% endfor %}</span>
       </div>
       {% for child in trace.children %}{{ span(child) }}{% endfor %}

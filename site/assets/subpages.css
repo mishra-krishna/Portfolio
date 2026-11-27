@@ -455,3 +455,24 @@
     color: #222;
   }
 }
+
+/* Trace: a usage column (measured values only) and hatched tracks for months nobody verified. */
+.trace-row { grid-template-columns:minmax(0,1fr) 10rem 8.5rem 3.2rem minmax(0,30%); }
+.trace-usage { color:var(--dim); font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.trace-unknown { position:absolute; inset:30% 0; background:repeating-linear-gradient(135deg, var(--line-strong) 0 1px, transparent 1px 7px); opacity:.55; }
+.trace-span .trace-span .trace-unknown { inset:38% 0; }
+@media (max-width:760px) {
+  .trace-row { grid-template-columns:minmax(0,1fr) auto; }
+  .trace-usage { display:none; }
+}
+.trace-fig [data-show][hidden] { display:none; }
+.fig-source { margin:0 0 .8rem; font-size:.95rem; }
+.fig-source b { display:block; font:400 .75rem var(--mono); color:var(--dim); margin-bottom:.2rem; }
+.fig-out code { display:block; font-size:.85rem; }
+.fig-verdict { display:block; margin-top:.35rem; font:.8rem var(--mono); }
+.fig-verdict.is-ok { color:var(--ink); }
+.fig-verdict.is-bad { color:var(--danger); }
+.article-ask { margin:2rem 0 .6rem; }
+.barn-diff { margin:.7rem 0 0; font:.8rem/1.6 var(--mono); white-space:pre-wrap; }
+.barn-diff del { color:var(--danger); }
+.barn-diff ins { text-decoration:none; color:var(--ink); }

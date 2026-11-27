@@ -113,6 +113,12 @@
       });
       sim.querySelector('[data-proof-scorer]').textContent = guarded ? 'With guard' : 'Original scorer';
       sim.querySelector('[data-proof-verdict]').textContent = guarded ? 'Undetermined' : 'Pass';
+      const gap = sim.querySelector('.proof-gap b');
+      if (gap) {
+        clearTimeout(gap._t);
+        gap.textContent = guarded ? (REDUCED_MOTION ? 'Undetermined' : 'Retrying alone') : 'No answer';
+        if (guarded && !REDUCED_MOTION) gap._t = setTimeout(() => { gap.textContent = 'Undetermined'; }, 900);
+      }
       sim.querySelector('[data-proof-detail]').textContent = guarded
         ? 'The guard retries the omitted rule. If it still has no answer, the checker records it as undetermined.'
         : originalDetail;
@@ -439,15 +445,26 @@
       const set = state => {
         fig.dataset.state = state;
         group.querySelectorAll('[data-state]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.state === state)));
+        fig.querySelectorAll('[data-show]').forEach(el => { el.hidden = el.dataset.show !== state; });
       };
       group.hidden = false;
-      set('before');
+      set(group.querySelector('[data-state]').dataset.state);
       group.addEventListener('click', e => {
         const b = e.target.closest('[data-state]');
         if (b) set(b.dataset.state);
       });
     });
   }
+
+  // A link to /#span-<id> opens that span and every span around it.
+  function openSpanFromHash() {
+    const el = location.hash.startsWith('#span-') && document.getElementById(location.hash.slice(1));
+    if (!el) return;
+    for (let d = el; d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;
+    el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', openSpanFromHash);
+  openSpanFromHash();
 
   initTraceFigures();
   initCallAudio();

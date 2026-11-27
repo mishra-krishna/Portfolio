@@ -1,4 +1,5 @@
 ---
+span: false-pass
 title: When an unfinished audit got a pass
 order: 2
 category: Model reliability

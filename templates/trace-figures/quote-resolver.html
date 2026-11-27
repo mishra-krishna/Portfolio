@@ -1,0 +1,13 @@
+<figure class="trace-fig" data-sim="quote-resolver">
+  <p class="fig-source"><b>Transcript</b> There’s no guarantee you’ll get a refund, and our fee is 39.9% of what you recover.</p>
+  <div class="fig-out" role="status">
+    <div data-show="exact"><code>“There’s no guarantee you’ll get a refund”</code><span class="fig-verdict is-ok">exact match · kept</span></div>
+    <div data-show="punct"><code>“**there's no guarantee** you'll get a refund.”</code><span class="fig-verdict is-ok">matches once markdown, quotes and punctuation are normalised · kept</span></div>
+    <div data-show="negation"><code>“there’s a guarantee you’ll get a refund”</code><span class="fig-verdict is-bad">close fuzzy match, but the negation disagrees · rejected</span></div>
+    <div data-show="number"><code>“our fee is 9.39% of what you recover”</code><span class="fig-verdict is-bad">close fuzzy match, but the figure changed · rejected</span></div>
+  </div>
+  <div class="fig-toggle" role="group" aria-label="Cited quotes to resolve" hidden>
+    <button type="button" data-state="exact">Exact</button><button type="button" data-state="punct">Reformatted</button><button type="button" data-state="negation">Negation flipped</button><button type="button" data-state="number">Number changed</button>
+  </div>
+  <figcaption>Illustration. The resolver tries an exact match, then a normalised match, then a fuzzy match that must keep negation and figures intact.</figcaption>
+</figure>

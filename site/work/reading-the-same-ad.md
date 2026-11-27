@@ -1,4 +1,5 @@
 ---
+span: bundle
 title: Reading the same ad once
 order: 3
 category: Multimodal AI

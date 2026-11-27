@@ -1,4 +1,5 @@
 ---
+span: build-then-buy
 title: How Redis kept transcription within 500 concurrent jobs
 order: 4
 category: Pipeline note

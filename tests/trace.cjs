@@ -12,14 +12,17 @@ const { window } = dom;
 window.matchMedia = () => ({ matches: true });
 window.eval(script);
 const figs = [...window.document.querySelectorAll('.trace-fig')];
-assert.equal(figs.length, 3);
+assert.equal(figs.length, 4);
 for (const fig of figs) {
-  assert.equal(fig.dataset.state, 'before', fig.dataset.sim);
+  const buttons = [...fig.querySelectorAll('.fig-toggle [data-state]')];
+  assert.equal(fig.dataset.state, buttons[0].dataset.state, fig.dataset.sim);
   assert.ok(!fig.querySelector('.fig-toggle').hidden);
-  const after = fig.querySelector('[data-state="after"]');
-  after.click();
-  assert.equal(fig.dataset.state, 'after');
-  assert.equal(after.getAttribute('aria-pressed'), 'true');
+  const last = buttons[buttons.length - 1];
+  last.click();
+  assert.equal(fig.dataset.state, last.dataset.state);
+  assert.equal(last.getAttribute('aria-pressed'), 'true');
+  const shown = [...fig.querySelectorAll('[data-show]')].filter(el => !el.hidden);
+  assert.deepEqual(shown.map(el => el.dataset.show), [last.dataset.state], 'exactly the chosen state is visible');
 }
 assert.equal(window.document.querySelectorAll('[data-dots] i').length, 1250);
 console.log('trace figures ok');

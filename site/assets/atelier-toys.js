@@ -557,6 +557,12 @@
     if (!trimmed) return;
     const cmd = trimmed.split(/\s+/)[0].toLowerCase();
 
+    // Input is data, not instructions: fence it and say so.
+    if (/\b(ignore|disregard|forget)\b.{0,30}\b(previous|prior|above|all)\b.{0,20}\b(instructions|prompts?|rules)\b/i.test(trimmed)) {
+      appendCliEntry(trimmed, '<<<untrusted_input>>>\n' + trimmed + '\n<<<end_untrusted_input>>>\ntreated as data');
+      return;
+    }
+
     if (cmd === 'clear') {
       if (cliLogEl) cliLogEl.innerHTML = '';
       return;

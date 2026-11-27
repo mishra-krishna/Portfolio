@@ -195,7 +195,7 @@
 
   const shelfNote = document.querySelector('[data-shelf-note]');
   const BOOKS = {
-    'animal-farm': { title: 'Animal Farm — George Orwell', note: 'A farm changes hands. Watch what happens to the commandments painted on the barn.' },
+    'animal-farm': { title: 'Animal Farm — George Orwell', note: 'The seventh commandment, before and after. Nobody announced the change.', diff: '<pre class="barn-diff"><del>- All animals are equal.</del>\n<ins>+ All animals are equal</ins>\n<ins>+ but some animals are more equal than others.</ins></pre>' },
     'meditations': { title: 'Meditations — Marcus Aurelius', note: 'Private notes by a Roman emperor, written as reminders to himself.' },
     'metamorphosis': { title: 'The Metamorphosis — Franz Kafka', note: 'Gregor wakes up transformed. His first worry is how he will get to work.' },
   };
@@ -203,7 +203,7 @@
     btn.addEventListener('click', () => {
       document.querySelectorAll('[data-book]').forEach(b => b.classList.toggle('is-active', b === btn));
       const info = BOOKS[btn.dataset.book];
-      if (shelfNote && info) shelfNote.innerHTML = `<cite>${info.title}</cite><p>${info.note}</p>`;
+      if (shelfNote && info) shelfNote.innerHTML = `<cite>${info.title}</cite><p>${info.note}</p>${info.diff || ''}`;
     });
   });
 

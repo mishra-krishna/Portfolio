@@ -53,6 +53,7 @@ children:
         start: 2026-02
         end: 2026-03
         status: ok
+        link: /work/redis-slots/
         body: |
           I built a self-hosted WhisperX and pyannote stack on a GPU instance, then replaced it with AssemblyAI inside the same queue design within about **2.5 weeks**. Owning the model was not the product.
       - id: model-choice
@@ -70,12 +71,14 @@ children:
           Some stereo files carried the same audio on both channels, so every utterance was transcribed twice. One ffmpeg `astats` pass now tells true stereo from a copy, and any failure falls back to mono, which can't duplicate.
       - id: cpu-reencode
         name: image.cpu_reencode
+        usage: "~0.1 ms / asset"
         status: ok
         body: |
           The SDK silently re-encoded every image to PNG: **0.9–3.4 s** of CPU per asset, blocking the event loop. After the fix it takes **~0.1 ms**, with byte-identical regression tests.
       - id: evidence-recovery
         name: evidence.recovery
         status: ok
+        figure: quote-resolver
         body: |
           Quotes the model cited kept failing to match the source after markdown, punctuation and smart quotes. I rebuilt the normalisation. Checked on real traces, evidence recovery went from **0/9 to 9/9 rules**.
       - id: false-pass
@@ -124,11 +127,13 @@ children:
           My first shared library was a broad SDK with 315 tests, and nobody adopted it. I narrowed it to the contract around the model call: *the library owns the contract, the service owns its dependencies*. **19 releases** later, **9 services** run on it, and one release corrected a ~2× cost over-estimate everywhere at once.
       - id: guideline-agent
         name: agent.guidelines
+        usage: "<4 min · $0.38"
         status: running
         body: |
           Turns a regulatory document into the rules the audits run on. It fans out across eight UK regimes, and a citation ledger checks every citation against the sources actually retrieved during the run. Quick runs finish in under 4 minutes for $0.38. Still in dev/test.
       - id: bundle
         name: bundle.decompose
+        usage: "$0.17 · 22 calls"
         start: 2026-11
         end: 2026-11
         status: ok
