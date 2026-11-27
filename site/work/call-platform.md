@@ -1,0 +1,23 @@
+---
+title: Building AuditSail’s call-auditing platform
+order: 1
+category: Speech systems
+summary: From the first recording to 40+ call centers and 2.5M+ recordings ingested at QwikGig.
+next: redis-slots
+skills: [sqs, assemblyai, redis]
+---
+## Follow one recording
+
+A call arrives as an audio file in object storage. A queue hands a reference to a worker, which requests a transcript and labels the turns by speaker. Now the checker can ask a specific question about what the agent said, with the customer’s words kept separate.
+
+When the checker reports a violation, the service matches its quoted evidence back to the transcript. A reviewer can jump to that timestamp and listen. Severity comes from the client’s rule. The model’s confidence in its own answer never sets the penalty.
+
+## From a prototype to a service
+
+At QwikGig I worked with the founders to translate a manual sampling process into a product. I led two engineers through the move from prototypes to production. Our first speech stack ran WhisperX and pyannote on GPUs. Moving transcription to AssemblyAI shifted the engineering work toward queues, provider limits, and safe recovery.
+
+During my time at QwikGig, the platform reached **40+ call centers** and ingested **2.5M+ recordings**. Those figures describe cumulative adoption through August 2026.
+
+## One platform, two chapters
+
+I continued with the product at AuditSail in September 2026. As its sole AI engineer, I took ownership of 15 live services, consolidated shared reliability and cost reporting, and extended the checker to whole ad bundles.

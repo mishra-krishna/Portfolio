@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="wrap blog">
+  <a class="back" href="/#work">← Selected work</a>
+  <div class="section-head" style="margin-top:1.5rem">
+    <div>
+      <span class="folio-tag">SEPARATE INSTANCE // WRITEFREELY ON RASPBERRY PI</span>
+      <h1>Writing<span class="period">.</span></h1>
+    </div>
+  </div>
+  <p class="blog-intro">Long-form writing does not live inside this portfolio. My essays are published on a separate, distraction-free <strong>WriteFreely</strong> instance (Go, Markdown, and ActivityPub) self-hosted on the same Raspberry Pi running this site.</p>
+  {% if posts %}
+    {% with items=posts %}{% include "postlist.html" %}{% endwith %}
+  {% else %}
+    <div class="writefreely-ledger">
+      <dl class="spec-table">
+        <div><dt>Platform</dt><dd>WriteFreely (AGPL · Go binary)</dd></div>
+        <div><dt>Federation</dt><dd>ActivityPub / Fediverse native</dd></div>
+        <div><dt>Host Hardware</dt><dd>Same Raspberry Pi serving this portfolio</dd></div>
+      </dl>
+      <p class="wf-note">For local build tests with temporary Markdown fixtures, pass <code>--posts PATH</code> to <code>build.py</code>.</p>
+    </div>
+  {% endif %}
+
+  <details class="wf-inspector">
+    <summary>Inspect ActivityPub / WebFinger Payload</summary>
+    <div class="wf-inspector-body">
+      <p class="wf-meta-line">WriteFreely runs as an isolated Go + Markdown binary alongside this static portfolio on the Raspberry Pi, exposing standard RFC 7033 WebFinger discovery and ActivityStreams JSON-LD objects to the Fediverse.</p>
+      <div class="wf-tabs" role="tablist" aria-label="ActivityPub federation payload format">
+        <button type="button" class="lab-btn is-active" role="tab" aria-selected="true" aria-controls="wf-panel-webfinger" data-wf-tab="webfinger">WebFinger (RFC 7033)</button>
+        <button type="button" class="lab-btn" role="tab" aria-selected="false" aria-controls="wf-panel-note" data-wf-tab="note">ActivityPub Note (JSON-LD)</button>
+      </div>
+      <pre class="wf-payload" id="wf-panel-webfinger" role="tabpanel" data-wf-panel="webfinger"><code>GET /.well-known/webfinger?resource=acct:krishna@writefreely.local
+Accept: application/jrd+json
+
+{
+  "subject": "acct:krishna@writefreely.local",
+  "aliases": [
+    "https://writefreely.local/krishna"
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "type": "application/activity+json",
+      "href": "https://writefreely.local/api/collections/krishna"
+    }
+  ]
+}</code></pre>
+      <pre class="wf-payload" id="wf-panel-note" role="tabpanel" data-wf-panel="note" hidden><code>GET /api/collections/krishna/posts/evidence-over-authority
+Accept: application/activity+json
+
+{
+  "@context": "https://www.w3.org/ns/activitystreams",
+  "id": "https://writefreely.local/api/posts/evidence-over-authority",
+  "type": "Note",
+  "attributedTo": "https://writefreely.local/api/collections/krishna",
+  "to": ["https://www.w3.org/ns/activitystreams#Public"],
+  "mediaType": "text/markdown",
+  "content": "&lt;p&gt;Long-form Markdown rendered by WriteFreely (Go) and federated out-of-band from the static portfolio root.&lt;/p&gt;"
+}</code></pre>
+    </div>
+  </details>
+</section>
+{% endblock %}

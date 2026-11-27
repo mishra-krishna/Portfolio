@@ -1,0 +1,36 @@
+<figure class="audit-proof" id="missing-answer" data-sim="unfinished-audit">
+  <figcaption>Scoring sheet <span>Reconstruction · July 2026</span></figcaption>
+  <div class="proof-sheet">
+    <ol class="proof-rules">
+      <li><span>Disclosure present</span><b>Answered</b></li>
+      <li><span>Agent identified</span><b>Answered</b></li>
+      <li class="proof-gap"><span>Terms explained</span><b>No answer</b></li>
+    </ol>
+    <aside class="proof-note">
+      <p>The model ran out of tokens here. The third rule never got a verdict.</p>
+    </aside>
+  </div>
+  <div class="proof-result">
+    <div role="status" aria-atomic="true">
+      <span class="proof-label" data-proof-scorer>Original scorer</span>
+      <strong data-proof-verdict>Pass</strong>
+    </div>
+    <p data-proof-detail>Two answers came back clean. Counting violations let the whole batch pass.</p>
+  </div>
+  <div class="proof-modes" role="group" aria-label="Compare scoring behavior" hidden>
+    <button type="button" data-proof-mode="original" aria-pressed="true">Original scorer</button>
+    <button type="button" data-proof-mode="guarded" aria-pressed="false">With guard</button>
+  </div>
+  <details class="proof-transcript">
+    <summary>Inspect the model output</summary>
+    <div class="proof-console">
+      <pre data-audit-code>[
+  {"rule": "R1", "violated": false},
+  {"rule": "R2", "violated": false},
+  {"rule": "R3", "stat</pre>
+      <p data-audit-badge role="status">Stopped · MAX_TOKENS</p>
+    </div>
+    <button type="button" data-audit-stream hidden>Replay output</button>
+  </details>
+  <noscript><p>With the guard, the checker retries the omitted rule. If it still has no answer, the verdict is undetermined.</p></noscript>
+</figure>

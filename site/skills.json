@@ -1,0 +1,560 @@
+[
+  {
+    "name": "Languages & backend",
+    "slug": "languages-backend",
+    "entries": [
+      {
+        "name": "Python",
+        "slug": "python",
+        "meaning": "A general-purpose language with libraries for services, data processing, and machine learning.",
+        "use": "I built the Python workers that take a call recording from queued audio to a transcript and a compliance result.",
+        "origin": "Guido van Rossum began Python at CWI in the Netherlands, drawing on his experience with the ABC language.",
+        "source": "https://docs.python.org/3/faq/general.html",
+        "project": "call-platform"
+      },
+      {
+        "name": "SQL",
+        "slug": "sql",
+        "meaning": "A language for querying and updating relational data.",
+        "use": "At Anagram Media Labs, I tuned PostgreSQL queries and indexes as our collection grew from one million influencer records to 4.5 million.",
+        "origin": "In 1974, Donald Chamberlin and Raymond Boyce described SEQUEL, an English-like language for accessing relational data at IBM.",
+        "source": "https://research.ibm.com/publications/sequel-a-struciured-english-query-language",
+        "project": null
+      },
+      {
+        "name": "Lua",
+        "slug": "lua",
+        "meaning": "A small scripting language that can run inside another application, including Redis.",
+        "use": "I used Lua inside Redis to claim transcription slots atomically. Two workers arriving together could not take the same remaining slot.",
+        "origin": "A team at PUC-Rio developed Lua in Brazil in 1993 to make software extensible through a small embedded language.",
+        "source": "https://www.lua.org/history.html",
+        "project": "redis-slots"
+      },
+      {
+        "name": "TypeScript",
+        "slug": "typescript",
+        "meaning": "A language that adds static type checking to JavaScript.",
+        "use": "I worked in the backend team’s TypeScript code to fix how dashboard scores were aggregated when events arrived twice.",
+        "origin": "Microsoft released TypeScript publicly in 2012 after developing it to help teams maintain larger JavaScript programs.",
+        "source": "https://devblogs.microsoft.com/typescript/ten-years-of-typescript/",
+        "project": "call-platform"
+      },
+      {
+        "name": "Node.js",
+        "slug": "node-js",
+        "meaning": "A runtime for executing JavaScript on servers and in background workers.",
+        "use": "I traced an incorrect hourly average through the Node.js backend and fixed the update that overwrote accumulated scores.",
+        "origin": "Node’s 2009 release notes already describe an event-emitter interface, an early building block of its asynchronous design.",
+        "source": "https://nodejs.org/download/release/v0.10.41/docs/changelog.html",
+        "project": "call-platform"
+      },
+      {
+        "name": "FastAPI",
+        "slug": "fastapi",
+        "meaning": "A Python framework for exposing typed HTTP endpoints.",
+        "use": "I built a FastAPI document check at QwikGig that could stop a claims letter from being sent if its supporting PDF failed validation.",
+        "origin": "Creator Sebastián Ramírez drew on Starlette’s web layer and Pydantic’s data validation to build the framework.",
+        "source": "https://fastapi.tiangolo.com/alternatives/",
+        "project": null
+      },
+      {
+        "name": "Pydantic",
+        "slug": "pydantic",
+        "meaning": "A Python library that validates data against declared types and can export a JSON Schema.",
+        "use": "I generated structured-response schemas from Pydantic so the primary model and its fallback had to return the same fields.",
+        "origin": "Samuel Colvin first released Pydantic as a side project in 2017.",
+        "source": "https://pydantic.dev/articles/pydantic-validation-10-billion-downloads",
+        "project": "unfinished-audit"
+      },
+      {
+        "name": "asyncio",
+        "slug": "asyncio",
+        "meaning": "Python’s event loop and tools for coordinating asynchronous tasks.",
+        "use": "I used asyncio to run separate research tasks for individual regulatory regimes before consolidating their results in the guideline engine.",
+        "origin": "Guido van Rossum proposed a shared event loop and a standard asynchronous I/O API in PEP 3156 in 2012.",
+        "source": "https://peps.python.org/pep-3156/",
+        "project": null
+      },
+      {
+        "name": "BullMQ",
+        "slug": "bullmq",
+        "meaning": "A job-queue library that lets background workers claim, process, and retry work.",
+        "use": "I fixed dashboard aggregation in a pipeline using BullMQ, Redis Streams, and PostgreSQL. Retrying an event had to leave each call counted once.",
+        "origin": "BullMQ followed Bull, the earlier Redis queue library. Its maintainers distinguish the newer project’s TypeScript integration from its predecessor.",
+        "source": "https://docs.bullmq.io/bull/introduction",
+        "project": "call-platform"
+      },
+      {
+        "name": "server-sent events",
+        "slug": "server-sent-events",
+        "meaning": "An HTTP stream that lets a server send updates to a browser over an open connection.",
+        "use": "I stored each guideline-generation event before streaming it. After a disconnect, the client could resume from the last event it saw.",
+        "origin": "The W3C’s 2009 EventSource draft already specified an event stream, automatic reconnection, and a last-event identifier.",
+        "source": "https://www.w3.org/TR/2009/WD-eventsource-20090423/",
+        "project": null
+      }
+    ]
+  },
+  {
+    "name": "Data & storage",
+    "slug": "data-storage",
+    "entries": [
+      {
+        "name": "PostgreSQL",
+        "slug": "postgresql",
+        "meaning": "A relational database that can keep related updates consistent in one transaction.",
+        "use": "At Anagram Media Labs, I maintained influencer profiles in PostgreSQL on RDS and moved the media files to S3 while keeping their references intact.",
+        "origin": "PostgreSQL descends from the POSTGRES research project at the University of California, Berkeley.",
+        "source": "https://www.postgresql.org/docs/16/history.html",
+        "project": null
+      },
+      {
+        "name": "MongoDB",
+        "slug": "mongodb",
+        "meaning": "A document database that stores nested records and indexes their fields.",
+        "use": "I stored transcripts and audit results by recording ID, so processing the same recording again updated its existing record.",
+        "origin": "The database grew out of an open-source cloud platform that the company then called 10gen began building in 2007.",
+        "source": "https://www.mongodb.com/company/newsroom/press-releases/10gen-announces-solutions-name-change-mongodb-inc",
+        "project": "call-platform"
+      },
+      {
+        "name": "Redis",
+        "slug": "redis",
+        "meaning": "An in-memory data store that multiple services can use to share state.",
+        "use": "My transcription workers shared 500 slots across the fleet. If a worker crashed, its slot expired so another recording could proceed.",
+        "origin": "Salvatore Sanfilippo started Redis to help scale LLOOGG, his real-time web log analysis service.",
+        "source": "https://redis.io/docs/latest/develop/get-started/faq/",
+        "project": "redis-slots"
+      },
+      {
+        "name": "Redis Streams",
+        "slug": "redis-streams",
+        "meaning": "An append-only sequence of events with identifiers that consumers can use to track progress.",
+        "use": "Our transcription service published dashboard updates to Redis Streams. I later fixed the downstream counting and redelivery logic.",
+        "origin": "Redis introduced the stream data type in version 5.0, adding an append-only log and consumer groups.",
+        "source": "https://redis.io/docs/latest/develop/data-types/streams/",
+        "project": "call-platform"
+      },
+      {
+        "name": "Elasticsearch",
+        "slug": "elasticsearch",
+        "meaning": "A search engine that indexes documents so text can be found by word or phrase.",
+        "use": "I indexed call transcripts for phrase search alongside the records kept for processing and audit history.",
+        "origin": "Shay Banon released the first open-source version of Elasticsearch in 2010.",
+        "source": "https://www.elastic.co/search-labs/blog/elasticsearch-history-15-years",
+        "project": "call-platform"
+      },
+      {
+        "name": "ETL",
+        "slug": "etl",
+        "meaning": "A process for extracting data, transforming it into a consistent form, and loading it into a destination.",
+        "use": "At Anagram Media Labs, my Python ETL jobs turned scraped influencer profiles into rows in a database that grew to 4.5 million records.",
+        "origin": "ETL grew out of the need to consolidate data from different operational systems for analysis in a warehouse.",
+        "source": "https://aws.amazon.com/what-is/etl/",
+        "project": null
+      }
+    ]
+  },
+  {
+    "name": "Generative AI",
+    "slug": "generative-ai",
+    "entries": [
+      {
+        "name": "Generative AI",
+        "slug": "generative-ai",
+        "meaning": "Models that generate new content, such as text or images, based on patterns learned from examples.",
+        "use": "I built guideline generation that turns regulatory sources into draft rules and checks their citations against the retrieved material.",
+        "origin": "One milestone was the 2014 generative adversarial network paper. Its authors trained a generator alongside a second network that tried to distinguish generated examples from real ones.",
+        "source": "https://arxiv.org/abs/1406.2661",
+        "project": null
+      },
+      {
+        "name": "LLMs",
+        "slug": "llms",
+        "meaning": "Large language models learn patterns in token sequences and can produce text or structured responses.",
+        "use": "I checked whether the model finished answering every requested rule before accepting an audit result.",
+        "origin": "The 2020 GPT-3 paper showed how a large language model could perform new tasks from a few examples supplied in its prompt.",
+        "source": "https://arxiv.org/abs/2005.14165",
+        "project": "unfinished-audit"
+      },
+      {
+        "name": "Anthropic Claude",
+        "slug": "anthropic-claude",
+        "meaning": "A family of language models used for tasks such as analysis, writing, and tool use.",
+        "use": "I used Sonnet for thorough guideline runs and Haiku for quicker ones. Each run checked its citations against sources it had retrieved.",
+        "origin": "Anthropic introduced Claude in March 2023 after research on training a helpful assistant through human and AI feedback.",
+        "source": "https://www.anthropic.com/news/introducing-claude",
+        "project": null
+      },
+      {
+        "name": "Google Gemini",
+        "slug": "google-gemini",
+        "meaning": "A family of models that can interpret multiple kinds of input, including text, images, and video.",
+        "use": "I replaced a slow frame-by-frame captioning experiment with a single Gemini request over the whole ad video.",
+        "origin": "Google introduced Gemini in December 2023 as a model family trained across multiple modalities from the beginning.",
+        "source": "https://deepmind.google/blog/introducing-gemini-our-largest-and-most-capable-ai-model/",
+        "project": "reading-the-same-ad"
+      },
+      {
+        "name": "OpenAI",
+        "slug": "openai",
+        "meaning": "A provider of models and APIs for generating and interpreting text, images, and other inputs.",
+        "use": "An early QwikGig batch job used OpenAI to compare call transcripts with written rules and attach a report to each call.",
+        "origin": "OpenAI announced its formation as an AI research organization in December 2015.",
+        "source": "https://openai.com/index/introducing-openai/",
+        "project": "call-platform"
+      },
+      {
+        "name": "tool calling",
+        "slug": "tool-calling",
+        "meaning": "A model requests a named operation with structured arguments. The application executes the operation and can return its result.",
+        "use": "I used OpenAI tool calling in the regulator-grounded guideline assistant to connect language requests to application logic.",
+        "origin": "OpenAI’s June 2023 API update exposed function descriptions and let models return the arguments for a function call.",
+        "source": "https://openai.com/index/function-calling-and-other-api-updates/",
+        "project": null
+      },
+      {
+        "name": "Perplexity",
+        "slug": "perplexity",
+        "meaning": "An AI search service that can ground generated answers in material retrieved from the web.",
+        "use": "I used Perplexity Sonar in the first guideline generator, with a search-grounded Gemini fallback if the primary call failed.",
+        "origin": "Perplexity’s Sonar API made its web-grounded answer generation available to other applications before the company introduced its Agent API.",
+        "source": "https://www.perplexity.ai/en-GB/hub/blog/agent-api-one-place-to-build-with-llms-the-web-and-agents",
+        "project": null
+      },
+      {
+        "name": "LangChain",
+        "slug": "langchain",
+        "meaning": "A framework for connecting language models with application steps and external data.",
+        "use": "At MedWander, I built a healthcare chatbot with LangChain and served it through FastAPI.",
+        "origin": "LangChain began as an open-source project in October 2022 to help developers build applications around language models.",
+        "source": "https://blog.langchain.com/announcing-our-10m-seed-round-led-by-benchmark/",
+        "project": null
+      },
+      {
+        "name": "RAG",
+        "slug": "rag",
+        "meaning": "Retrieval-augmented generation supplies a model with relevant source passages when it produces an answer.",
+        "use": "I retrieved FCA Handbook provisions for the guideline engine and checked that quoted passages came from sources fetched in that run.",
+        "origin": "Patrick Lewis and colleagues named the approach in 2020, combining a sequence generator with an external store of retrievable passages.",
+        "source": "https://arxiv.org/abs/2005.11401",
+        "project": null
+      },
+      {
+        "name": "AI agents",
+        "slug": "ai-agents",
+        "meaning": "Systems in which a model can use tools and intermediate observations to carry out a task over several steps.",
+        "use": "I built an agent that routed guideline requests, gathered evidence across regulatory regimes, and repaired or held back rules with invalid citations.",
+        "origin": "The 2022 ReAct paper demonstrated models interleaving reasoning with actions and using observations to guide later steps.",
+        "source": "https://arxiv.org/abs/2210.03629",
+        "project": null
+      },
+      {
+        "name": "multimodal models",
+        "slug": "multimodal-models",
+        "meaning": "Models that learn from or interpret more than one type of input, such as text and images.",
+        "use": "My ad checker extracted facts from the creative and reused them across headline combinations in the same bundle.",
+        "origin": "In 2021 the CLIP researchers showed that training on images paired with natural-language descriptions could support new visual recognition tasks.",
+        "source": "https://arxiv.org/abs/2103.00020",
+        "project": "reading-the-same-ad"
+      },
+      {
+        "name": "LLM evaluation",
+        "slug": "llm-evaluation",
+        "meaning": "Measuring a model’s behavior on defined examples against an explicit reference or criterion.",
+        "use": "I compared the redesigned bundle checker with the exhaustive baseline. On one fixture, they agreed on the status of all ten rules.",
+        "origin": "The 2022 HELM project evaluated language models across scenarios and multiple dimensions to make comparisons more transparent.",
+        "source": "https://arxiv.org/abs/2211.09110",
+        "project": "reading-the-same-ad"
+      }
+    ]
+  },
+  {
+    "name": "Speech, vision & language",
+    "slug": "speech-vision-language",
+    "entries": [
+      {
+        "name": "AssemblyAI",
+        "slug": "assemblyai",
+        "meaning": "A hosted speech API that transcribes recordings and can label speakers.",
+        "use": "I moved our call pipeline from a self-hosted GPU worker to AssemblyAI. We coordinated the account’s 500 concurrent jobs across workers.",
+        "origin": "Dylan Fox founded AssemblyAI to make speech models accessible to developers. The company joined Y Combinator’s summer 2017 batch.",
+        "source": "https://www.ycombinator.com/companies/assemblyai",
+        "project": "call-platform"
+      },
+      {
+        "name": "Automatic speech recognition",
+        "slug": "automatic-speech-recognition",
+        "meaning": "Software that turns spoken audio into text.",
+        "use": "In the call checker, speech recognition produced the transcript that reviewers could trace back to the original audio.",
+        "origin": "In 1961, IBM demonstrated Shoebox, a recognizer with a vocabulary of ten digits and six command words.",
+        "source": "https://www.ibm.com/history/voice-recognition",
+        "project": "call-platform"
+      },
+      {
+        "name": "WhisperX",
+        "slug": "whisperx",
+        "meaning": "A speech pipeline that combines transcription with word-level alignment.",
+        "use": "I tried WhisperX in our self-hosted GPU pipeline before switching to a managed transcription provider.",
+        "origin": "The WhisperX researchers introduced forced alignment and voice activity detection to improve long-form Whisper transcripts and word timings.",
+        "source": "https://arxiv.org/abs/2303.00747",
+        "project": "call-platform"
+      },
+      {
+        "name": "pyannote",
+        "slug": "pyannote",
+        "meaning": "An open-source toolkit for segmenting speech and identifying speaker turns.",
+        "use": "The self-hosted transcription prototype used pyannote to separate speakers before their turns reached the checker.",
+        "origin": "Hervé Bredin and collaborators presented pyannote.audio as reusable neural building blocks for speaker diarization.",
+        "source": "https://arxiv.org/abs/1911.01255",
+        "project": "call-platform"
+      },
+      {
+        "name": "Speaker diarization",
+        "slug": "speaker-diarization",
+        "meaning": "The task of identifying which speaker is talking at each point in a recording.",
+        "use": "Labelled turns let the call checker attribute a disclosure to the agent or the customer.",
+        "origin": "NIST’s 2003 Rich Transcription evaluation included a “Who Spoke When” task on news and telephone conversations.",
+        "source": "https://www.nist.gov/itl/iad/mltg/rich-transcription-evaluation",
+        "project": "call-platform"
+      },
+      {
+        "name": "CUDA",
+        "slug": "cuda",
+        "meaning": "NVIDIA’s programming platform for parallel work on GPUs.",
+        "use": "At MedWander I used GPU acceleration in a pipeline that extracted text and named entities. The pipeline ran 30% faster after optimization.",
+        "origin": "NVIDIA introduced CUDA in 2006 so general-purpose computations could use its GPUs independently of graphics APIs.",
+        "source": "https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/introduction.html",
+        "project": null
+      },
+      {
+        "name": "OCR",
+        "slug": "ocr",
+        "meaning": "Optical character recognition turns text in an image into machine-readable characters.",
+        "use": "At MedWander the first stage of our extraction pipeline recovered text for the entity recognizer. It helped produce more than 1,500 leads.",
+        "origin": "An early application was the Kurzweil reading machine, which converted printed pages into speech for blind readers in the 1970s.",
+        "source": "https://archive.computerhistory.org/resources/access/text/2024/01/102655138-05-04-acc.pdf",
+        "project": null
+      },
+      {
+        "name": "PyTesseract",
+        "slug": "pytesseract",
+        "meaning": "A Python interface to the Tesseract OCR engine.",
+        "use": "I used PyTesseract at MedWander before passing recognized text into the language-processing pipeline.",
+        "origin": "The project connects Python image processing to Tesseract’s command-line engine and exposes its text and bounding-box results.",
+        "source": "https://github.com/madmaze/pytesseract",
+        "project": null
+      },
+      {
+        "name": "NLP",
+        "slug": "nlp",
+        "meaning": "Natural language processing covers computational methods for working with human language.",
+        "use": "At MedWander I used NLP to identify entities in extracted text and classify a collection of more than 20,000 keywords.",
+        "origin": "A 1954 Georgetown–IBM demonstration translated selected Russian sentences into English, an early public example of computational language processing.",
+        "source": "https://www.ibm.com/history/machine-aided-translation",
+        "project": null
+      },
+      {
+        "name": "Named entity recognition",
+        "slug": "named-entity-recognition",
+        "meaning": "A task that identifies spans of text referring to entities such as people and organizations.",
+        "use": "At MedWander I extracted named entities from OCR output to turn unstructured material into lead records.",
+        "origin": "The 1995 MUC-6 evaluation made named entity recognition a shared evaluation task for information-extraction systems.",
+        "source": "https://aclanthology.org/M95-1001/",
+        "project": null
+      },
+      {
+        "name": "BERT",
+        "slug": "bert",
+        "meaning": "A transformer encoder pretrained to represent words in their surrounding context.",
+        "use": "BERT was part of the OCR and entity-extraction work I did at MedWander.",
+        "origin": "Devlin and coauthors pretrained a deeply bidirectional transformer and showed it could be fine-tuned for several language tasks.",
+        "source": "https://aclanthology.org/N19-1423/",
+        "project": null
+      },
+      {
+        "name": "RoBERTa",
+        "slug": "roberta",
+        "meaning": "A BERT-style language model trained with a revised pretraining recipe.",
+        "use": "At MedWander I worked with RoBERTa alongside BERT in our text-extraction pipeline.",
+        "origin": "Liu and colleagues revisited BERT’s pretraining in 2019, studying changes such as longer training and dynamic masking.",
+        "source": "https://arxiv.org/abs/1907.11692",
+        "project": null
+      },
+      {
+        "name": "spaCy",
+        "slug": "spacy",
+        "meaning": "A Python library for processing text with pipelines for linguistic analysis and entity recognition.",
+        "use": "I used spaCy in MedWander’s pipeline to extract structured entities from recognized text.",
+        "origin": "First released in 2015, spaCy was designed for practical use of language-processing pipelines in Python.",
+        "source": "https://spacy.io/",
+        "project": null
+      },
+      {
+        "name": "Transformers",
+        "slug": "transformers",
+        "meaning": "Neural architectures that use attention to relate elements in a sequence.",
+        "use": "I used transformer models to classify more than 20,000 keywords at MedWander, reducing the need for a paid classification service.",
+        "origin": "Vaswani and colleagues introduced the Transformer in 2017 for machine translation, using attention in place of recurrence.",
+        "source": "https://arxiv.org/abs/1706.03762",
+        "project": null
+      }
+    ]
+  },
+  {
+    "name": "Cloud & infrastructure",
+    "slug": "cloud-infrastructure",
+    "entries": [
+      {
+        "name": "AWS",
+        "slug": "aws",
+        "meaning": "A collection of managed computing, storage, networking, and application services.",
+        "use": "I designed the AWS queue and worker architecture behind AuditSail’s speech pipeline.",
+        "origin": "AWS grew out of Amazon’s experience building reusable infrastructure services for its own developers.",
+        "source": "https://aws.amazon.com/about-aws/our-origins/",
+        "project": "call-platform"
+      },
+      {
+        "name": "SQS",
+        "slug": "sqs",
+        "meaning": "A managed message queue that lets producers and workers operate independently.",
+        "use": "Audio jobs waited in SQS until a transcription worker could reserve capacity. Workers extended visibility for long calls.",
+        "origin": "Amazon introduced Simple Queue Service in 2004 to exchange messages between distributed applications.",
+        "source": "https://aws.amazon.com/about-aws/whats-new/2004/11/03/introducing-the-amazon-simple-queue-service/",
+        "project": "redis-slots"
+      },
+      {
+        "name": "EC2",
+        "slug": "ec2",
+        "meaning": "A service for running virtual machines with a chosen operating system and compute capacity.",
+        "use": "EC2 instances ran our transcription workers. Adding instances increased processing capacity while Redis coordinated their shared quota.",
+        "origin": "EC2 was already expanding its public beta in 2006, giving developers access to on-demand compute instances.",
+        "source": "https://aws.amazon.com/blogs/aws/ec2_beta_expans_1/",
+        "project": "redis-slots"
+      },
+      {
+        "name": "ECS",
+        "slug": "ecs",
+        "meaning": "A managed service for scheduling and running containers.",
+        "use": "I ran the product API for the second-generation guideline agent on ECS Fargate, separately from the agent runtime.",
+        "origin": "Amazon announced EC2 Container Service in 2014 for scheduling Docker containers across a cluster.",
+        "source": "https://aws.amazon.com/about-aws/whats-new/2014/11/13/introducing-amazon-ec2-container-service/",
+        "project": null
+      },
+      {
+        "name": "Lambda",
+        "slug": "lambda",
+        "meaning": "A service that runs functions in response to requests or events.",
+        "use": "At QwikGig I built a Lambda-hosted chatbot that answered questions about insurance-claims data.",
+        "origin": "The 2014 Lambda preview supported Node.js functions that could respond to events from other AWS services.",
+        "source": "https://aws.amazon.com/blogs/aws/aws-lambda-turns-ten-the-first-decade-of-serverless-innovation/",
+        "project": null
+      },
+      {
+        "name": "Bedrock",
+        "slug": "bedrock",
+        "meaning": "An AWS service that exposes foundation models through managed APIs.",
+        "use": "I used Anthropic Claude on Bedrock in the guideline agent that drafts and extracts regulatory rules.",
+        "origin": "Amazon Bedrock reached general availability in September 2023, offering models from several providers through AWS.",
+        "source": "https://aws.amazon.com/about-aws/whats-new/2023/09/amazon-bedrock-generally-available/",
+        "project": null
+      },
+      {
+        "name": "CodeArtifact",
+        "slug": "codeartifact",
+        "meaning": "A managed package repository for sharing versioned software dependencies.",
+        "use": "I published 19 versions of AuditSail’s shared AI library to CodeArtifact as nine services migrated to it.",
+        "origin": "AWS introduced CodeArtifact in 2020 as a managed repository for development teams’ software packages.",
+        "source": "https://aws.amazon.com/about-aws/whats-new/2020/06/introducing-aws-codeartifact-a-fully-managed-software-artifact-repository-service/",
+        "project": null
+      },
+      {
+        "name": "RDS",
+        "slug": "rds",
+        "meaning": "A managed relational database service that handles database infrastructure and maintenance.",
+        "use": "At Anagram Media Labs I worked on a PostgreSQL database on RDS as it grew from one million to 4.5 million influencer records.",
+        "origin": "The first RDS offering, announced in 2009, provided a managed MySQL database.",
+        "source": "https://aws.amazon.com/about-aws/whats-new/2009/10/27/introducing-amazon-relational-database-service/",
+        "project": null
+      },
+      {
+        "name": "S3",
+        "slug": "s3",
+        "meaning": "An object store for retrieving files by key.",
+        "use": "At Anagram Media Labs I moved media out of RDS and into S3, keeping relational references to the objects.",
+        "origin": "Amazon launched Simple Storage Service in March 2006 to make scalable object storage available through an API.",
+        "source": "https://aws.amazon.com/blogs/aws/twenty-years-of-amazon-s3-and-building-whats-next/",
+        "project": null
+      },
+      {
+        "name": "Docker",
+        "slug": "docker",
+        "meaning": "A platform for packaging applications and their dependencies into container images.",
+        "use": "We packaged AuditSail services in containers. I also used a Dockerized FastAPI harness to exercise the call-intake path.",
+        "origin": "Solomon Hykes publicly demonstrated Docker at PyCon in 2013.",
+        "source": "https://www.docker.com/blog/docker-11-year-anniversary/",
+        "project": "call-platform"
+      },
+      {
+        "name": "Dead-letter queues",
+        "slug": "dead-letter-queues",
+        "meaning": "Queues that isolate messages a worker cannot process successfully.",
+        "use": "Our transcription workers separated permanent failures from transient retries so a bad recording could be investigated independently.",
+        "origin": "SQS added native dead-letter queues in 2014, allowing repeatedly unprocessed messages to move to a separate queue.",
+        "source": "https://aws.amazon.com/about-aws/whats-new/2014/01/29/amazon-sqs-announces-dead-letter-queues/",
+        "project": "call-platform"
+      }
+    ]
+  },
+  {
+    "name": "Observability & delivery",
+    "slug": "observability-delivery",
+    "entries": [
+      {
+        "name": "OpenTelemetry",
+        "slug": "opentelemetry",
+        "meaning": "An open standard and toolkit for instrumenting services with traces, metrics, and logs.",
+        "use": "Our team instrumented the speech services, and I consolidated correlated logging in the shared AI library.",
+        "origin": "OpenTracing and OpenCensus merged in 2019 to form OpenTelemetry.",
+        "source": "https://opentelemetry.io/blog/2026/otel-grad-now-what/",
+        "project": "call-platform"
+      },
+      {
+        "name": "Langfuse",
+        "slug": "langfuse",
+        "meaning": "An observability platform for tracing model calls, prompts, evaluations, and cost.",
+        "use": "I rolled out tracing across our AI services and used it to reconcile the ad checker’s model cost against stored results.",
+        "origin": "Langfuse launched in 2023 as open-source product analytics for applications using large language models.",
+        "source": "https://langfuse.com/blog/product-analytics-for-LLM-apps",
+        "project": "reading-the-same-ad"
+      },
+      {
+        "name": "LLMOps",
+        "slug": "llmops",
+        "meaning": "The practice of evaluating, observing, and operating systems powered by large language models.",
+        "use": "I tracked calls and costs across services, versioned prompts, and evaluated incomplete model answers before allowing a release verdict.",
+        "origin": "An early example of tooling for this practice was Langfuse’s 2023 launch, which tracked model quality, cost, and latency by release.",
+        "source": "https://langfuse.com/blog/product-analytics-for-LLM-apps",
+        "project": "unfinished-audit"
+      },
+      {
+        "name": "CI/CD",
+        "slug": "ci-cd",
+        "meaning": "Practices that integrate changes frequently and automate checks and delivery.",
+        "use": "I set shared standards for the AI team and reviewed its delivery work. CI enforced a catalog of permitted logging events in our shared library.",
+        "origin": "Continuous integration became a core Extreme Programming practice, with frequent integration supported by automated builds.",
+        "source": "https://martinfowler.com/articles/continuousIntegration.html",
+        "project": null
+      },
+      {
+        "name": "Circuit breakers",
+        "slug": "circuit-breakers",
+        "meaning": "A reliability pattern that temporarily stops calling a failing dependency before probing it again.",
+        "use": "I added per-provider circuit breakers to guideline rule extraction so repeated provider failures could trigger a fallback.",
+        "origin": "Michael Nygard described the pattern in Release It! for protecting a caller when a remote operation repeatedly fails.",
+        "source": "https://martinfowler.com/bliki/CircuitBreaker.html",
+        "project": null
+      }
+    ]
+  }
+]

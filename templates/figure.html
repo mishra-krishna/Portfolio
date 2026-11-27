@@ -1,0 +1,67 @@
+{% if item.slug == 'call-platform' %}
+<figure class="diagram interactive-diagram" data-sim="call-platform">
+  <figcaption>Interactive pipeline · click a stage or violation to scrub the transcript</figcaption>
+  <ol class="flow">
+    <li><button type="button" class="flow-step is-active" data-call-stage="queue"><span>01 · Queue</span><strong>SQS + S3</strong><small>Recording reference queued; dual-mono check runs first.</small></button></li>
+    <li><button type="button" class="flow-step" data-call-stage="diarize"><span>02 · Transcription</span><strong>Speaker turns</strong><small>AssemblyAI diarizes turns; Gemini labels Agent vs Customer.</small></button></li>
+    <li><button type="button" class="flow-step" data-call-stage="audit"><span>03 · Audit</span><strong>Evidence @ 02:14</strong><small>Fuzzy matcher preserves numbers &amp; negations across turns.</small></button></li>
+  </ol>
+  <div class="sim-stage" data-call-view>
+    <div class="wave-bar" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <i class="wave-cursor" style="left:64%"></i>
+    </div>
+    <div class="sim-audio-bar">
+      <button type="button" class="lab-btn" data-call-audio aria-pressed="false">Play [01:58 → 02:14] Tone Preview</button>
+      <span class="sim-audio-status" data-call-audio-status aria-live="polite">Synthesizes Customer turn [01:58] vs Flagged Agent chime [02:14]</span>
+    </div>
+    <div class="transcript-lines">
+      <p data-turn="queue"><strong>[00:00] SYSTEM:</strong> SQS job claimed via Redis/Lua slot #142/500 · ffmpeg astats confirmed mono-safe audio.</p>
+      <p data-turn="diarize"><strong>[01:58] CUSTOMER:</strong> “So is this refund guaranteed before next month?”</p>
+      <p data-turn="audit" class="is-flagged"><strong>[02:14] AGENT (FLAGGED · HIGH -10):</strong> “Yes, the payout is guaranteed once you sign today.” <em>→ Anchored to FCA rule #R-04</em></p>
+    </div>
+  </div>
+</figure>
+{% elif item.slug == 'unfinished-audit' %}
+{% include "audit-proof.html" %}
+{% elif item.slug == 'reading-the-same-ad' %}
+<figure class="diagram interactive-diagram" data-sim="ad-bundle">
+  <figcaption>Interactive decomposition calculator · anchored to the $1.27 vs $0.17 fixture</figcaption>
+  <div class="ad-sample">
+    <img src="/assets/reading-the-same-ad.svg" alt="Illustrative landscape ad creative" width="150" height="86">
+    <div class="sliders">
+      <label>Carousel cards: <strong data-val-cards>5</strong><input type="range" min="1" max="10" value="5" data-slider="cards"></label>
+      <label>Headlines: <strong data-val-heads>3</strong><input type="range" min="1" max="5" value="3" data-slider="heads"></label>
+      <label>Primary texts: <strong data-val-texts>2</strong><input type="range" min="1" max="5" value="2" data-slider="texts"></label>
+    </div>
+  </div>
+  <div class="ad-fan-stage" data-ad-fan aria-live="polite"></div>
+  <div class="compare">
+    <div>
+      <small>Exhaustive checker</small>
+      <strong data-ex-calls>30 model calls</strong>
+      <div class="bar-track"><span class="bar-ex" style="width:100%"></span></div>
+      <span data-ex-cost>Rereads every image for every copy combo</span>
+    </div>
+    <div>
+      <small>Decomposed checker</small>
+      <strong data-dec-calls>10 calls (3.0× fewer)</strong>
+      <div class="bar-track"><span class="bar-dec" style="width:33%"></span></div>
+      <span data-dec-cost>Extracts facts once per asset, composes in code</span>
+    </div>
+  </div>
+</figure>
+{% else %}
+<figure class="diagram interactive-diagram" data-sim="redis-slots">
+  <figcaption>Interactive 500-slot Redis + Lua semaphore (each cell = 10 slots)</figcaption>
+  <div class="sim-controls">
+    <button type="button" class="lab-btn" data-redis-act="burst">+80 EC2 Jobs</button>
+    <button type="button" class="lab-btn" data-redis-act="crash">Crash Worker (TTL Expire)</button>
+    <button type="button" class="lab-btn" data-redis-act="outage">Toggle Redis Outage</button>
+    <button type="button" class="lab-btn" data-redis-ttl aria-pressed="false">Pause TTL Decay</button>
+  </div>
+  <div class="slot-grid" data-slot-grid aria-label="500 slot semaphore matrix"></div>
+  <p class="slot-status" data-slot-status>220 / 500 fleet slots leased · Redis Lua atomic lock healthy</p>
+  <p class="slot-ttl-meta" data-redis-ttl-meta>TTL lease decay active · expired worker slots release automatically back to pool</p>
+</figure>
+{% endif %}

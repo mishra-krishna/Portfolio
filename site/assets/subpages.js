@@ -1,0 +1,438 @@
+(() => {
+  if (window.__subpagesInit) return;
+  window.__subpagesInit = true;
+
+  const REDUCED_MOTION = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 1. Case Study: Call-Platform Two-Speaker Web Audio Preview */
+  function initCallAudio() {
+    const sim = document.querySelector('[data-sim="call-platform"]');
+    const btn = sim && sim.querySelector('[data-call-audio]');
+    if (!sim || !btn) return;
+
+    const status = sim.querySelector('[data-call-audio-status]');
+    const wave = sim.querySelector('.wave-bar');
+    const cursor = sim.querySelector('.wave-cursor');
+    let timers = [];
+    let audioCtx = null;
+
+    function clearPlayback() {
+      timers.forEach(clearTimeout);
+      timers = [];
+      btn.classList.remove('is-playing');
+      btn.setAttribute('aria-pressed', 'false');
+      if (wave) wave.classList.remove('is-playing');
+    }
+
+    function selectTurn(stage, leftPct) {
+      sim.querySelectorAll('[data-call-stage]').forEach(b => {
+        b.classList.toggle('is-active', b.dataset.callStage === stage);
+      });
+      sim.querySelectorAll('[data-turn]').forEach(p => {
+        p.classList.toggle('is-highlighted', p.dataset.turn === stage);
+      });
+      if (cursor) cursor.style.left = leftPct;
+    }
+
+    function playPip(startHz, endHz, durationSec, type, delaySec) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      try {
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const t = audioCtx.currentTime + delaySec;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(startHz, t);
+        osc.frequency.exponentialRampToValueAtTime(endHz, t + durationSec);
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(0.08, t + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + durationSec);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(t);
+        osc.stop(t + durationSec + 0.02);
+      } catch (e) {}
+    }
+
+    btn.addEventListener('click', () => {
+      if (btn.classList.contains('is-playing')) {
+        clearPlayback();
+        if (status) status.textContent = 'Preview stopped · click to replay [01:58 → 02:14]';
+        return;
+      }
+
+      clearPlayback();
+      btn.classList.add('is-playing');
+      btn.setAttribute('aria-pressed', 'true');
+      if (wave && !REDUCED_MOTION) wave.classList.add('is-playing');
+
+      // [01:58] Customer speaker turn pip
+      selectTurn('diarize', '46%');
+      if (status) status.textContent = '[01:58] Customer speaker envelope…';
+      playPip(330, 392, 0.22, 'sine', 0);
+
+      // [02:14] Agent flagged turn + alert chime
+      timers.push(setTimeout(() => {
+        selectTurn('audit', '78%');
+        if (status) status.textContent = '[02:14] Agent flagged · FCA rule #R-04 chime';
+        playPip(587.33, 659.25, 0.16, 'triangle', 0);
+        playPip(880, 987.77, 0.24, 'triangle', 0.14);
+      }, 540));
+
+      timers.push(setTimeout(() => {
+        clearPlayback();
+        if (status) status.textContent = 'Completed [01:58 → 02:14] speaker envelope preview';
+      }, 1250));
+    });
+  }
+
+  /* 2. Case Study: Unfinished Audit Truncated Token Stream Replay */
+  function initAuditStream() {
+    const sim = document.querySelector('[data-sim="unfinished-audit"]');
+    const btn = sim && sim.querySelector('[data-audit-stream]');
+    if (!btn) return;
+
+    const code = sim.querySelector('[data-audit-code]');
+    const badge = sim.querySelector('[data-audit-badge]');
+    const source = code.textContent;
+    const stopped = badge.textContent;
+    const modes = sim.querySelector('.proof-modes');
+    const originalDetail = sim.querySelector('[data-proof-detail]').textContent;
+    let timer;
+
+    modes.hidden = false;
+    modes.addEventListener('click', event => {
+      const selected = event.target.closest('[data-proof-mode]');
+      if (!selected) return;
+      const guarded = selected.dataset.proofMode === 'guarded';
+      modes.querySelectorAll('button').forEach(button => {
+        button.setAttribute('aria-pressed', String(button === selected));
+      });
+      sim.querySelector('[data-proof-scorer]').textContent = guarded ? 'With guard' : 'Original scorer';
+      sim.querySelector('[data-proof-verdict]').textContent = guarded ? 'Undetermined' : 'Pass';
+      sim.querySelector('[data-proof-detail]').textContent = guarded
+        ? 'The guard retries the omitted rule. If it still has no answer, the checker records it as undetermined.'
+        : originalDetail;
+    });
+
+    btn.hidden = false;
+    btn.addEventListener('click', () => {
+      clearInterval(timer);
+      if (REDUCED_MOTION) {
+        code.textContent = source;
+        badge.textContent = stopped;
+        return;
+      }
+      let length = 0;
+      code.textContent = '';
+      badge.textContent = 'Receiving output…';
+      timer = setInterval(() => {
+        length += 3;
+        code.textContent = source.slice(0, length);
+        if (length >= source.length) {
+          clearInterval(timer);
+          badge.textContent = stopped;
+        }
+      }, 24);
+    });
+  }
+
+  /* 3. Case Study: Reading the Same Ad Fanned Deck Explorer */
+  function initAdFan() {
+    const sim = document.querySelector('[data-sim="ad-bundle"]');
+    const fan = sim && sim.querySelector('[data-ad-fan]');
+    if (!sim || !fan) return;
+
+    const sliders = {
+      cards: sim.querySelector('[data-slider="cards"]'),
+      heads: sim.querySelector('[data-slider="heads"]'),
+      texts: sim.querySelector('[data-slider="texts"]'),
+    };
+    if (!sliders.cards || !sliders.heads || !sliders.texts) return;
+
+    function buildPills(count, prefix, extraClass) {
+      const wrap = document.createElement('div');
+      wrap.className = 'ad-fan-pills';
+      for (let i = 1; i <= count; i++) {
+        const pill = document.createElement('span');
+        pill.className = `ad-fan-pill ${extraClass}`;
+        pill.textContent = `${prefix}${i}`;
+        wrap.appendChild(pill);
+      }
+      return wrap;
+    }
+
+    function renderFan() {
+      const cards = Number(sliders.cards.value);
+      const heads = Number(sliders.heads.value);
+      const texts = Number(sliders.texts.value);
+      const exhaustive = cards * heads * texts;
+      const decomposed = cards + heads + texts + 2;
+
+      fan.innerHTML = '';
+
+      const grid = document.createElement('div');
+      grid.className = 'ad-fan-grid';
+
+      const deck = document.createElement('div');
+      deck.className = 'ad-fan-cards';
+      deck.setAttribute('aria-label', `${cards} carousel cards`);
+      const spread = cards > 1 ? Math.min(26, 60 / (cards - 1)) : 0;
+      const offsetX = cards > 1 ? Math.min(11, 78 / (cards - 1)) : 0;
+      for (let i = 0; i < cards; i++) {
+        const card = document.createElement('div');
+        card.className = 'ad-fan-card' + (i === cards - 1 ? ' is-front' : '');
+        const angle = -((cards - 1) * spread * 0.25) + i * spread * 0.5;
+        const tx = i * offsetX;
+        const ty = Math.abs(i - (cards - 1) / 2) * 1.6;
+        card.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${angle.toFixed(1)}deg)`;
+        card.innerHTML = '<div class="ad-fan-card-thumb"></div><div class="ad-fan-card-lines"></div>';
+        deck.appendChild(card);
+      }
+
+      const axes = document.createElement('div');
+      axes.className = 'ad-fan-axes';
+
+      const headAxis = document.createElement('div');
+      headAxis.innerHTML = `<div class="ad-fan-axis-label">Headlines (${heads})</div>`;
+      headAxis.appendChild(buildPills(heads, 'H', 'is-head'));
+
+      const textAxis = document.createElement('div');
+      textAxis.innerHTML = `<div class="ad-fan-axis-label">Primary texts (${texts})</div>`;
+      textAxis.appendChild(buildPills(texts, 'T', 'is-text'));
+
+      axes.append(headAxis, textAxis);
+      grid.append(deck, axes);
+
+      const summary = document.createElement('div');
+      summary.className = 'ad-fan-summary';
+      summary.innerHTML =
+        `<span>Exhaustive: ${cards} × ${heads} × ${texts} = ${exhaustive} full renders</span>` +
+        `<span>Decomposed: ${cards} + ${heads} + ${texts} + 2 = ${decomposed} asset passes</span>`;
+
+      fan.append(grid, summary);
+    }
+
+    Object.values(sliders).forEach(sl => sl.addEventListener('input', renderFan));
+    renderFan();
+  }
+
+  /* 4. Case Study: Redis 500-Slot TTL Lease Decay */
+  function initRedisTtl() {
+    const sim = document.querySelector('[data-sim="redis-slots"]');
+    const grid = sim && sim.querySelector('[data-slot-grid]');
+    const status = sim && sim.querySelector('[data-slot-status]');
+    const toggleBtn = sim && sim.querySelector('[data-redis-ttl]');
+    const meta = sim && sim.querySelector('[data-redis-ttl-meta]');
+    if (!sim || !grid || !status || !toggleBtn) return;
+
+    let running = !REDUCED_MOTION;
+    let tickTimer = null;
+
+    function syncButton() {
+      toggleBtn.textContent = running ? 'Pause TTL Decay' : 'Resume TTL Decay';
+      toggleBtn.classList.toggle('is-active', running);
+      toggleBtn.setAttribute('aria-pressed', String(running));
+      if (meta) {
+        const hasOutage = Boolean(grid.querySelector('.slot-cell.is-warn'));
+        if (hasOutage) {
+          meta.textContent = 'Redis outage active · lease TTL sweeps paused until shared lock recovers';
+        } else {
+          meta.textContent = running
+            ? 'TTL lease decay active · expired worker slots release automatically back to pool'
+            : 'TTL lease decay paused · leased slots remain pinned until resumed';
+        }
+      }
+    }
+
+    function decorateCells() {
+      const cells = grid.querySelectorAll('.slot-cell');
+      cells.forEach((cell, idx) => {
+        const active = cell.classList.contains('is-busy') || cell.classList.contains('is-warn');
+        if (!active) {
+          delete cell.dataset.ttl;
+          delete cell.dataset.ttlMax;
+          const bar = cell.querySelector('.slot-ttl-fill');
+          if (bar) bar.remove();
+          return;
+        }
+        if (cell.dataset.ttlMax && cell.querySelector('.slot-ttl-fill')) return;
+        const maxTtl = 12 + ((idx * 5) % 18);
+        cell.dataset.ttlMax = String(maxTtl);
+        cell.dataset.ttl = String(maxTtl);
+        const fill = document.createElement('i');
+        fill.className = 'slot-ttl-fill';
+        fill.style.width = '100%';
+        cell.appendChild(fill);
+      });
+      syncButton();
+    }
+
+    function stepDecay() {
+      if (!running) return;
+      if (grid.querySelector('.slot-cell.is-warn')) {
+        syncButton();
+        return;
+      }
+      const busy = Array.from(grid.querySelectorAll('.slot-cell.is-busy'));
+      if (!busy.length) return;
+
+      let released = 0;
+      busy.forEach(cell => {
+        const maxTtl = Number(cell.dataset.ttlMax || 18);
+        const next = Number(cell.dataset.ttl || maxTtl) - 1;
+        if (next <= 0) {
+          cell.classList.remove('is-busy');
+          cell.classList.add('is-reclaimed');
+          delete cell.dataset.ttl;
+          delete cell.dataset.ttlMax;
+          const bar = cell.querySelector('.slot-ttl-fill');
+          if (bar) bar.remove();
+          released++;
+          setTimeout(() => cell.classList.remove('is-reclaimed'), 650);
+        } else {
+          cell.dataset.ttl = String(next);
+          const bar = cell.querySelector('.slot-ttl-fill');
+          if (bar) bar.style.width = `${Math.round((next / maxTtl) * 100)}%`;
+        }
+      });
+
+      if (released > 0) {
+        const remaining = grid.querySelectorAll('.slot-cell.is-busy').length;
+        status.textContent = `${remaining * 10} / 500 fleet slots leased · TTL expired, reclaimed ${released * 10} slots`;
+      }
+    }
+
+    const observer = new MutationObserver(mutations => {
+      const needsDecorate = mutations.some(m =>
+        Array.from(m.addedNodes).some(n => n.nodeType === 1 && n.classList && n.classList.contains('slot-cell'))
+      );
+      if (needsDecorate) decorateCells();
+    });
+    observer.observe(grid, { childList: true });
+
+    decorateCells();
+    tickTimer = setInterval(stepDecay, 650);
+
+    toggleBtn.addEventListener('click', () => {
+      running = !running;
+      syncButton();
+    });
+
+    window.addEventListener('pagehide', () => {
+      if (tickTimer) clearInterval(tickTimer);
+      observer.disconnect();
+    });
+  }
+
+  /* 5. WriteFreely ActivityPub / WebFinger Inspector Tabs */
+  function initWriteFreelyTabs() {
+    const tabs = Array.from(document.querySelectorAll('[data-wf-tab]'));
+    const panels = Array.from(document.querySelectorAll('[data-wf-panel]'));
+    if (!tabs.length || !panels.length) return;
+
+    function activate(tab) {
+      const target = tab.dataset.wfTab;
+      tabs.forEach(t => {
+        const selected = t === tab;
+        t.classList.toggle('is-active', selected);
+        t.setAttribute('aria-selected', String(selected));
+      });
+      panels.forEach(p => {
+        p.hidden = p.dataset.wfPanel !== target;
+      });
+    }
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => activate(tab));
+      tab.addEventListener('keydown', e => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        const nextIdx = e.key === 'ArrowRight'
+          ? (idx + 1) % tabs.length
+          : (idx - 1 + tabs.length) % tabs.length;
+        tabs[nextIdx].focus();
+        activate(tabs[nextIdx]);
+      });
+    });
+  }
+
+  /* 6. Résumé Experience Domain Filter */
+  function initResumeFilter() {
+    const buttons = Array.from(document.querySelectorAll('[data-cv-filter]'));
+    const items = Array.from(document.querySelectorAll('.cv-item[data-cv-tags]'));
+    const status = document.querySelector('[data-cv-status]');
+    if (!buttons.length || !items.length) return;
+
+    let filterGen = 0;
+
+    function setFilter(tag) {
+      const gen = ++filterGen;
+      buttons.forEach(btn => {
+        const active = btn.dataset.cvFilter === tag;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+
+      let shown = 0;
+      items.forEach(item => {
+        const tags = (item.dataset.cvTags || '').split(/\s+/).filter(Boolean);
+        const match = tag === 'all' || tags.includes(tag);
+        if (match) shown++;
+
+        if (REDUCED_MOTION) {
+          item.classList.remove('is-leaving', 'is-entering');
+          item.hidden = !match;
+          return;
+        }
+
+        if (match) {
+          if (item.hidden) {
+            item.classList.add('is-entering');
+            item.hidden = false;
+            requestAnimationFrame(() => {
+              if (gen === filterGen) item.classList.remove('is-entering');
+            });
+          } else {
+            item.classList.remove('is-leaving');
+          }
+        } else if (!item.hidden) {
+          item.classList.add('is-leaving');
+          setTimeout(() => {
+            if (gen === filterGen) {
+              item.hidden = true;
+              item.classList.remove('is-leaving');
+            }
+          }, 160);
+        }
+      });
+
+      if (status) {
+        status.textContent = `Showing ${shown} of ${items.length} roles`;
+      }
+    }
+
+    buttons.forEach((btn, idx) => {
+      btn.addEventListener('click', () => setFilter(btn.dataset.cvFilter));
+      btn.addEventListener('keydown', e => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        const nextIdx = e.key === 'ArrowRight'
+          ? (idx + 1) % buttons.length
+          : (idx - 1 + buttons.length) % buttons.length;
+        buttons[nextIdx].focus();
+        setFilter(buttons[nextIdx].dataset.cvFilter);
+      });
+    });
+  }
+
+  initCallAudio();
+  initAuditStream();
+  initAdFan();
+  initRedisTtl();
+  initWriteFreelyTabs();
+  initResumeFilter();
+})();

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" data-theme="porcelain"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#03040a">
+<title>{{ title }}{% if route != '/' %} · Krishna Misra{% endif %}</title>
+<meta name="description" content="{% block description %}Krishna Misra — Founding AI Engineer at AuditSail. Multimodal AI systems, compliance architecture, tactile hardware, classical reading, and a self-hosted Raspberry Pi node.{% endblock %}">
+<script>try{var t=localStorage.getItem('atelier-theme');if(t==='indigo'||t==='porcelain')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/serif-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+
+<link rel="stylesheet" href="/assets/atelier-toys.css">
+<link rel="stylesheet" href="/assets/subpages.css">
+{% if panel_html is defined %}<script defer src="/assets/phone-panels.js"></script><script defer src="/assets/phone.js"></script>{% endif %}
+{% if route == '/' %}
+<script defer src="/assets/vendor/three.min.js"></script>
+<script defer src="/assets/vendor/OrbitControls.js"></script>
+<script defer src="/assets/vendor/gsap.min.js"></script>
+<script defer src="/assets/vendor/RoomEnvironment.js"></script>
+<script defer src="/assets/vendor/RoundedBoxGeometry.js"></script>
+<script defer src="/assets/hardware-3d.js"></script>
+<script defer src="/assets/vendor/vanilla-tilt.min.js"></script>
+{% endif %}
+<script defer src="/assets/atelier.js"></script>
+<script defer src="/assets/atelier-toys.js"></script>
+<script defer src="/assets/subpages.js"></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="mast"><div class="wrap mast-inner">
+  <a class="brand" href="/" aria-label="Krishna Misra, home"><span class="monogram" aria-hidden="true">K<i>m</i></span><span class="brand-label">Krishna Misra</span></a>
+  <nav aria-label="Main navigation">
+    <a href="/#work">Work</a>
+    <a href="/#keyboard">Objects</a>
+    <a href="/#monograph">Library</a>
+    <a href="/#skills">Skills</a>
+    <a href="/blog/">Writing</a>
+  </nav>
+  <div class="mast-right">
+    <button type="button" class="edition-toggle" data-theme-toggle aria-label="Switch color theme">Dark</button>
+    <a class="resume-link" href="/resume/">Résumé</a>
+  </div>
+</div></header>
+
+<main id="main">{% block main %}{% endblock %}</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-monumental">
+      <div>
+        <span class="foot-kicker">Colophon · Bengaluru, India · AI Systems</span>
+        <p class="foot-display">Inference, Craft &amp; <em>Autonomy.</em></p>
+      </div>
+      <span class="foot-jp" lang="ja" aria-hidden="true">クリシュナ・ミスラ</span>
+    </div>
+
+    <div class="foot-cols">
+      <div class="foot-block">
+        <h3>Correspondence</h3>
+        <ul>
+          <li><a href="mailto:mishra-krishna@proton.me">mishra-krishna@proton.me</a></li>
+          <li><a href="https://github.com/mishra-krishna">github.com/mishra-krishna ↗</a></li>
+          <li><a href="/resume/">Public Résumé &amp; PDF ↗</a></li>
+          <li class="foot-muted">Local time: <span data-ist-clock>IST UTC+5:30</span></li>
+        </ul>
+      </div>
+
+      <div class="foot-block">
+        <h3>Instruments &amp; OS</h3>
+        <ul>
+          <li>Manjaro Linux · Personal Laptop</li>
+          <li>Pop!_OS · Work Machine</li>
+          <li>Google Pixel 8a · CalyxOS</li>
+          <li>Proton Suite &amp; Three Keyboards</li>
+        </ul>
+      </div>
+
+      <div class="foot-block">
+        <h3>Reading &amp; Culture</h3>
+        <ul>
+          <li><em>Meditations</em> · Marcus Aurelius</li>
+          <li><em>Animal Farm</em> · George Orwell</li>
+          <li><em>The Metamorphosis</em> · Franz Kafka</li>
+          <li>Rome, Greece, Fashion &amp; Two Miku Figurines</li>
+        </ul>
+      </div>
+
+      <div class="foot-block">
+        <h3>Self-Hosted Node</h3>
+        <ul>
+          <li>{% if pi %}Served from my Raspberry Pi.{% else %}Running on my Raspberry Pi at home.{% endif %}</li>
+          <li><a href="/blog/">Separate WriteFreely Blog ↗</a></li>
+          <li>Zero cookies · Zero external CDNs</li>
+          <li><button type="button" class="foot-top-btn" data-scroll-top>Back to top ↑</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-atelier-line">
+      <div class="foot-atelier-tools">
+        <span class="foot-atelier-kicker">Instruments &amp; Craft —</span>
+        <button type="button" class="foot-inline-link" data-open-cli>terminal</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" class="foot-inline-link" data-toggle-grid>proportion grid</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" class="foot-inline-link" data-toggle-hud>telemetry</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" class="foot-inline-link is-miku" data-download-exlibris>ex-libris pass ↗</button>
+      </div>
+      <span class="foot-vault-text" data-vault-badge>vault 0/7</span>
+    </div>
+
+    <div class="foot-base">
+      <span>© Krishna Misra · Founding AI Engineer at AuditSail</span>
+      <span>Built with Python, Jinja &amp; Three.js · No tracking scripts</span>
+    </div>
+  </div>
+</footer>
+
+<div class="atelier-toast" id="atelier-toast" role="status" aria-live="polite"></div>
+</body></html>

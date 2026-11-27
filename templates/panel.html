@@ -1,0 +1,60 @@
+{% macro icon(item,group) %}{% if item.slug in icons %}<img class="skill-icon" src="/assets/icons/{{ item.slug }}.svg" width="24" height="24" alt="">{% else %}<span class="family-icon" aria-hidden="true">{{ {'Languages & backend':'{ }','Data & storage':'▤','Generative AI':'✳','Speech, vision & language':'∿','Cloud & infrastructure':'☁','Observability & delivery':'◎'}.get(group.name,'◇') }}</span>{% endif %}{% endmacro %}
+{% macro mini_icon(item,group) %}{% if item.slug in icons %}<img class="folder-mini-svg" src="/assets/icons/{{ item.slug }}.svg" width="14" height="14" alt="">{% else %}<span class="folder-mini-glyph">{{ {'Languages & backend':'{}','Data & storage':'▤','Generative AI':'✳','Speech, vision & language':'∿','Cloud & infrastructure':'☁','Observability & delivery':'◎'}.get(group.name,'◇') }}</span>{% endif %}{% endmacro %}
+{% if entry %}
+{% set ns = namespace(idx=0) %}
+{% for item in group.entries %}{% if item.slug == entry.slug %}{% set ns.idx = loop.index0 %}{% endif %}{% endfor %}
+{% set total = group.entries|length %}
+{% set prev_item = group.entries[(ns.idx - 1) % total] %}
+{% set next_item = group.entries[(ns.idx + 1) % total] %}
+<div class="phone-topbar">
+  <a class="phone-back" data-up href="/skills/folders/{{ group.slug }}/">‹ {{ group.name }}</a>
+  <span class="phone-count-pill">{{ '%02d' % (ns.idx + 1) }} / {{ '%02d' % total }}</span>
+</div>
+<div class="entry" data-entry-folder="{{ group.slug }}">
+  <div class="entry-hero">
+    <div class="entry-badge">{{ icon(entry,group) }}</div>
+    <div class="entry-hero-meta">
+      <span class="entry-group-tag">{{ group.name }}</span>
+      <h2 tabindex="-1">{{ entry.name }}</h2>
+    </div>
+  </div>
+  {% if entry.project %}<a class="project-link" href="/work/{{ entry.project }}/"><span class="project-link-kicker">Case study</span><span>{{ 'See it in the call pipeline' if entry.slug == 'redis' else stories[entry.project].title }}&nbsp;↗</span></a>{% endif %}
+  <div class="entry-card"><h3>What it does</h3><p>{{ entry.meaning }}</p></div>
+  <div class="entry-card"><h3>Where I used it</h3><p>{{ entry.use }}</p></div>
+  <div class="entry-card"><h3>How it began</h3><p>{{ entry.origin }}</p><a class="source" href="{{ entry.source }}">Primary source&nbsp;↗</a></div>
+  {% if total > 1 %}
+  <nav class="entry-pager" aria-label="Adjacent skills in {{ group.name }}">
+    <a class="entry-pager-btn" data-pager="prev" href="/skills/{{ prev_item.slug }}/">‹ {{ prev_item.name }}</a>
+    <a class="entry-pager-btn entry-pager-next" data-pager="next" href="/skills/{{ next_item.slug }}/">{{ next_item.name }} ›</a>
+  </nav>
+  {% endif %}
+</div>
+{% elif group %}
+<div class="phone-topbar">
+  <a class="phone-back" data-up href="/skills/">‹ All folders</a>
+  <span class="phone-count-pill">{{ group.entries|length }} tools</span>
+</div>
+<div class="folder-banner" data-folder-slug="{{ group.slug }}">
+  <span class="folder-banner-glyph" aria-hidden="true">{{ {'Languages & backend':'{ }','Data & storage':'▤','Generative AI':'✳','Speech, vision & language':'∿','Cloud & infrastructure':'☁','Observability & delivery':'◎'}.get(group.name,'◇') }}</span>
+  <h2 tabindex="-1">{{ group.name }}</h2>
+</div>
+<ul class="skill-links">{% for item in group.entries %}<li><a href="/skills/{{ item.slug }}/">{{ icon(item,group) }}<span class="skill-link-name">{{ item.name }}</span>{% if item.project %}<span class="skill-link-badge">Case</span>{% endif %}<span class="skill-link-chev" aria-hidden="true">›</span></a></li>{% endfor %}</ul>
+{% else %}
+<div class="phone-home-head">
+  <div>
+    <span class="phone-eyebrow">LOCAL INDEX // 58 TOOLS</span>
+    <h2 tabindex="-1">Skill library</h2>
+  </div>
+  <button type="button" class="phone-shuffle-btn" data-phone-random hidden title="Jump to a random skill">↻ Random</button>
+</div>
+<label class="search" hidden><span aria-hidden="true">⌕</span><input type="search" placeholder="Search 58 skills or tools" aria-label="Search all skills"><button type="button" class="search-clear" data-search-clear hidden aria-label="Clear search">✕</button></label>
+<div class="phone-filter-row" data-filter-row hidden role="group" aria-label="Filter skills by case study">
+  <button type="button" class="phone-chip is-active" data-filter-project="all" aria-pressed="true">All 58</button>
+  <button type="button" class="phone-chip" data-filter-project="call-platform" aria-pressed="false">Call Platform</button>
+  <button type="button" class="phone-chip" data-filter-project="redis-slots" aria-pressed="false">Redis Slots</button>
+  <button type="button" class="phone-chip" data-filter-project="reading-the-same-ad" aria-pressed="false">Ad Bundle</button>
+  <button type="button" class="phone-chip" data-filter-project="unfinished-audit" aria-pressed="false">Unfinished</button>
+</div>
+<div class="folders">{% for g in groups %}<a href="/skills/folders/{{ g.slug }}/" data-folder-idx="{{ loop.index0 }}"><span class="folder-art" aria-hidden="true"><i></i><span class="folder-count">{{ g.entries|length }}</span><span class="folder-mini-grid">{% for preview in g.entries[:4] %}{{ mini_icon(preview, g) }}{% endfor %}</span><b class="folder-glyph-mark">{{ ['{ }','▤','✳','∿','☁','◎'][loop.index0] }}</b></span><span class="folder-title">{{ g.name }}</span><span class="folder-sub">{{ g.entries[0].name }}, {{ g.entries[1].name }}</span></a>{% endfor %}</div>
+<div data-results hidden><p class="result-count" role="status"></p><ul class="skill-links">{% for g in groups %}{% for e in g.entries %}<li data-search="{{ (e.name ~ ' ' ~ g.name ~ ' ' ~ e.slug)|lower }}" data-project="{{ e.project or '' }}"><a href="/skills/{{ e.slug }}/">{{ icon(e,g) }}<span class="skill-link-name">{{ e.name }}</span>{% if e.project %}<span class="skill-link-badge">Case</span>{% endif %}<span class="skill-link-chev" aria-hidden="true">›</span></a></li>{% endfor %}{% endfor %}</ul></div>
+{% endif %}

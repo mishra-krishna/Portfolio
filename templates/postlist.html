@@ -1,0 +1,1 @@
+<ul class="postlist">{% for post in items %}<li><time datetime="{{ post.date }}">{{ post.date.strftime('%d %b %Y') }}</time><div><h3><a href="/blog/{{ post.slug }}/">{{ post.title }}</a></h3><p>{{ post.summary }}</p></div></li>{% endfor %}</ul>

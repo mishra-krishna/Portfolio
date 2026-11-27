@@ -1,0 +1,270 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="cover wrap" id="story" aria-labelledby="name">
+  <div class="cover-copy">
+    <p class="cover-location">Bengaluru, India</p>
+    <h1 id="name">Krishna<br><em>Misra</em></h1>
+    <p class="cover-role">Founding AI Engineer at <strong>AuditSail</strong></p>
+    <nav id="work" class="cover-index" aria-labelledby="cover-work-heading">
+      <h2 id="cover-work-heading">Selected engineering</h2>
+      {% for item in work %}
+      <a href="/work/{{ item.slug }}/">
+        <span style="view-transition-name:title-{{ item.slug }}">{{ {
+          'call-platform': 'Auditing 2.5 million recordings',
+          'unfinished-audit': 'When an unfinished audit got a pass',
+          'reading-the-same-ad': 'Reading the same ad once'
+        }[item.slug] }}</span>
+        <span class="index-arrow" aria-hidden="true">↗</span>
+      </a>
+      {% endfor %}
+    </nav>
+  </div>
+  <figure class="cover-object">
+    <div class="cover-plate">
+      <img class="cover-still" src="/assets/keyboard-cover.webp" fetchpriority="high" alt="A mechanical keyboard seen close up, with a cyan Escape key among ivory keys.">
+      <button type="button" class="cover-key" aria-label="Press the cyan Escape key" hidden></button>
+    </div>
+    <figcaption><span>Mechanical keyboard <i>/</i> Detail</span><a href="#keyboard">Explore the keyboard</a></figcaption>
+  </figure>
+</section>
+
+<section id="ai-architecture" class="featured-audit" aria-labelledby="featured-heading">
+  <div class="wrap">
+    <header class="proof-intro">
+      <div><p class="cover-location">From the casebook</p>
+        <h2 id="featured-heading">The missing <em>verdict.</em></h2>
+      </div>
+      <p>In July 2026, I checked how six scoring services handled a model that stopped mid-answer. A missing result could quietly clear a compliance check.</p>
+    </header>
+    {% include "audit-proof.html" %}
+    <a class="proof-source" href="/work/unfinished-audit/">Read the full case study</a>
+  </div>
+</section>
+
+<!-- FULL-BLEED 3D MECHANICAL KEYBOARD -->
+<section id="keyboard" class="kbd-fullbleed" aria-labelledby="kbd-title">
+  <div class="wrap kbd-header-row">
+    <div>
+      <span class="folio-tag">Hardware</span>
+      <h2 id="kbd-title">On my <em>desk.</em></h2>
+      <p class="kbd-lede">I rotate between three mechanical keyboards. This playable study explores their finishes, key travel, and sound.</p>
+    </div>
+    <div class="kbd-controls-open">
+      <button type="button" class="btn-rule" data-kbd-cutaway aria-pressed="false">Inspect switch</button>
+      <div class="kbd-tabs" role="tablist" aria-label="Three mechanical keyboard builds">
+        <button type="button" role="tab" aria-selected="true" data-board="sapphire">Sapphire</button>
+        <button type="button" role="tab" aria-selected="false" data-board="miku">Tokyo 01</button>
+        <button type="button" role="tab" aria-selected="false" data-board="porcelain">Porcelain</button>
+      </div>
+      <div class="kbd-sub-triggers">
+        <button type="button" class="kbd-inline-btn" data-kbd-synth aria-pressed="false">Synth: Switches</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" class="kbd-inline-btn" data-kbd-voice>Voice: Triangle</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" class="kbd-inline-btn is-miku" data-kbd-arpeggio>Play 01 Sequence</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" class="kbd-inline-btn" data-kbd-sound aria-pressed="false">Audio: Off</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="kbd-stage-bleed">
+    <img data-kbd-poster src="/assets/keyboard-cover.webp" loading="lazy" alt="Mechanical keyboard with a cyan Escape key">
+    <canvas id="kbd-3d-canvas" tabindex="0" aria-label="Playable mechanical keyboard. Focus here to type or drag to rotate."></canvas>
+  </div>
+
+  <div class="wrap kbd-meta-open">
+    <span data-kbd-status>Board I · Sapphire &amp; Violet (Tactile 62g)</span>
+    <span class="kbd-lcd-inline" data-kbd-buffer>Type or click any key · Space ×3 for Singularity</span>
+    <span data-kbd-count>0 keystrokes</span>
+  </div>
+
+  <dialog id="singularity-dialog" class="singularity-dialog" aria-labelledby="singularity-q">
+    <span class="folio-tag">Keystroke 03 // Singularity</span>
+    <h3 id="singularity-q">Singularity is approaching. Are you ready for it?</h3>
+    <p class="singularity-note">Proceed to <a href="https://en.wikipedia.org/wiki/Technological_singularity" target="_blank" rel="noopener">Wikipedia: Technological singularity ↗</a></p>
+    <div class="singularity-actions">
+      <button type="button" class="btn-rule" data-singularity-choice="no">No</button>
+      <button type="button" class="btn-solid" data-singularity-choice="lying">Yes, but I am lying</button>
+    </div>
+  </dialog>
+</section>
+
+<!-- MONOGRAPH: TASTE, FASHION, JAPAN, ROME, READING & WORLDVIEW -->
+<section id="monograph" class="monograph-spread" aria-labelledby="monograph-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="folio-tag">Taste, History &amp; Reading</span>
+        <h2 id="monograph-title">Beyond the <em>terminal</em><span class="period">.</span></h2>
+      </div>
+      <div class="monograph-head-right">
+        <span class="folio-count">Bengaluru · Rome · Tokyo</span>
+        <button type="button" class="btn-rule" data-toggle-grid>Proportion Grid (G)</button>
+      </div>
+    </div>
+
+    <div class="editorial-feature">
+      <figure class="editorial-photo" data-tilt data-tilt-max="4">
+        <img src="/assets/editorial-shelf.webp" width="1200" height="896" alt="Still life with cloth-bound books, a Roman bronze coin, a Japanese ceramic vessel, a mechanical keycap, and a cyan silhouette">
+        <figcaption>Still life with a bronze medal and a keycap.</figcaption>
+      </figure>
+
+      <div class="editorial-essays">
+        <div class="essay-block">
+          <span class="sub-label">Fashion, Silhouette &amp; Japanese Visual Culture</span>
+          <h3>A small detail in <em>cyan.</em></h3>
+          <p>There are two Hatsune Miku figurines on my desk. The Escape key on this page borrows their cyan.</p>
+        </div>
+
+        <div class="essay-block">
+          <span class="sub-label">Books &amp; history</span>
+          <h3>On the <em>shelf.</em></h3>
+          <p>I’m an atheist, politically on the left, and interested in Greek and Roman history. My recent reading has taken me from Orwell to Marcus Aurelius to Kafka.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="monograph-grid">
+      <div class="library-column">
+        <span class="sub-label">On My Reading Shelf (Select a Spine)</span>
+        <div class="spines" role="tablist" aria-label="Reading shelf">
+          <button type="button" class="spine-btn is-active" data-book="animal-farm" style="--spine-h:194px;--spine-bg:#2a2d7c;--spine-ink:#f2f0ff">
+            <span class="spine-author">ORWELL</span>
+            <strong>Animal Farm</strong>
+            <span class="spine-num">I</span>
+          </button>
+          <button type="button" class="spine-btn" data-book="meditations" style="--spine-h:216px;--spine-bg:#4d257a;--spine-ink:#f2ecff">
+            <span class="spine-author">AURELIUS</span>
+            <strong>Meditations</strong>
+            <span class="spine-num">II</span>
+          </button>
+          <button type="button" class="spine-btn" data-book="metamorphosis" style="--spine-h:182px;--spine-bg:#162447;--spine-ink:#e6ecff">
+            <span class="spine-author">KAFKA</span>
+            <strong>The Metamorphosis</strong>
+            <span class="spine-num">III</span>
+          </button>
+        </div>
+
+        <blockquote class="margin-slip-open" data-shelf-note>
+          <cite>Animal Farm — George Orwell</cite>
+          <p>A farm changes hands. Watch what happens to the commandments painted on the barn.</p>
+        </blockquote>
+
+        <div class="specimen-open" data-tilt data-tilt-max="7">
+          {% if medal %}
+          <button type="button" class="medal-flip-btn" data-medal-flip aria-pressed="false" aria-label="Flip Giovanni del Cavino bronze medal">
+            <span class="medal-face medal-front"><img src="/assets/medal.webp" alt="Giovanni del Cavino’s bronze medal depicting Marcus Aurelius" width="96" height="96"></span>
+            <span class="medal-face medal-back" aria-hidden="true"><span>MARCUS<br>AURELIUS<br>MET 569.58</span></span>
+          </button>
+          {% endif %}
+          <div>
+            <span class="specimen-id">Greece to Rome · Met 2023.569.58 (Click Coin)</span>
+            <p>My fascination with classical Greece and the Roman Empire connects <em>Meditations</em> directly to Giovanni del Cavino’s sixteenth-century bronze: <a href="https://www.metmuseum.org/art/collection/search/855245">Marcus Aurelius at The Met ↗</a></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="astrolabe-column">
+        <span class="sub-label">Classical Astrolabe (Drag to Turn)</span>
+        <div class="astrolabe-open">
+          <svg viewBox="0 0 320 320" class="astrolabe-svg" aria-label="Interactive Greek and Roman astrolabe dial — drag to rotate">
+            <circle cx="160" cy="160" r="150" fill="none" stroke="currentColor" stroke-opacity=".32" stroke-width="1.4"/>
+            <circle cx="160" cy="160" r="134" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="1"/>
+            <circle cx="160" cy="160" r="114" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width=".9"/>
+            <g id="astrolabe-ticks"></g>
+            <g id="astrolabe-almucantars"></g>
+            <text x="160" y="114" text-anchor="middle" font-family="serif" font-size="7.5" letter-spacing="2.2" fill="var(--dim)">ΓΝΩΘΙ ΣΕΑΥΤΟΝ · ΕΜΠΕΙΡΙΑ</text>
+            <g class="roman-ring">
+              <text x="160" y="34">XII</text><text x="223" y="51">I</text><text x="269" y="97">II</text>
+              <text x="286" y="160">III</text><text x="269" y="223">IV</text><text x="223" y="269">V</text>
+              <text x="160" y="286">VI</text><text x="97" y="269">VII</text><text x="51" y="223">VIII</text>
+              <text x="34" y="160">IX</text><text x="51" y="97">X</text><text x="97" y="51">XI</text>
+            </g>
+            <g id="astrolabe-rete" class="astrolabe-rete">
+              <circle cx="160" cy="160" r="98" fill="none" stroke="var(--miku)" stroke-width="1.2"/>
+              <circle cx="160" cy="134" r="62" fill="none" stroke="var(--bronze)" stroke-width="1.1"/>
+              <path d="M160 62 L160 258 M62 160 L258 160" stroke="var(--miku)" stroke-opacity=".42" stroke-width="1"/>
+              <polygon points="160,60 155,78 165,78" fill="var(--orange)"/>
+              <polygon points="258,160 240,155 240,165" fill="var(--miku)"/>
+              <polygon points="104,104 114,119 120,113" fill="var(--bronze)"/>
+            </g>
+            <g id="astrolabe-alidade" class="astrolabe-alidade">
+              <line x1="44" y1="160" x2="276" y2="160" stroke="var(--bronze)" stroke-width="2.2"/>
+              <rect x="44" y="156" width="12" height="8" fill="var(--bronze)"/>
+              <rect x="264" y="156" width="12" height="8" fill="var(--bronze)"/>
+              <circle cx="160" cy="160" r="7.5" fill="var(--orange)"/>
+            </g>
+          </svg>
+          <p class="astrolabe-readout" data-astrolabe-readout>0° · Athens — Skepticism &amp; First Principles</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS: CALYXOS PIXEL 8A -->
+<section id="skills" class="skills-section">
+  <div class="wrap skills-layout">
+    <div class="skills-copy">
+      <span class="folio-tag">Digital Autonomy · CalyxOS &amp; Proton</span>
+      <h2>Every tool,<br><em>indexed</em><span class="period">.</span></h2>
+      <p>Outside AI engineering, I keep my computing quiet and private: Manjaro on my personal laptop, Pop!_OS at work, CalyxOS on a Pixel 8a, and the full Proton suite. Open the drawer to inspect the 58 tools I ship with—each linked to where I used it and how it began.</p>
+      <a class="btn-rule" href="/skills/redis/">Inspect Redis &amp; Lua ↗</a>
+    </div>
+    <div class="device-float" data-tilt data-tilt-max="7">
+      {% include "phone.html" %}
+    </div>
+  </div>
+</section>
+
+<!-- 3D RASPBERRY PI NODE & WRITEFREELY -->
+<section id="node" class="node-spread" aria-labelledby="node-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="folio-tag">Self-Hosted Infrastructure</span>
+        <h2 id="node-title">Running on my <em>Raspberry Pi</em><span class="period">.</span></h2>
+      </div>
+      <a class="btn-rule" href="/blog/">About the Separate Blog ↗</a>
+    </div>
+
+    <div class="node-grid-open">
+      <div class="pi-3d-open">
+        <div class="pi-actions-top">
+          <div class="pi-main-btns">
+            <button type="button" class="btn-rule" data-pi-explode aria-pressed="false">Explode Layers</button>
+            <button type="button" class="btn-rule" data-pi-packet>Simulate HTTP Request</button>
+          </div>
+          <div class="pi-cam-row" role="group" aria-label="Raspberry Pi camera angles">
+            <span class="pi-cam-label">Angle</span>
+            <button type="button" class="pi-cam-link" data-pi-cam="top">Top</button>
+            <span aria-hidden="true">/</span>
+            <button type="button" class="pi-cam-link" data-pi-cam="soc">Silicon</button>
+            <span aria-hidden="true">/</span>
+            <button type="button" class="pi-cam-link" data-pi-cam="ports">Ports</button>
+            <span aria-hidden="true">/</span>
+            <button type="button" class="pi-cam-link is-active" data-pi-cam="reset">Orbit</button>
+          </div>
+        </div>
+        <canvas id="pi-3d-canvas" aria-label="Interactive 3D Raspberry Pi 4 Model B — drag to orbit or click components"></canvas>
+        <p class="pi-readout" data-pi-readout>Drag to turn the board · Click the silicon die or ports to inspect</p>
+      </div>
+
+      <div class="node-spec">
+        <p class="node-lede">Rather than renting surveillance-heavy cloud platforms, <strong>this website is running on a Raspberry Pi</strong> on my desk. My long-form writing lives separately on a distraction-free <strong>WriteFreely</strong> instance (Go, Markdown, and ActivityPub) hosted on the very same machine.</p>
+        <dl class="spec-table">
+          <div><dt>Portfolio Host</dt><dd>Raspberry Pi 4B · Static HTML with atomic <code>flock</code> releases</dd></div>
+          <div><dt>Journal Platform</dt><dd><a href="/blog/">WriteFreely</a> (Go + Markdown + ActivityPub / Fediverse)</dd></div>
+          <div><dt>Linux Desk</dt><dd>Manjaro (personal) &amp; Pop!_OS (work)</dd></div>
+          <div><dt>Privacy</dt><dd>CalyxOS on Pixel 8a · Full Proton Suite · Zero Trackers</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if posts %}
+<section id="writing" class="wrap writing"><div class="section-head"><div><span class="folio-tag">Archive</span><h2>Writing<span class="period">.</span></h2></div><a class="btn-rule" href="/blog/">All posts ↗</a></div>{% with items=posts[:3] %}{% include "postlist.html" %}{% endwith %}</section>
+{% endif %}
+{% endblock %}
