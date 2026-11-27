@@ -476,3 +476,11 @@
 .barn-diff { margin:.7rem 0 0; font:.8rem/1.6 var(--mono); white-space:pre-wrap; }
 .barn-diff del { color:var(--danger); }
 .barn-diff ins { text-decoration:none; color:var(--ink); }
+
+/* Colour means something: red is failure, cyan is live. Decorative instruments go monochrome. */
+.astrolabe-open { --miku:var(--ink); --bronze:var(--dim); --orange:var(--ink); }
+.astrolabe-svg .roman-ring text { fill:var(--dim); }
+.astrolabe-readout,.pi-readout,.margin-slip-open cite,.foot-vault-text { text-transform:none; letter-spacing:0; color:var(--dim); }
+.margin-slip-open { border-left-color:var(--line-strong); }
+.foot-cols { grid-template-columns:repeat(2, minmax(0,1fr)); }
+@media (max-width:760px) { .foot-cols { grid-template-columns:minmax(0,1fr); } }
