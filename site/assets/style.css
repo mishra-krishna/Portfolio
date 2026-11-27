@@ -189,8 +189,8 @@ h1 em, h2 em, h3 em { font-family:var(--serif); font-style:italic; font-weight:4
 .cover > .cover-location { grid-area:loc; }
 .cover > h1 { grid-area:name; position:relative; z-index:2; pointer-events:none; }
 .cover-copy { grid-area:copy; padding-top:clamp(1.5rem,3vw,3rem); }
-/* The photo rises under the name, so "Misra" crosses onto it. */
-.cover-object { grid-area:fig; margin-top:clamp(-9rem,-8.5vw,-3rem); }
+/* The model starts behind the name and runs off the right edge (body clips the bleed); contain:size lets it fill the height the name and copy set. */
+.cover-object { grid-column:2; grid-row:2 / 4; align-self:stretch; position:relative; contain:size; min-height:24rem; margin:0; }
 .cover-live { display:inline-flex; align-items:center; gap:.55em; min-height:44px; margin-top:.4rem; font:.76rem var(--mono); color:var(--dim); text-decoration:none; }
 .cover-live:hover { color:var(--ink); }
 .cover-live i { width:7px; height:7px; border-radius:50%; background:var(--miku); animation:trace-live 2s ease-in-out infinite; }
@@ -211,7 +211,7 @@ h1 em, h2 em, h3 em { font-family:var(--serif); font-style:italic; font-weight:4
 .cover-index a:last-child { border-bottom:1px solid var(--line); }
 .cover-index a:hover span:first-child,.cover-object a:hover,.trace-link:hover { text-decoration:underline; text-underline-offset:.2em; }
 .index-arrow { font-family:Arial,sans-serif; color:var(--dim); }
-.cover-plate { position:relative; aspect-ratio:5/4; background:radial-gradient(120% 90% at 60% 40%, var(--surface), var(--bg-alt)); border:1px solid var(--line); overflow:hidden; }
+.cover-plate { position:absolute; inset:0 calc(min(1240px, 89vw) / 2 - 50vw) 2.6rem -2rem; } /* -2rem stays inside the column gap, clear of the index links */
 .cover-canvas { position:absolute; inset:0; width:100%; height:100%; cursor:grab; touch-action:pan-y; }
 /* Without WebGL the same spans draw as a flat, tilted gantt. */
 .cover-slabs { position:absolute; inset:18% 10%; margin:0; padding:0; list-style:none; display:flex; flex-direction:column; justify-content:space-between; transform:perspective(900px) rotateX(38deg) rotateZ(-8deg); }
@@ -221,7 +221,7 @@ h1 em, h2 em, h3 em { font-family:var(--serif); font-style:italic; font-weight:4
 .cover-slabs li[data-status="running"] { background:var(--miku); }
 .cover-tick { position:absolute; top:-6%; bottom:-6%; left:var(--start); width:1px; background:var(--line); }
 .is-live .cover-slabs { display:none; }
-.cover-object figcaption { margin-top:.7rem; display:flex; justify-content:space-between; align-items:baseline; gap:.7rem; font-size:.86rem; color:var(--dim); }
+.cover-object figcaption { position:absolute; inset:auto 0 0; display:flex; justify-content:space-between; align-items:baseline; gap:.7rem; font-size:.86rem; color:var(--dim); }
 .cover-object figcaption i { margin-inline:.27em; }
 .cover-object a,.trace-link { color:var(--ink); text-underline-offset:.32em; }
 .cover-object a { text-align:right; }
@@ -291,10 +291,12 @@ details[open] > summary .trace-name::before { transform:rotate(90deg); }
 @media (prefers-reduced-motion:reduce) { .fig-dots i,.trace-name::before { transition:none; } [data-status="running"] > summary .trace-bar::after { animation:none; } }
 [id] { scroll-margin-top:6rem; }
 @media(max-width:760px) {
-  .cover { grid-template-columns:1fr; grid-template-areas:"loc" "name" "copy" "fig"; gap:0; padding-block:2rem 2.5rem; }
+  .cover { grid-template-columns:1fr; grid-template-areas:"loc" "name" "fig" "copy"; gap:0; padding-block:2rem 2.5rem; }
+  .cover-object { grid-area:fig; contain:none; min-height:0; margin-top:-2.4rem; }
+  .cover-plate { position:relative; inset:auto; aspect-ratio:16/10; margin-inline:-4vw; }
+  .cover-object figcaption { position:static; margin-top:.7rem; }
   .cover h1 { font-size:clamp(3.4rem,17vw,6rem); margin:.2em 0 .1em; line-height:.9; white-space:normal; }
   .cover-copy { padding-top:.6rem; }
-  .cover-object { margin-top:1.6rem; }
   .cover-index { max-width:none; margin-top:1.5rem; }
   .cover-object figcaption { font-size:.83rem; }
   .proof-intro { grid-template-columns:1fr; gap:1rem; }
