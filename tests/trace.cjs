@@ -11,8 +11,8 @@ const dom = new JSDOM(html, { runScripts: 'outside-only' });
 const { window } = dom;
 window.matchMedia = () => ({ matches: true });
 window.eval(script);
-const figs = [...window.document.querySelectorAll('.trace-fig')];
-assert.equal(figs.length, 4);
+const figs = [...window.document.querySelectorAll('.trace-fig')].filter(f => f.querySelector('.fig-toggle'));
+assert.equal(figs.length, 3);
 for (const fig of figs) {
   const buttons = [...fig.querySelectorAll('.fig-toggle [data-state]')];
   assert.equal(fig.dataset.state, buttons[0].dataset.state, fig.dataset.sim);
@@ -25,4 +25,24 @@ for (const fig of figs) {
   assert.deepEqual(shown.map(el => el.dataset.show), [last.dataset.state], 'exactly the chosen state is visible');
 }
 assert.equal(window.document.querySelectorAll('[data-dots] i').length, 1250);
+// The quote resolver is real logic: check each rung of the ladder and each guard.
+const resolve = window.__resolveQuote;
+const src = 'There’s no guarantee you’ll get a refund, and our fee is 39.9% of what you recover.';
+const cases = [
+  ['There’s no guarantee you’ll get a refund', true, 'exact'],
+  ["**there's no guarantee** you'll get a refund.", true, 'normalised'],
+  ['there’s a guarantee you’ll get a refund', false, /Negation/],
+  ['our fee is 9.39% of what you recover', false, /figure/],
+  ['you might get a refund of your money', false, /below 85|Rejected/],
+  ['our fee is 39.9 percent of what you recover', false, null],
+];
+for (const [q, ok, expect] of cases) {
+  const r = resolve(q, src);
+  assert.equal(r.ok, ok, q + ' → ' + r.steps.join(' | '));
+  if (typeof expect === 'string') assert.equal(r.tier, expect, q);
+  else if (expect) assert.match(r.steps.join(' '), expect, q);
+}
+const fig = window.document.querySelector('[data-quote-resolver]');
+fig.querySelector('[data-q*="9.39"]').click();
+assert.equal(fig.dataset.verdict, 'rejected');
 console.log('trace figures ok');

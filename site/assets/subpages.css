@@ -516,3 +516,14 @@
   .mast.is-tucked { transform:translateY(-100%); }
 }
 @media (max-width:760px) and (prefers-reduced-motion:reduce) { .mast { transition:none; } }
+
+/* Live quote resolver */
+.qr-label { display:block; margin:.4rem 0 .35rem; font:.875rem Desk,Inter,Arial,sans-serif; color:var(--dim); }
+.qr-input { width:100%; min-height:44px; padding:.55rem .7rem; font:.95rem var(--mono); color:var(--ink); background:var(--surface); border:1px solid var(--line-strong); }
+.qr-input:focus-visible { outline:2px solid var(--ink); outline-offset:1px; }
+.qr-presets { display:flex; flex-wrap:wrap; gap:.4rem; margin:.7rem 0; }
+.qr-presets button { min-height:44px; padding:.45rem .7rem; font:.78rem var(--mono); color:var(--ink); background:transparent; border:1px solid var(--line-strong); cursor:pointer; }
+.qr-steps { margin:.6rem 0 0; padding-left:1.2rem; font:.85rem/1.55 var(--mono); }
+.qr-steps li:last-child { color:var(--ink); }
+.qr[data-verdict="rejected"] .qr-steps li:last-child { color:var(--danger); }
+.qr mark { background:color-mix(in srgb, var(--miku) 22%, transparent); color:inherit; }

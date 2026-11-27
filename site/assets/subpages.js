@@ -504,6 +504,84 @@
   }
   initTraceReplay();
 
+  // Quote resolver: exact → normalised → fuzzy (≥85) with negation, number and coverage guards.
+  const QR = (() => {
+    const NEG = new Set(['no', 'not', 'never', 'none', 'nothing', 'without', 'cannot', 'nor']);
+    const norm = s => s.normalize('NFKC').toLowerCase()
+      .replace(/[‘’`´]/g, "'").replace(/[“”]/g, '"').replace(/[*_~#>]/g, '')
+      .replace(/n't\b/g, ' not').replace(/[^\p{L}\p{N}.%' ]+/gu, ' ').replace(/(?<!\d)\.|\.(?!\d)/g, ' ')
+      .replace(/\s+/g, ' ').trim();
+    const words = s => norm(s).split(' ').filter(Boolean);
+    const lev = (a, b) => {
+      const row = Array.from({ length: b.length + 1 }, (_, i) => i);
+      for (let i = 1; i <= a.length; i++) {
+        let prev = row[0]; row[0] = i;
+        for (let j = 1; j <= b.length; j++) {
+          const tmp = row[j];
+          row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+          prev = tmp;
+        }
+      }
+      return row[b.length];
+    };
+    const ratio = (a, b) => 100 * (1 - lev(a, b) / Math.max(a.length, b.length, 1));
+    const nums = ws => ws.filter(w => /\d/.test(w)).sort().join(' ');
+    const negs = ws => ws.filter(w => NEG.has(w)).sort().join(' ');
+    return (quote, source) => {
+      if (!quote.trim()) return { ok: false, steps: ['Empty quote: nothing to anchor, so it is rejected.'] };
+      if (source.includes(quote)) return { ok: true, tier: 'exact', span: quote, steps: ['Exact match: the quote appears verbatim, so it is kept.'] };
+      const steps = ['Exact match: not found.'];
+      const q = words(quote), s = words(source);
+      if (` ${s.join(' ')} `.includes(` ${q.join(' ')} `)) {
+        steps.push('Normalised match: found once markdown, quote marks and punctuation are ignored. Kept.');
+        return { ok: true, tier: 'normalised', words: q, steps };
+      }
+      steps.push('Normalised match: not found.');
+      let best = { score: -1 };
+      for (let len = Math.max(1, q.length - 2); len <= q.length + 2; len++) {
+        for (let i = 0; i + len <= s.length; i++) {
+          const win = s.slice(i, i + len), score = ratio(q.join(' '), win.join(' '));
+          if (score > best.score) best = { score, win };
+        }
+      }
+      const score = Math.round(best.score);
+      if (score < 85) { steps.push(`Fuzzy match: best window scores ${score}, below 85. Rejected.`); return { ok: false, steps }; }
+      const cover = Math.round(100 * q.filter(w => best.win.includes(w)).length / q.length);
+      steps.push(`Fuzzy match: “${best.win.join(' ')}” scores ${score}.`);
+      if (negs(q) !== negs(best.win)) { steps.push('Negation disagrees with the source. Rejected.'); return { ok: false, steps }; }
+      if (nums(q) !== nums(best.win)) { steps.push('A figure differs from the source. Rejected.'); return { ok: false, steps }; }
+      if (cover < 60) { steps.push(`Only ${cover}% of the quote’s words appear in the source. Rejected.`); return { ok: false, steps }; }
+      steps.push(`Negation and figures agree, ${cover}% coverage. Kept.`);
+      return { ok: true, tier: 'fuzzy', words: best.win, steps };
+    };
+  })();
+  window.__resolveQuote = QR;
+
+  function initQuoteResolver() {
+    document.querySelectorAll('[data-quote-resolver]').forEach(fig => {
+      const input = fig.querySelector('[data-qr-input]'), out = fig.querySelector('[data-qr-steps]');
+      const srcEl = fig.querySelector('[data-qr-source]'), source = srcEl.textContent;
+      const presets = fig.querySelector('[data-qr-presets]');
+      const run = () => {
+        const r = QR(input.value, source);
+        fig.dataset.verdict = r.ok ? 'kept' : 'rejected';
+        out.innerHTML = '';
+        r.steps.forEach(t => { const li = document.createElement('li'); li.textContent = t; out.appendChild(li); });
+        srcEl.textContent = source;
+        if (r.ok && r.tier === 'exact') {
+          const i = source.indexOf(r.span);
+          srcEl.innerHTML = '';
+          srcEl.append(source.slice(0, i), Object.assign(document.createElement('mark'), { textContent: r.span }), source.slice(i + r.span.length));
+        }
+      };
+      presets.hidden = false;
+      presets.addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (b) { input.value = b.dataset.q; run(); } });
+      input.addEventListener('input', run);
+      run();
+    });
+  }
+  initQuoteResolver();
+
   initTraceFigures();
   initCallAudio();
   initAuditStream();
