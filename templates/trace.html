@@ -1,0 +1,41 @@
+{% macro span(s, depth=0) %}
+{% if s.get('event') %}
+<div class="trace-event" id="span-{{ s.id }}" style="--depth:{{ depth }}">
+  <div class="trace-row"><span class="trace-name">{{ s.name }}</span><span class="trace-status">event</span><span class="trace-dur"></span><span class="trace-track"><i class="trace-tick" style="{{ s.bar }}"></i></span></div>
+  <div class="trace-body">{{ s.body }}</div>
+</div>
+{% else %}
+<details class="trace-span" id="span-{{ s.id }}" data-status="{{ s.status }}" style="--depth:{{ depth }}"{% if s.get('open') %} open{% endif %}>
+  <summary class="trace-row">
+    <span class="trace-name">{{ s.name }}{% if s.get('role') %}<small>{{ s.role }}</small>{% endif %}</span>
+    <span class="trace-status">{{ s.get('reason') or s.status }}</span>
+    <span class="trace-dur">{% if s.get('months') %}{{ s.months }} mo{% endif %}</span>
+    <span class="trace-track">{% if s.get('bar') %}<i class="trace-bar" style="{{ s.bar }}"></i>{% endif %}</span>
+  </summary>
+  <div class="trace-body">
+    {{ s.body }}
+    {% if s.get('figure') == 'unfinished-audit' %}{% include "audit-proof.html" %}{% elif s.get('figure') %}{% include "trace-figures/" ~ s.figure ~ ".html" %}{% endif %}
+    {% if s.get('link') %}<a class="trace-link" href="{{ s.link }}">Read the case study ↗</a>{% endif %}
+  </div>
+  {% for child in s.get('children', []) %}{{ span(child, depth + 1) }}{% endfor %}
+</details>
+{% endif %}
+{% endmacro %}
+<section id="trace" class="trace-section" aria-labelledby="trace-heading">
+  <div class="wrap">
+    <header class="proof-intro">
+      <div><p class="cover-location">From the casebook</p>
+        <h2 id="trace-heading">How the work <em>ran.</em></h2>
+      </div>
+      <p>Each job is a span, and each moment inside it is a child span. Open any row to see what happened, and why it mattered.</p>
+    </header>
+    <div class="trace" role="group" aria-label="Career trace, {{ trace.start }} to {{ trace.end }}">
+      <div class="trace-row trace-head" aria-hidden="true">
+        <span class="trace-name">{{ trace.name }}</span><span class="trace-status">status</span><span class="trace-dur">dur</span>
+        <span class="trace-track">{% for year, at in trace.ticks %}<b style="--start:{{ at }}">{{ year }}</b>{% endfor %}</span>
+      </div>
+      {% for child in trace.children %}{{ span(child) }}{% endfor %}
+      <p class="trace-finish"><code>finish_reason: "stop"</code><span>End of trace, for now. <a href="/resume/">Read the résumé</a> or <a href="mailto:mishra-krishna@proton.me">write to me</a>.</span></p>
+    </div>
+  </div>
+</section>

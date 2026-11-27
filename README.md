@@ -41,7 +41,9 @@ Remove `draft: true` when ready and rebuild. Published posts appear in reverse d
 python3 -m unittest discover -s tests
 ```
 
-The publishing check builds a temporary sample archive, tests draft exclusion, removes a published post and checks every internal HTML link and fragment. The release test checks activation, preservation of the prior build and read access under a restrictive umask. With jsdom 21 available on the Node module path, run `node tests/phone.cjs` after building to check all search results, rapid navigation and focus restoration.
+The publishing check builds a temporary sample archive, tests draft exclusion, removes a published post and checks every internal HTML link and fragment. The release test checks activation, preservation of the prior build and read access under a restrictive umask. With jsdom 21 available on the Node module path, run `node tests/phone.cjs` after building to check all search results, rapid navigation and focus restoration, and `node tests/trace.cjs` to check the work-trace figures.
+
+The homepage work story lives in `site/trace.yaml`: each span has `YYYY-MM` dates, and a child must fall inside its parent or the build stops.
 
 ## Deploy to the Raspberry Pi
 

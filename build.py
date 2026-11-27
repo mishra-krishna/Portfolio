@@ -30,6 +30,34 @@ def articles(directory):
         yield dict(data, slug=path.stem, body=Markup(markdown.render(body)))
 
 
+def month(value):
+    if not re.fullmatch(r'\d{4}-(0[1-9]|1[0-2])', str(value)):
+        raise ValueError(f'Use YYYY-MM for trace months, not {value!r}')
+    year, mon = map(int, str(value).split('-'))
+    return year*12 + mon - 1
+
+
+def trace(root):
+    """Render span bodies and place each dated span as a percentage of the root's months."""
+    first, last = month(root['start']), month(root['end'])
+    total = last - first + 1
+    def walk(span, lo, hi):
+        if span.get('body'):
+            span['body'] = Markup(markdown.render(span['body']))
+        for child in span.get('children', []):
+            clo, chi = lo, hi
+            if 'start' in child:
+                clo, chi = month(child['start']), month(child.get('end', child['start']))
+                if not lo <= clo <= chi <= hi:
+                    raise ValueError(f"Trace span {child['id']} falls outside {span['id']}")
+                child['months'] = chi - clo + 1
+                child['bar'] = f'--start:{(clo-first)/total*100:.2f}%;--len:{child["months"]/total*100:.2f}%'
+            walk(child, clo, chi)
+        return span
+    root['ticks'] = [(year, f'{(year*12-first)/total*100:.2f}%') for year in range(first//12+1, last//12+1)]
+    return walk(root, first, last)
+
+
 def build(output=ROOT/'dist', posts_dir=SITE/'posts', pi=False):
     output = Path(output).resolve()
     if output.exists() and any(output.iterdir()) and not (output/'.portfolio-build').is_file():
@@ -43,6 +71,7 @@ def build(output=ROOT/'dist', posts_dir=SITE/'posts', pi=False):
             raise ValueError(f"Post {post['slug']} needs a date and summary")
     icons = {path.stem for path in (SITE/'assets/icons').glob('*.svg')}
     common = dict(groups=groups, work=work[:3], stories=stories, posts=posts, pi=pi, icons=icons,
+                  trace=trace(yaml.safe_load((SITE/'trace.yaml').read_text())),
                   medal=(SITE/'assets/medal.webp').exists(),
                   atelier=(SITE/'assets/atelier-hero.webp').exists())
     def render(template, **context):

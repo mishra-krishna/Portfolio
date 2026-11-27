@@ -429,6 +429,27 @@
     });
   }
 
+  /* Trace figures: the HTML holds both states; this reveals one at a time. Motion lives in CSS. */
+  function initTraceFigures() {
+    document.querySelectorAll('.trace-fig').forEach(fig => {
+      const group = fig.querySelector('.fig-toggle');
+      if (!group) return;
+      const dots = fig.querySelector('[data-dots]');
+      if (dots) dots.innerHTML = '<i></i>'.repeat(Number(dots.dataset.dots));
+      const set = state => {
+        fig.dataset.state = state;
+        group.querySelectorAll('[data-state]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.state === state)));
+      };
+      group.hidden = false;
+      set('before');
+      group.addEventListener('click', e => {
+        const b = e.target.closest('[data-state]');
+        if (b) set(b.dataset.state);
+      });
+    });
+  }
+
+  initTraceFigures();
   initCallAudio();
   initAuditStream();
   initAdFan();

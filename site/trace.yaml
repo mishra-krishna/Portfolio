@@ -1,0 +1,138 @@
+# The work history, told as a trace. Facts: AUDITSAIL_CONTRIBUTIONS_CONTEXT.md and notes/sourcebook.md.
+# start/end are YYYY-MM. A child without start has no bar (no verified month).
+id: career
+name: career.run
+start: 2024-08
+end: 2026-11
+children:
+  - id: medwander
+    name: medwander.intern
+    role: Business Analyst Intern
+    start: 2024-08
+    end: 2024-11
+    status: ok
+    body: |
+      First contact with models in production-shaped work. CUDA-assisted OCR and entity extraction with PyTesseract, BERT, RoBERTa and spaCy, plus a LangChain and FastAPI chatbot.
+
+  - id: anagram
+    name: anagram.etl
+    role: Data Scientist Intern
+    start: 2024-12
+    end: 2025-03
+    status: ok
+    body: |
+      Plumbing before intelligence. Python ETL into PostgreSQL on RDS, from 1M to 4.5M records, and a media migration to S3.
+
+  - id: qwikgig
+    name: qwikgig.platform
+    role: Lead · two engineers
+    start: 2025-03
+    end: 2026-08
+    status: ok
+    open: true
+    body: |
+      I worked with the founders to turn hand-sampled call audits into a product, and led two engineers from prototypes to production. By August 2026 the platform had reached **40+ call centers** and ingested **2.5M+ recordings**.
+    link: /work/call-platform/
+    children:
+      - id: document-gate
+        name: claims.document_gate
+        start: 2025-03
+        end: 2026-02
+        status: ok
+        body: |
+          Before the AI, the claims business. I wrote the checks that compare each letter of authority against the CRM record before it can be emailed. A `false` means the email never leaves. Sanctions screening ran against the live UK list.
+      - id: one-pass-video
+        name: video.one_pass
+        start: 2025-09
+        end: 2025-09
+        status: ok
+        body: |
+          Captioning a video frame by frame took about **3 minutes for a 10-second ad**. I replaced it with one native Gemini pass over the whole file.
+      - id: build-then-buy
+        name: build_then_buy
+        start: 2026-02
+        end: 2026-03
+        status: ok
+        body: |
+          I built a self-hosted WhisperX and pyannote stack on a GPU instance, then replaced it with AssemblyAI inside the same queue design within about **2.5 weeks**. Owning the model was not the product.
+      - id: model-choice
+        name: eval.model_choice
+        start: 2026-03
+        end: 2026-04
+        status: ok
+        body: |
+          Gemini 2.5 Flash against 3.1 Flash-Lite on the same calls: **14 vs 9** violations caught, **4 vs 16** inconclusive. The lighter model hedged. I chose the decisive one.
+      - id: dual-mono
+        name: audio.dual_mono
+        status: ok
+        figure: dual-mono
+        body: |
+          Some stereo files carried the same audio on both channels, so every utterance was transcribed twice. One ffmpeg `astats` pass now tells true stereo from a copy, and any failure falls back to mono, which can't duplicate.
+      - id: cpu-reencode
+        name: image.cpu_reencode
+        status: ok
+        body: |
+          The SDK silently re-encoded every image to PNG: **0.9–3.4 s** of CPU per asset, blocking the event loop. After the fix it takes **~0.1 ms**, with byte-identical regression tests.
+      - id: evidence-recovery
+        name: evidence.recovery
+        status: ok
+        body: |
+          Quotes the model cited kept failing to match the source after markdown, punctuation and smart quotes. I rebuilt the normalisation. Checked on real traces, evidence recovery went from **0/9 to 9/9 rules**.
+      - id: false-pass
+        name: scorer.false_pass
+        start: 2026-07
+        end: 2026-07
+        status: error
+        reason: MAX_TOKENS → retried
+        open: true
+        figure: unfinished-audit
+        body: |
+          I swept six scorers for how they handled a model that stopped mid-answer. Truncated output meant fewer violations, and fewer violations meant a pass.
+        link: /work/unfinished-audit/
+      - id: dashboard-average
+        name: dashboard.average
+        start: 2026-08
+        end: 2026-08
+        status: ok
+        figure: dashboard-average
+        body: |
+          The customer dashboard's averages were wrong, in a backend I didn't own. The proof came from production: an hour with 39 scored calls showed a count of 38 and an average of 87, which was exactly the score of the missing call.
+
+  - id: handoff
+    name: team.laid_off
+    event: true
+    start: 2026-09
+    body: |
+      The team was laid off. The product moved to AuditSail, and I kept running it alone.
+
+  - id: auditsail
+    name: auditsail.ai
+    role: Founding AI Engineer · solo
+    start: 2026-09
+    end: 2026-11
+    status: running
+    open: true
+    body: |
+      I'm the sole AI engineer on a live platform, with **15 services** to own. The work now is making one fix reach everything.
+    children:
+      - id: library
+        name: lib.adoption
+        start: 2026-09
+        end: 2026-11
+        status: ok
+        body: |
+          My first shared library was a broad SDK with 315 tests, and nobody adopted it. I narrowed it to the contract around the model call: *the library owns the contract, the service owns its dependencies*. **19 releases** later, **9 services** run on it, and one release corrected a ~2× cost over-estimate everywhere at once.
+      - id: guideline-agent
+        name: agent.guidelines
+        status: running
+        body: |
+          Turns a regulatory document into the rules the audits run on. It fans out across eight UK regimes, and a citation ledger checks every citation against the sources actually retrieved during the run. Quick runs finish in under 4 minutes for $0.38. Still in dev/test.
+      - id: bundle
+        name: bundle.decompose
+        start: 2026-11
+        end: 2026-11
+        status: ok
+        figure: calls-collapse
+        body: |
+          A full social ad bundle has 1,250 combinations to check. Reading each piece once and combining facts in code needs **22 model calls**. On a real fixture it cost **$0.17 instead of $1.27**, with 10/10 agreement on rule status.
+        link: /work/reading-the-same-ad/

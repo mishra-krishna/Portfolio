@@ -4,6 +4,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit
 from tempfile import TemporaryDirectory
 import json
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -39,6 +40,14 @@ class Portfolio(unittest.TestCase):
                 self.assertIn(f'href="/work/{slug}/"', cover)
             self.assertIn('keyboard-cover.webp', cover)
             self.assertNotIn('world-3d', page(''))
+            home = page('')
+            spans = re.findall(r'\bid: (\S+)', (ROOT/'site/trace.yaml').read_text())
+            for span_id in spans[1:]:
+                self.assertIn(f'id="span-{span_id}"', home)
+            self.assertRegex(home, r'id="span-false-pass"[^>]* open')
+            finish = home.partition('class="trace-finish"')[2]
+            self.assertIn('href="/resume/"', finish)
+            self.assertIn('mailto:', finish)
             self.assertIn('Summary 3', page(''))
             self.assertNotIn('Summary 0', page(''))
             self.assertFalse((dest/'blog/note-4').exists())
@@ -68,6 +77,15 @@ class Portfolio(unittest.TestCase):
             (posts/'note-3.md').unlink()
             build(dest, posts)
             self.assertFalse((dest/'blog/note-3').exists(), 'withdrawn posts must disappear')
+
+    def test_trace_spans_stay_inside_their_parent(self):
+        from build import trace
+        root = dict(id='r', start='2025-01', end='2025-12', children=[
+            dict(id='job', start='2025-02', end='2025-06', children=[dict(id='beat', start='2025-08')])])
+        with self.assertRaisesRegex(ValueError, 'beat'):
+            trace(root)
+        with self.assertRaisesRegex(ValueError, 'YYYY-MM'):
+            trace(dict(id='r', start='2025-13', end='2025-12'))
 
 
 if __name__ == '__main__':

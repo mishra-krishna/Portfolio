@@ -1,0 +1,16 @@
+<figure class="trace-fig" data-sim="dual-mono">
+  <div class="fig-waves">
+    <div class="fig-wave"><span>L</span><svg viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,20.0 4,4.2 8,17.2 12,8.7 16,17.9 20,19.2 24,16.0 28,9.6 32,9.6 36,9.4 40,10.3 44,16.3 48,20.0 52,17.4 56,8.2 60,16.8 64,4.4 68,19.6 72,12.3 76,19.8 80,14.3 84,16.2 88,6.2 92,12.1 96,8.9 100,14.5 104,18.6 108,16.2 112,13.8 116,7.0 120,13.5 124,6.7 128,17.8 132,17.0 136,19.8 140,9.8 144,18.2 148,4.4 152,15.6 156,10.6 160,18.1 164,17.5 168,14.1 172,9.8 176,8.0 180,11.3 184,10.6 188,17.9 192,18.1 196,17.8 200,6.7"/><polyline transform="matrix(1 0 0 -1 0 40)" points="0,20.0 4,4.2 8,17.2 12,8.7 16,17.9 20,19.2 24,16.0 28,9.6 32,9.6 36,9.4 40,10.3 44,16.3 48,20.0 52,17.4 56,8.2 60,16.8 64,4.4 68,19.6 72,12.3 76,19.8 80,14.3 84,16.2 88,6.2 92,12.1 96,8.9 100,14.5 104,18.6 108,16.2 112,13.8 116,7.0 120,13.5 124,6.7 128,17.8 132,17.0 136,19.8 140,9.8 144,18.2 148,4.4 152,15.6 156,10.6 160,18.1 164,17.5 168,14.1 172,9.8 176,8.0 180,11.3 184,10.6 188,17.9 192,18.1 196,17.8 200,6.7"/></svg></div>
+    <div class="fig-wave"><span>R</span><svg viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,20.0 4,4.2 8,17.2 12,8.7 16,17.9 20,19.2 24,16.0 28,9.6 32,9.6 36,9.4 40,10.3 44,16.3 48,20.0 52,17.4 56,8.2 60,16.8 64,4.4 68,19.6 72,12.3 76,19.8 80,14.3 84,16.2 88,6.2 92,12.1 96,8.9 100,14.5 104,18.6 108,16.2 112,13.8 116,7.0 120,13.5 124,6.7 128,17.8 132,17.0 136,19.8 140,9.8 144,18.2 148,4.4 152,15.6 156,10.6 160,18.1 164,17.5 168,14.1 172,9.8 176,8.0 180,11.3 184,10.6 188,17.9 192,18.1 196,17.8 200,6.7"/><polyline transform="matrix(1 0 0 -1 0 40)" points="0,20.0 4,4.2 8,17.2 12,8.7 16,17.9 20,19.2 24,16.0 28,9.6 32,9.6 36,9.4 40,10.3 44,16.3 48,20.0 52,17.4 56,8.2 60,16.8 64,4.4 68,19.6 72,12.3 76,19.8 80,14.3 84,16.2 88,6.2 92,12.1 96,8.9 100,14.5 104,18.6 108,16.2 112,13.8 116,7.0 120,13.5 124,6.7 128,17.8 132,17.0 136,19.8 140,9.8 144,18.2 148,4.4 152,15.6 156,10.6 160,18.1 164,17.5 168,14.1 172,9.8 176,8.0 180,11.3 184,10.6 188,17.9 192,18.1 196,17.8 200,6.7"/></svg></div>
+  </div>
+  <div class="fig-out" role="status">
+    <div data-show="before"><code>L − R = 0</code> went unchecked, so both channels were sent:
+      <ol class="fig-lines"><li><b>Agent</b> Hi, you’re through to the claims team.</li><li class="is-dup"><b>Agent</b> Hi, you’re through to the claims team.</li></ol></div>
+    <div data-show="after"><code>astats</code>: the difference channel is silent, so the file is treated as mono:
+      <ol class="fig-lines"><li><b>Agent</b> Hi, you’re through to the claims team.</li></ol></div>
+  </div>
+  <div class="fig-toggle" role="group" aria-label="Compare stereo handling" hidden>
+    <button type="button" data-state="before">Before</button><button type="button" data-state="after">With the channel check</button>
+  </div>
+  <figcaption>Illustration. The line of dialogue is invented; the bug and the fix are real.</figcaption>
+</figure>
