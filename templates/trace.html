@@ -15,7 +15,7 @@
   <div class="trace-body">
     {{ s.body }}
     {% if s.get('figure') == 'unfinished-audit' %}{% include "audit-proof.html" %}{% elif s.get('figure') %}{% include "trace-figures/" ~ s.figure ~ ".html" %}{% endif %}
-    {% if s.get('link') %}<a class="trace-link" href="{{ s.link }}">Read the case study ↗</a>{% endif %}
+    {% if s.get('link') %}<a class="trace-link" href="{{ s.link }}">Read the case study</a>{% endif %}
   </div>
   {% for child in s.get('children', []) %}{{ span(child, depth + 1) }}{% endfor %}
 </details>
@@ -24,9 +24,7 @@
 <section id="trace" class="trace-section" aria-labelledby="trace-heading">
   <div class="wrap">
     <header class="proof-intro">
-      <div><p class="cover-location">From the casebook</p>
-        <h2 id="trace-heading">How the work <em>ran.</em></h2>
-      </div>
+      <h2 id="trace-heading">How the work ran.</h2>
       <p>Each job is a span, and each moment inside it is a child span. Open any row to see what happened, and why it mattered.</p>
     </header>
     <div class="trace" role="group" aria-label="Career trace, {{ trace.start }} to {{ trace.end }}">

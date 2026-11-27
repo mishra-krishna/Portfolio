@@ -15,7 +15,6 @@
           'unfinished-audit': 'When an unfinished audit got a pass',
           'reading-the-same-ad': 'Reading the same ad once'
         }[item.slug] }}</span>
-        <span class="index-arrow" aria-hidden="true">↗</span>
       </a>
       {% endfor %}
     </nav>
@@ -43,8 +42,7 @@
 <section id="keyboard" class="kbd-fullbleed" aria-labelledby="kbd-title">
   <div class="wrap kbd-header-row">
     <div>
-      <span class="folio-tag">Hardware</span>
-      <h2 id="kbd-title">On my <em>desk.</em></h2>
+      <h2 id="kbd-title">Three keyboards on my desk.</h2>
       <p class="kbd-lede">I rotate between three mechanical keyboards. This playable study explores their finishes, key travel, and sound.</p>
     </div>
     <div class="kbd-controls-open">
@@ -93,11 +91,9 @@
   <div class="wrap">
     <div class="section-head">
       <div>
-        <span class="folio-tag">Taste, History &amp; Reading</span>
-        <h2 id="monograph-title">Beyond the <em>terminal</em><span class="period">.</span></h2>
+        <h2 id="monograph-title">Away from the keyboard.</h2>
       </div>
       <div class="monograph-head-right">
-        <span class="folio-count">Bengaluru · Rome · Tokyo</span>
         <button type="button" class="btn-rule" data-toggle-grid>Proportion Grid (G)</button>
       </div>
     </div>
@@ -201,10 +197,9 @@
 <section id="skills" class="skills-section">
   <div class="wrap skills-layout">
     <div class="skills-copy">
-      <span class="folio-tag">Tools</span>
-      <h2>Every tool,<br><em>indexed</em><span class="period">.</span></h2>
+      <h2>Every tool I’ve shipped with.</h2>
       <p>Manjaro at home, Pop!_OS at work, CalyxOS on the phone. The phone holds the 58 tools I’ve shipped with, each linked to where I used it.</p>
-      <a class="btn-rule" href="/skills/redis/">Inspect Redis &amp; Lua ↗</a>
+      <a class="btn-rule" href="/skills/redis/">Inspect Redis and Lua</a>
     </div>
     <div class="device-float" data-tilt data-tilt-max="7">
       {% include "phone.html" %}
@@ -217,10 +212,9 @@
   <div class="wrap">
     <div class="section-head">
       <div>
-        <span class="folio-tag">Self-Hosted Infrastructure</span>
-        <h2 id="node-title">Running on my <em>Raspberry Pi</em><span class="period">.</span></h2>
+        <h2 id="node-title">Served from a Raspberry Pi.</h2>
       </div>
-      <a class="btn-rule" href="/blog/">About the Separate Blog ↗</a>
+      <a class="btn-rule" href="/blog/">Read the blog</a>
     </div>
 
     <div class="node-grid-open">
@@ -259,6 +253,6 @@
 </section>
 
 {% if posts %}
-<section id="writing" class="wrap writing"><div class="section-head"><div><span class="folio-tag">Archive</span><h2>Writing<span class="period">.</span></h2></div><a class="btn-rule" href="/blog/">All posts ↗</a></div>{% with items=posts[:3] %}{% include "postlist.html" %}{% endwith %}</section>
+<section id="writing" class="wrap writing"><div class="section-head"><div><h2>Writing</h2></div><a class="btn-rule" href="/blog/">All posts</a></div>{% with items=posts[:3] %}{% include "postlist.html" %}{% endwith %}</section>
 {% endif %}
 {% endblock %}

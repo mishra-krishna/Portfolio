@@ -77,12 +77,11 @@
 }
 
 .audit-proof {
-  --proof-ink: #20262a;
-  --proof-mark: #95422f;
-  --proof-rule: #c3bdb0;
-  color-scheme: light;
+  --proof-ink: var(--ink);
+  --proof-mark: var(--danger);
+  --proof-rule: var(--line-strong);
   color: var(--proof-ink);
-  background: #eeeae1;
+  background: var(--surface);
   padding: clamp(1rem, 4vw, 3rem);
   margin: 0;
   min-width: 0;
