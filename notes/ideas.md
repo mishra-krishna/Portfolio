@@ -47,7 +47,7 @@ Big moments, each showing something true about the work. ✅ = built.
 |---|------|--------------|--------|
 | 24 ✅ | **Out of tokens** | A full-bleed inverted band. A huge serif sentence streams in token by token, stops mid-word ("ran out of tok"), and gets stamped `finish_reason: "MAX_TOKENS"`. Then: "Most scorers counted that as a pass. Mine marks it undetermined." | S |
 | 25 ✅ | **1,250 → 22** | A pinned scroll set piece: 1,250 dots, one per model call, drain as you scroll while a giant counter runs down to 22. It ends on $1.27 → $0.17 and 10/10 agreement. | S |
-| 26 🛠 | **Case-study title cards** | Each /work page opens on a full-viewport, Evangelion-grade typographic card: ragged breaks, one line blown up, the lines snapping in like cuts. No Eva colours. (Subagent building it.) | M |
+| 26 ✅ | **Case-study title cards** | Each /work page opens on a full-viewport, Evangelion-grade typographic card: ragged breaks, one line blown up, the lines snapping in like cuts. No Eva colours. | M |
 | 27 | **Diarization ribbon** | Hovering the case-study timestamps (`02:14`) lights the matching speaker turn on a waveform ribbon that runs across the call-platform page. Evidence and audio, linked. | M |
 | 28 ✅ | **Trace replay** | A ▶ on `career.run` replays the whole trace the way a trace viewer streams one: spans open in time order with a scrubbing playhead. Two years in eight seconds. | M |
 | 29 ✅ | **The scoring sheet as a stamp** | When "With guard" lands on *Undetermined*, a stamp presses onto the sheet with a slight ink bleed, like a ledger stamp. One physical moment. | S |
