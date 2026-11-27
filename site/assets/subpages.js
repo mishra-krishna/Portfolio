@@ -112,7 +112,10 @@
         button.setAttribute('aria-pressed', String(button === selected));
       });
       sim.querySelector('[data-proof-scorer]').textContent = guarded ? 'With guard' : 'Original scorer';
-      sim.querySelector('[data-proof-verdict]').textContent = guarded ? 'Undetermined' : 'Pass';
+      const verdict = sim.querySelector('[data-proof-verdict]');
+      verdict.textContent = guarded ? 'Undetermined' : 'Pass';
+      verdict.classList.remove('is-stamped');
+      if (guarded) { void verdict.offsetWidth; verdict.classList.add('is-stamped'); }
       const gap = sim.querySelector('.proof-gap b');
       if (gap) {
         clearTimeout(gap._t);
@@ -465,6 +468,41 @@
   }
   window.addEventListener('hashchange', openSpanFromHash);
   openSpanFromHash();
+
+  // Replay: a playhead sweeps the month axis and opens each span as it starts, like a trace viewer streaming a run.
+  function initTraceReplay() {
+    const btn = document.querySelector('[data-trace-replay]');
+    const trace = btn && btn.closest('.trace');
+    if (!trace) return;
+    const track = trace.querySelector('.trace-head .trace-track');
+    const head = document.createElement('i');
+    head.className = 'trace-playhead';
+    trace.appendChild(head);
+    const spans = [...trace.querySelectorAll('details.trace-span')].map(d => {
+      const bar = d.querySelector(':scope > summary .trace-bar');
+      return { d, at: bar ? parseFloat(bar.style.getPropertyValue('--start')) : null };
+    }).filter(s => s.at !== null);
+    let raf = 0;
+    btn.hidden = false;
+    btn.addEventListener('click', () => {
+      cancelAnimationFrame(raf);
+      trace.querySelectorAll('details.trace-span').forEach(d => { d.open = false; });
+      const openUpTo = pct => spans.forEach(s => { if (s.at <= pct) s.d.open = true; });
+      if (REDUCED_MOTION) { openUpTo(100); return; }
+      const t0 = performance.now(), DUR = 8000;
+      trace.classList.add('is-replaying');
+      const frame = now => {
+        const pct = Math.min(100, (now - t0) / DUR * 100);
+        const tr = track.getBoundingClientRect(), base = trace.getBoundingClientRect();
+        head.style.left = (tr.left - base.left + tr.width * pct / 100) + 'px';
+        openUpTo(pct);
+        if (pct < 100) raf = requestAnimationFrame(frame);
+        else trace.classList.remove('is-replaying');
+      };
+      raf = requestAnimationFrame(frame);
+    });
+  }
+  initTraceReplay();
 
   initTraceFigures();
   initCallAudio();

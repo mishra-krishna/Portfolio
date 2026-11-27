@@ -29,6 +29,7 @@
       <p>Each job is a span, and each moment inside it is a child span. Open any row to see what happened, and why it mattered.</p>
     </header>
     <div class="trace" role="group" aria-label="Career trace, {{ trace.start }} to {{ trace.end }}">
+      <button type="button" class="trace-replay" data-trace-replay hidden>▶ Replay the trace</button>
       <div class="trace-row trace-head" aria-hidden="true">
         <span class="trace-name">{{ trace.name }}</span><span class="trace-status">status</span><span class="trace-usage">usage</span><span class="trace-dur">dur</span>
         <span class="trace-track">{% for year, at in trace.ticks %}<b style="--start:{{ at }}">{{ year }}</b>{% endfor %}</span>

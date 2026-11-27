@@ -492,3 +492,16 @@
 .back:hover { color:var(--ink); }
 .cv-meta { color:var(--dim); }
 .cv-filter-bar .lab-btn.is-active,.cv-filter-bar .lab-btn[aria-pressed="true"] { background:var(--ink); border-color:var(--ink); color:var(--bg); }
+
+/* Trace replay */
+.trace { position:relative; }
+.trace-replay { margin:0 0 .8rem; min-height:44px; padding:.5rem .9rem; font:.8rem var(--mono); color:var(--ink); background:transparent; border:1px solid var(--line-strong); cursor:pointer; }
+.trace-replay:hover { border-color:var(--ink); }
+.trace-playhead { position:absolute; top:3.2rem; bottom:0; width:1px; background:var(--danger); opacity:0; pointer-events:none; }
+.trace.is-replaying .trace-playhead { opacity:1; }
+.trace.is-replaying .trace-playhead::before { content:''; position:absolute; top:-4px; left:-4px; width:9px; height:9px; border-radius:50%; background:inherit; }
+
+/* The guarded verdict lands like a ledger stamp. */
+[data-proof-verdict].is-stamped { display:inline-block; padding:.02em .22em; border:3px double currentColor; transform:rotate(-3deg); animation:stamp .32s cubic-bezier(.2,.9,.3,1.2) both; }
+@keyframes stamp { from { opacity:0; transform:rotate(-3deg) scale(1.6); } 60% { opacity:1; transform:rotate(-3deg) scale(.96); } }
+@media (prefers-reduced-motion:reduce) { [data-proof-verdict].is-stamped { animation:none; } }

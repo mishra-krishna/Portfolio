@@ -166,7 +166,9 @@
   if (istEl) {
     // RFC 3339, like a log line; IST is a fixed +05:30 with no DST
     const updateIst = () => {
-      istEl.textContent = new Date(Date.now() + 19800000).toISOString().slice(0, 19) + '+05:30';
+      const stamp = new Date(Date.now() + 19800000).toISOString().slice(0, 19);
+      const hour = +stamp.slice(11, 13);
+      istEl.textContent = stamp + '+05:30' + (hour < 5 ? '  still up' : '');
     };
     updateIst();
     setInterval(updateIst, 1000);
