@@ -510,3 +510,9 @@
   .sliders label { grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); }
   .sliders input { width:100%; min-width:0; }
 }
+
+@media (max-width:760px) {
+  .mast { transition:transform .2s ease-out; }
+  .mast.is-tucked { transform:translateY(-100%); }
+}
+@media (max-width:760px) and (prefers-reduced-motion:reduce) { .mast { transition:none; } }

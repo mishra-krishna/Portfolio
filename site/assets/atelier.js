@@ -174,6 +174,18 @@
     setInterval(updateIst, 1000);
   }
 
+  // Narrow screens: the two-row header steps aside while reading down and returns on any scroll up.
+  const mast = document.querySelector('.mast');
+  if (mast) {
+    let lastY = scrollY;
+    addEventListener('scroll', () => {
+      const y = scrollY;
+      if (Math.abs(y - lastY) < 6) return;
+      mast.classList.toggle('is-tucked', y > lastY && y > 160 && !mast.contains(document.activeElement));
+      lastY = y;
+    }, { passive: true });
+  }
+
   const topBtn = document.querySelector('[data-scroll-top]');
   if (topBtn) {
     topBtn.addEventListener('click', () => {

@@ -895,17 +895,17 @@
     const pcbC = document.createElement('canvas');
     pcbC.width = 512; pcbC.height = 340;
     const pg = pcbC.getContext('2d');
-    pg.fillStyle = '#0f2354'; pg.fillRect(0, 0, 512, 340);
-    pg.strokeStyle = 'rgba(169,125,255,0.28)'; pg.lineWidth = 2;
+    pg.fillStyle = '#1d5c38'; pg.fillRect(0, 0, 512, 340); // Raspberry Pi green solder mask
+    pg.strokeStyle = 'rgba(214,186,110,0.26)'; pg.lineWidth = 2;
     for (let i = 0; i < 16; i++) { pg.beginPath(); pg.moveTo(40, 20 + i * 20); pg.lineTo(480, 20 + i * 20); pg.stroke(); }
     pg.fillStyle = '#ece8fb'; pg.font = 'bold 20px monospace';
     pg.fillText('RASPBERRY PI 4B', 26, 278);
-    pg.fillStyle = '#558dff'; pg.font = '14px monospace';
+    pg.fillStyle = '#cfe3d4'; pg.font = '14px monospace';
     pg.fillText('PORTFOLIO + WRITEFREELY NODE', 26, 302);
     const pcbTex = new THREE.CanvasTexture(pcbC);
 
     const pcbTopMat = new THREE.MeshStandardMaterial({ map: pcbTex, roughness: 0.35, metalness: 0.16 });
-    const pcbSideMat = new THREE.MeshStandardMaterial({ color: 0x0a183b, roughness: 0.4 });
+    const pcbSideMat = new THREE.MeshStandardMaterial({ color: 0x123d25, roughness: 0.4 });
     const pcb = new THREE.Mesh(new THREE.BoxGeometry(8.5, 0.18, 5.6), [pcbSideMat, pcbSideMat, pcbTopMat, pcbSideMat, pcbSideMat, pcbSideMat]);
     layerPcb.add(pcb);
 

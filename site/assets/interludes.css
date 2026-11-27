@@ -2,7 +2,7 @@
 .interlude { position:relative; overflow:clip; }
 
 /* 1. A sentence that runs out of tokens. Inverted band: ink ground, page-colour type. */
-.interlude-cut { background:var(--ink); color:var(--bg); padding-block:clamp(6rem,16vw,13rem); }
+.interlude-cut { background:var(--ink); color:var(--bg); padding-block:clamp(4.5rem,10vw,8.5rem); }
 .cut-text { max-width:18ch; margin:0; font:400 clamp(2.6rem,6.4vw,6.6rem)/1.02 var(--serif); letter-spacing:-.035em; min-height:4.1em; }
 .cut-caret { display:inline-block; width:.07em; height:.82em; margin-left:.04em; vertical-align:-.08em; background:currentColor; }
 .interlude-cut.is-streaming .cut-caret { animation:cut-blink .9s steps(1) infinite; }
@@ -44,7 +44,8 @@
 @media (max-width:760px) { .interlude-calls { height:170vh; } }
 
 /* Chapter numerals: the sections really are a sequence. */
-.chapter-no { display:block; margin-bottom:.6rem; font:400 1rem/1 var(--serif); letter-spacing:.08em; color:var(--dim); }
+.chapter-no { display:flex; align-items:baseline; gap:.7rem; margin-bottom:1rem; padding-top:.7rem; border-top:1px solid var(--ink); max-width:14rem; font:400 .875rem Desk,Inter,Arial,sans-serif; color:var(--dim); }
+.chapter-no b { font:400 1.6rem/1 var(--serif); letter-spacing:.04em; color:var(--ink); }
 
 /* Header nav shows where you are. */
 .mast nav a[aria-current] { color:var(--ink); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.45em; }
