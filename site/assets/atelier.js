@@ -164,20 +164,12 @@
   /* 5. Live IST Footer Clock, CalyxOS Clock, Back to Top, Book Spines & Simulators */
   const istEl = document.querySelector('[data-ist-clock]');
   if (istEl) {
+    // RFC 3339, like a log line; IST is a fixed +05:30 with no DST
     const updateIst = () => {
-      try {
-        istEl.textContent = new Intl.DateTimeFormat('en-IN', {
-          timeZone: 'Asia/Kolkata',
-          hour: '2-digit',
-          minute: '2-digit',
-          hour12: false,
-        }).format(new Date()) + ' IST';
-      } catch (e) {
-        istEl.textContent = 'IST UTC+5:30';
-      }
+      istEl.textContent = new Date(Date.now() + 19800000).toISOString().slice(0, 19) + '+05:30';
     };
     updateIst();
-    setInterval(updateIst, 30000);
+    setInterval(updateIst, 1000);
   }
 
   const topBtn = document.querySelector('[data-scroll-top]');

@@ -12,15 +12,6 @@
   color: var(--ink);
 }
 
-.skills-section.standalone .skills-copy > p {
-  color: var(--dim);
-}
-
-.skills-section.standalone .skills-copy .btn-rule {
-  color: var(--ink);
-  border-color: var(--line-strong);
-}
-
 .skill-chips {
   display: flex;
   flex-wrap: wrap;
