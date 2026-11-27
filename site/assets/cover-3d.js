@@ -7,7 +7,6 @@
   const label = fig.querySelector('[data-cover-label]');
   const restLabel = label.innerHTML;
   const items = [...fig.querySelectorAll('.cover-slabs li[data-id]')];
-  const ticks = [...fig.querySelectorAll('.cover-tick')].map(t => parseFloat(t.style.getPropertyValue('--start')) / 100);
 
   let renderer;
   try {
@@ -28,7 +27,7 @@
   scene.add(key, new THREE.AmbientLight(0xffffff, 0.25));
 
   // Rows top to bottom, x along the shared month axis, like the trace below.
-  const W = 11, ROW = 0.62;
+  const W = 11, ROW = 0.5;
   const model = new THREE.Group();
   const slabs = items.map((li, i) => {
     const start = parseFloat(li.style.getPropertyValue('--start')) / 100;
@@ -43,15 +42,10 @@
     model.add(mesh);
     return mesh;
   });
-  const rows = Math.max(items.length - 1, 1) * ROW;
-  const gridMat = new THREE.LineBasicMaterial({ transparent: true, opacity: 0.45 });
-  const gridPts = [];
-  ticks.forEach(t => { const x = -W / 2 + t * W; gridPts.push(x, ROW, -0.9, x, -rows - ROW, -0.9); });
-  gridPts.push(-W / 2, ROW, -0.9, -W / 2, -rows - ROW, -0.9);
-  const grid = new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(gridPts, 3)), gridMat);
-  model.add(grid);
-  model.position.y = rows / 2;
+  // Centre the model on its real bounds; most spans sit in 2025–26, so the raw layout leans right.
+  new THREE.Box3().setFromObject(model).getCenter(model.position).negate();
   const pivot = new THREE.Group();
+  pivot.position.y = -0.9; // keep the top rows clear of the name that overlaps the plate
   pivot.add(model);
   scene.add(pivot);
 
@@ -59,11 +53,15 @@
   function paint() {
     const css = getComputedStyle(document.documentElement);
     const c = name => new THREE.Color(css.getPropertyValue(name).trim() || '#888').convertSRGBToLinear();
+    // In dark mode --ink is cream, the same as the name; use graphite so the name stays legible over the slabs.
+    const dark = c('--bg').getHSL({}).l < 0.3;
+    const top = dark ? new THREE.Color('#4a5058').convertSRGBToLinear() : c('--ink');
+    const sub = dark ? new THREE.Color('#2a2f35').convertSRGBToLinear() : c('--dim');
     slabs.forEach(m => {
       const s = m.userData;
-      m.material.color = s.status === 'error' ? c('--danger') : s.status === 'running' ? c('--miku') : s.top ? c('--ink') : c('--dim');
+      m.material.color = s.status === 'error' ? c('--danger') : s.status === 'running' ? c('--miku') : s.top ? top : sub;
+      m.material.metalness = dark ? 0.45 : 0.1;
     });
-    gridMat.color = c('--line-strong');
   }
   paint();
   new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
@@ -114,7 +112,7 @@
     if (!r.width) return;
     renderer.setSize(r.width, r.height, false);
     camera.aspect = r.width / r.height;
-    camera.position.z = camera.aspect < 1 ? 30 : 21;
+    camera.position.z = camera.aspect < 1 ? 31 : 23.5;
     camera.updateProjectionMatrix();
   }
   window.addEventListener('resize', resize);
