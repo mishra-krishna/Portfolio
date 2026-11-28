@@ -171,19 +171,30 @@
       istEl.textContent = stamp + '+05:30' + (hour < 5 ? '  still up' : '');
     };
     updateIst();
-    setInterval(updateIst, 1000);
+    let tick = 0;
+    new IntersectionObserver(([e]) => {
+      clearInterval(tick);
+      if (e.isIntersecting) { updateIst(); tick = setInterval(updateIst, 1000); }
+    }).observe(istEl);
   }
 
   // Narrow screens: the two-row header steps aside while reading down and returns on any scroll up.
   const mast = document.querySelector('.mast');
+  const narrow = window.matchMedia('(max-width:760px)');
   if (mast) {
     let lastY = scrollY;
-    addEventListener('scroll', () => {
+    const onScroll = () => {
       const y = scrollY;
       if (Math.abs(y - lastY) < 6) return;
       mast.classList.toggle('is-tucked', y > lastY && y > 160 && !mast.contains(document.activeElement));
       lastY = y;
-    }, { passive: true });
+    };
+    const bind = () => {
+      if (narrow.matches) addEventListener('scroll', onScroll, { passive: true });
+      else { removeEventListener('scroll', onScroll); mast.classList.remove('is-tucked'); }
+    };
+    narrow.addEventListener('change', bind);
+    bind();
   }
 
   const topBtn = document.querySelector('[data-scroll-top]');

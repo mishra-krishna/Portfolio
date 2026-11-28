@@ -8,23 +8,17 @@
   rail.setAttribute('aria-label', 'Chapters');
   rail.innerHTML = chapters.map(c => `<a href="#${c.id}" data-for="${c.id}"><b>${c.dataset.chapter}</b><span>${c.dataset.chapterName}</span></a>`).join('');
   document.body.appendChild(rail);
+  let active;
   const setActive = id => {
+    if (id === active) return;
+    active = id;
     rail.querySelectorAll('a').forEach(a => a.toggleAttribute('aria-current', a.dataset.for === id));
     nav.forEach(a => { if (a.hash === '#' + id) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
     rail.classList.toggle('is-visible', !!id);
   };
-  const visible = new Map();
+  // A zero-height band at mid-screen: whichever chapter overlaps it is current.
   const io = new IntersectionObserver(entries => {
-    entries.forEach(e => visible.set(e.target.id, e.isIntersecting ? e.intersectionRatio : 0));
-    // The chapter crossing the middle of the screen wins.
-    const mid = innerHeight / 2;
-    const current = chapters.find(c => { const r = c.getBoundingClientRect(); return r.top <= mid && r.bottom >= mid; });
-    setActive(current ? current.id : null);
-  }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
+    entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); else if (e.target.id === active) setActive(null); });
+  }, { rootMargin: '-50% 0px -50% 0px' });
   chapters.forEach(c => io.observe(c));
-  addEventListener('scroll', () => {
-    const mid = innerHeight / 2;
-    const current = chapters.find(c => { const r = c.getBoundingClientRect(); return r.top <= mid && r.bottom >= mid; });
-    setActive(current ? current.id : null);
-  }, { passive: true });
 })();

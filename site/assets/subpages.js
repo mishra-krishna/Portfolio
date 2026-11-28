@@ -581,9 +581,10 @@
       }
       steps.push('Normalised match: not found.');
       let best = { score: -1 };
+      const qs = q.join(' ');
       for (let len = Math.max(1, q.length - 2); len <= q.length + 2; len++) {
         for (let i = 0; i + len <= s.length; i++) {
-          const win = s.slice(i, i + len), score = ratio(q.join(' '), win.join(' '));
+          const win = s.slice(i, i + len), score = ratio(qs, win.join(' '));
           if (score > best.score) best = { score, win };
         }
       }

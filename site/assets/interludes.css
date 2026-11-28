@@ -15,11 +15,11 @@
 .interlude-cut .cut-stamp,.interlude-cut .cut-after { transition:opacity .3s ease-out; }
 
 /* 2. 1,250 dots drain to 22 as you scroll. The section is tall; the stage is pinned. */
-.interlude-calls { height:260vh; background:var(--bg); border-block:1px solid var(--line); }
+.interlude-calls { height:200vh; background:var(--bg); border-top:1px solid var(--line); }
 .calls-pin { position:sticky; top:0; min-height:100vh; display:grid; align-items:center; padding-block:4rem; }
 .calls-inner { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:clamp(2rem,5vw,5rem); align-items:center; }
 .calls-count { grid-row:span 2; margin:0; font:400 clamp(5rem,15vw,15rem)/.82 var(--serif); letter-spacing:-.06em; font-variant-numeric:tabular-nums; }
-.calls-count small { display:block; margin-top:1.2rem; font:400 1rem Desk,Inter,Arial,sans-serif; letter-spacing:0; color:var(--dim); }
+.calls-count small { display:block; margin-top:1.2rem; font:400 1rem var(--sans); letter-spacing:0; color:var(--dim); }
 .calls-dots { --p:1; display:grid; grid-template-columns:repeat(50,1fr); gap:2px; }
 .calls-dots i { aspect-ratio:1; border-radius:50%; background:var(--ink); opacity:clamp(.08, calc((var(--r) - var(--p) * 1.05) * 24 + 1), 1); }
 .calls-dots i:nth-child(-n+22) { background:var(--miku); opacity:1; }
@@ -27,7 +27,7 @@
 .calls-copy strong { color:var(--ink); font-weight:500; }
 .calls-copy a { color:var(--ink); }
 @media (max-width:760px) {
-  .interlude-calls { height:220vh; }
+  .interlude-calls { height:170vh; }
   .calls-inner { grid-template-columns:minmax(0,1fr); gap:1.5rem; }
   .calls-count { grid-row:auto; font-size:clamp(6rem,30vw,9rem); }
 }
@@ -37,14 +37,13 @@
 }
 
 /* Two acts. Act I (the work) sits on the page ground; Act II (the person) on one continuous second tone. */
-.trace-section,.skills-section { background:var(--bg) !important; }
-.act-two { background:var(--bg-alt) !important; border-bottom:0 !important; }
+/* The homepage Tools band sits on the ground; /skills/ keeps its own glow. Same specificity, later file: no !important needed. */
+#skills { background:var(--bg); }
+.act-two { background:var(--bg-alt); border-bottom:0; }
 #keyboard.act-two { border-top:1px solid var(--line); }
-.interlude-calls { height:200vh; border-bottom:0; }
-@media (max-width:760px) { .interlude-calls { height:170vh; } }
 
 /* Chapter numerals: the sections really are a sequence. */
-.chapter-no { display:flex; align-items:baseline; gap:.7rem; margin-bottom:1rem; padding-top:.7rem; border-top:1px solid var(--ink); max-width:14rem; font:400 .875rem Desk,Inter,Arial,sans-serif; color:var(--dim); }
+.chapter-no { display:flex; align-items:baseline; gap:.7rem; margin-bottom:1rem; padding-top:.7rem; border-top:1px solid var(--ink); max-width:14rem; font:400 .875rem var(--sans); color:var(--dim); }
 .chapter-no b { font:400 1.6rem/1 var(--serif); letter-spacing:.04em; color:var(--ink); }
 
 /* Header nav shows where you are. */
@@ -54,14 +53,13 @@
 .chapter-rail { position:fixed; left:clamp(12px,2vw,32px); top:50%; transform:translateY(-50%); z-index:20; display:none; flex-direction:column; gap:.2rem; opacity:0; transition:opacity .2s ease-out; }
 .chapter-rail.is-visible { opacity:1; }
 .chapter-rail a { display:flex; align-items:center; gap:.6rem; min-height:32px; color:var(--dim); text-decoration:none; font:400 .875rem var(--serif); letter-spacing:.06em; }
-.chapter-rail a span { font:400 .75rem Desk,Inter,Arial,sans-serif; letter-spacing:0; opacity:0; transform:translateX(-4px); transition:opacity .15s ease-out, transform .15s ease-out; }
+.chapter-rail a span { font:400 .75rem var(--sans); letter-spacing:0; opacity:0; transform:translateX(-4px); transition:opacity .15s ease-out, transform .15s ease-out; }
 .chapter-rail a[aria-current] { color:var(--ink); }
 .chapter-rail a[aria-current] span,.chapter-rail a:hover span,.chapter-rail a:focus-visible span { opacity:1; transform:none; }
 .chapter-rail a[aria-current] b::after { content:''; display:inline-block; width:14px; height:1px; margin-left:.5rem; vertical-align:middle; background:currentColor; }
 .chapter-rail b { font-weight:400; }
 @media (min-width:1500px) { .chapter-rail { display:flex; } }
 @media (prefers-reduced-motion:reduce) { .chapter-rail,.chapter-rail a span { transition:none; } }
-.kbd-tabs button[aria-selected="true"] { background:var(--ink); color:var(--bg); font-weight:500; }
 
 /* Hero thesis: the one sentence a visitor needs first. */
 .cover-thesis { max-width:26ch; margin:0 0 .9rem; font:400 clamp(1.35rem,2.1vw,1.85rem)/1.2 var(--serif); letter-spacing:-.015em; color:var(--ink); }

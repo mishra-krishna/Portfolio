@@ -35,7 +35,7 @@
   dots.innerHTML = html;
   const fmt = n => n.toLocaleString('en-US');
   if (reduced) { dots.style.setProperty('--p', 1); count.textContent = fmt(KEPT); return; }
-  let queued = false;
+  let queued = false, lastShown = -1;
   const update = () => {
     queued = false;
     const r = calls.getBoundingClientRect();
@@ -43,10 +43,16 @@
     // Hold the full grid for the first fifth, drain over the middle, hold the result at the end.
     const raw = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 1;
     const p = Math.min(1, Math.max(0, (raw - 0.2) / 0.6));
+    const shown = Math.round(TOTAL - p * (TOTAL - KEPT));
+    if (shown === lastShown) return; // one write per visible change, not per scroll frame
+    lastShown = shown;
     dots.style.setProperty('--p', p.toFixed(4));
-    count.textContent = fmt(Math.round(TOTAL - p * (TOTAL - KEPT)));
+    count.textContent = fmt(shown);
   };
-  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { addEventListener('scroll', onScroll, { passive: true }); update(); }
+    else removeEventListener('scroll', onScroll);
+  }).observe(calls);
   addEventListener('resize', update);
-  update();
 })();

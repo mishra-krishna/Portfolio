@@ -29,7 +29,7 @@
   const key = new THREE.DirectionalLight(0xffffff, 2.4);
   key.position.set(-9, 10, 3);
   key.castShadow = true;
-  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.mapSize.set(1024, 1024);
   key.shadow.radius = 5; // PCF (not PCFSoft) honours radius: a soft contact edge
   key.shadow.bias = -0.0004;
   key.shadow.normalBias = 0.02;
@@ -121,10 +121,10 @@
     dragging = null;
     const m = wasClick && pick(e);
     if (!m) return;
-    const span = document.getElementById('span-' + m.userData.id);
-    if (!span) return;
-    for (let el = span; el; el = el.parentElement.closest('details')) el.open = true;
-    span.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    // Same path as any /#span-<id> link: the page's hashchange handler opens and scrolls to it.
+    const hash = '#span-' + m.userData.id;
+    if (location.hash === hash) dispatchEvent(new HashChangeEvent('hashchange'));
+    else location.hash = hash;
   });
   canvas.addEventListener('pointerleave', () => { if (!dragging) setHover(null); });
   // Desktop parallax: the model leans a little toward the pointer.

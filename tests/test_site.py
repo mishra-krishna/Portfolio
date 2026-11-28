@@ -4,7 +4,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit
 from tempfile import TemporaryDirectory
 import json
-import re
+import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -48,8 +48,11 @@ class Portfolio(unittest.TestCase):
             self.assertIn('data-cover-model', cover)
             self.assertNotIn('world-3d', page(''))
             home = page('')
-            spans = re.findall(r'\bid: (\S+)', (ROOT/'site/trace.yaml').read_text())
-            for span_id in spans[1:]:
+            def span_ids(span):
+                for child in span.get('children', []):
+                    yield child['id']
+                    yield from span_ids(child)
+            for span_id in span_ids(yaml.safe_load((ROOT/'site/trace.yaml').read_text())):
                 self.assertIn(f'id="span-{span_id}"', home)
             self.assertRegex(home, r'id="span-false-pass"[^>]* open')
             finish = home.partition('class="trace-finish"')[2]
