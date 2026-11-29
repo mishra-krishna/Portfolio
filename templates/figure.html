@@ -12,8 +12,8 @@
       <i class="wave-cursor" style="left:64%"></i>
     </div>
     <div class="sim-audio-bar">
-      <button type="button" class="lab-btn" data-call-audio aria-pressed="false">Play [01:58 → 02:14] Tone Preview</button>
-      <span class="sim-audio-status" data-call-audio-status aria-live="polite">Synthesizes Customer turn [01:58] vs Flagged Agent chime [02:14]</span>
+      <button type="button" class="lab-btn" data-call-audio aria-pressed="false">Play the flagged turn</button>
+      <span class="sim-audio-status" data-call-audio-status aria-live="polite">Customer at 01:58, flagged agent at 02:14</span>
     </div>
     <div class="transcript-lines">
       <p data-turn="queue"><strong>[00:00] SYSTEM:</strong> SQS job claimed via Redis/Lua slot #142/500 · ffmpeg astats confirmed mono-safe audio.</p>
@@ -26,7 +26,7 @@
 {% include "audit-proof.html" %}
 {% elif item.slug == 'reading-the-same-ad' %}
 <figure class="diagram interactive-diagram" data-sim="ad-bundle">
-  <figcaption>Interactive decomposition calculator · anchored to the $1.27 vs $0.17 fixture</figcaption>
+  <figcaption>Interactive decomposition calculator · illustrative counts</figcaption>
   <div class="ad-sample">
     <img src="/assets/reading-the-same-ad.svg" alt="Illustrative landscape ad creative" width="150" height="86">
     <div class="sliders">
@@ -55,13 +55,13 @@
 <figure class="diagram interactive-diagram" data-sim="redis-slots">
   <figcaption>Interactive 500-slot Redis + Lua semaphore (each cell = 10 slots)</figcaption>
   <div class="sim-controls">
-    <button type="button" class="lab-btn" data-redis-act="burst">+80 EC2 Jobs</button>
-    <button type="button" class="lab-btn" data-redis-act="crash">Crash Worker (TTL Expire)</button>
-    <button type="button" class="lab-btn" data-redis-act="outage">Toggle Redis Outage</button>
-    <button type="button" class="lab-btn" data-redis-ttl aria-pressed="false">Pause TTL Decay</button>
+    <button type="button" class="lab-btn" data-redis-act="burst">Add 80 jobs</button>
+    <button type="button" class="lab-btn" data-redis-act="crash">Crash a worker</button>
+    <button type="button" class="lab-btn" data-redis-act="outage">Take Redis down</button>
+    <button type="button" class="lab-btn" data-redis-ttl aria-pressed="false">Pause expiry</button>
   </div>
   <div class="slot-grid" data-slot-grid aria-label="500 slot semaphore matrix"></div>
-  <p class="slot-status" data-slot-status>220 / 500 fleet slots leased · Redis Lua atomic lock healthy</p>
-  <p class="slot-ttl-meta" data-redis-ttl-meta>TTL lease decay active · expired worker slots release automatically back to pool</p>
+  <p class="slot-status" data-slot-status>220 of 500 slots leased · Redis healthy</p>
+  <p class="slot-ttl-meta" data-redis-ttl-meta>Leases expire on their own and return to the pool</p>
 </figure>
 {% endif %}

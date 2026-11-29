@@ -278,6 +278,7 @@
   // The offline review uses ordinary file links because local files have no site origin.
   if (location.protocol === 'file:' || !screens) {
     revealHomeControls();
+    filterSkills(panel.querySelector('input'));
     return;
   }
 
@@ -307,10 +308,10 @@
     }
   }
 
-  function show(state, direction, moveFocus) {
+  function show(state, direction, moveFocus, keepMarkup = false) {
     const screen = screens[state.path];
     if (!screen) return;
-    panel.innerHTML = screen.html;
+    if (!keepMarkup) panel.innerHTML = screen.html;
     panel.className = '';
     if (direction && !reducedMotion) {
       void panel.offsetWidth;
@@ -320,7 +321,7 @@
     const search = panel.querySelector('input');
     if (search) {
       search.closest('label').hidden = false;
-      search.value = state.query || '';
+      search.value = state.query ?? search.value;
       const activeProject = state.project || 'all';
       panel.querySelectorAll('[data-filter-project]').forEach(btn => {
         const active = btn.dataset.filterProject === activeProject;
@@ -453,5 +454,6 @@
     else if (location.pathname === '/') show({ path: '/skills/', depth: 0 }, '', false);
   });
   history.replaceState({ ...history.state, phone: current }, '');
-  show(current, '', false);
+  // The static screen may already hold focus or text typed while the scripts loaded.
+  show(current, '', false, current.path === initialPath);
 })();

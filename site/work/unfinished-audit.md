@@ -2,15 +2,16 @@
 span: false-pass
 title: When an unfinished audit got a pass
 order: 2
+index: An unfinished audit that passed
 category: Model reliability
 summary: A missing verdict could quietly clear a compliance check. Here’s how I found it.
 next: reading-the-same-ad
 skills: [llm-evaluation, pydantic]
 card:
   - When an
-  - {line: unfinished audit, at: right}
-  - {line: got a, at: mid}
-  - {big: pass, at: right}
+  - unfinished audit
+  - got a
+  - {big: pass}
 ---
 ## The missing answer
 

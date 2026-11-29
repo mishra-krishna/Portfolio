@@ -2,15 +2,16 @@
 span: build-then-buy
 title: How Redis kept transcription within 500 concurrent jobs
 order: 4
+index: 500 concurrent jobs, one Redis pool
 category: Pipeline note
 summary: A shared pool of expiring slots kept independently scaling workers within one provider account’s limit.
 next: call-platform
 skills: [redis, lua, sqs]
 card:
   - How Redis kept
-  - {line: transcription within, at: right}
+  - transcription within
   - big: '500'
-  - {line: concurrent jobs, at: right}
+  - concurrent jobs
 ---
 ## One account, many workers
 

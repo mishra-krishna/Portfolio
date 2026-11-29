@@ -2,15 +2,15 @@
 span: qwikgig
 title: Building AuditSail’s call-auditing platform
 order: 1
+index: Auditing 2.5M call recordings
 category: Speech systems
 summary: From the first recording to 40+ call centers and 2.5M+ recordings ingested at QwikGig.
-next: redis-slots
+next: unfinished-audit
 skills: [sqs, assemblyai, redis]
 card:
-  - Building AuditSail’s
-  - {line: call-, at: right}
+  - Building AuditSail’s call-
   - big: auditing
-  - {line: platform, at: mid}
+  - platform
 ---
 ## Follow one recording
 

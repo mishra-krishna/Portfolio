@@ -1,11 +1,15 @@
 """Build the public portfolio from the explicitly selected content directories."""
 import argparse
 from datetime import date
+from email.utils import parsedate_to_datetime
+import html
 import json
 from pathlib import Path
 import re
 import shutil
 from tempfile import TemporaryDirectory
+from urllib.request import Request, urlopen
+from xml.etree import ElementTree
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 from markdown_it import MarkdownIt
@@ -14,6 +18,8 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent
 SITE = ROOT/'site'
+SITE_URL = 'https://www.krishnamisra.com'  # canonical links, social previews and the sitemap
+BLOG_URL = 'https://blog.krishnamisra.com/'  # WriteFreely; its RSS feed lists the latest posts on the homepage
 env = Environment(loader=FileSystemLoader(ROOT/'templates'), autoescape=select_autoescape(),
                   undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)
 markdown = MarkdownIt('commonmark')
@@ -30,13 +36,34 @@ def articles(directory):
         yield dict(data, slug=path.stem, body=Markup(markdown.render(body)))
 
 
+def feed(url):
+    """Latest posts from the blog's RSS feed. A blog outage must not block a portfolio release."""
+    try:
+        # Cloudflare in front of the blog rejects urllib's default User-Agent.
+        with urlopen(Request(url, headers={'User-Agent': 'portfolio-build/1'}), timeout=10) as response:
+            items = list(ElementTree.parse(response).getroot().iter('item'))
+    except (OSError, ElementTree.ParseError) as error:
+        print(f'Blog feed unavailable, building without posts: {error}')
+        return []
+    posts = []
+    for item in items:
+        link = item.findtext('link', '').strip()
+        if not link.startswith(BLOG_URL):  # the feed is fetched over the network; only link to the blog itself
+            continue
+        text = ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', item.findtext('description', ''))).split())
+        summary = text if len(text) <= 200 else text[:200].rsplit(' ', 1)[0]+'…'
+        posts.append(dict(title=item.findtext('title', '').strip() or summary, link=link, summary=summary,
+                          date=parsedate_to_datetime(item.findtext('pubDate')).date()))
+    return sorted(posts, key=lambda post: post['date'], reverse=True)
+
+
 def card_lines(item):
-    """Title-card lines: strings, or {big: text} / {line: text} with optional at: left|mid|right."""
+    """Title-card lines: strings, or {big: text} for the blown-up line."""
     lines = []
     for entry in item.get('card') or [item['title']]:
         entry = entry if isinstance(entry, dict) else {'line': entry}
         text = entry.get('big') or entry['line']
-        lines.append(dict(text=text, big='big' in entry, at=entry.get('at', 'left'),
+        lines.append(dict(text=text, big='big' in entry,
                           sep='' if text.endswith('-') else ' '))
     if ''.join(l['text']+l['sep'] for l in lines).strip() != item['title']:
         raise ValueError(f"Title card for {item['slug']} must read as its title")
@@ -50,10 +77,21 @@ def month(value):
     return year*12 + mon - 1
 
 
+def when(lo, hi, running=False):
+    """'Sep 2025', 'Aug – Nov 2024', 'Mar 2025 – Feb 2026', 'Sep 2026 – now' from month indices."""
+    name = lambda m, year=True: date(m//12, m%12+1, 1).strftime('%b %Y' if year else '%b')
+    if running:
+        return f'{name(lo)} – now'
+    if lo == hi:
+        return name(lo)
+    return f'{name(lo, lo//12 != hi//12)} – {name(hi)}'
+
+
 def trace(root):
     """Render span bodies and place each dated span as a percentage of the root's months."""
     first, last = month(root['start']), month(root['end'])
     total = last - first + 1
+    bar = lambda lo, hi: f'--start:{(lo-first)/total*100:.2f}%;--len:{(hi-lo+1)/total*100:.2f}%'
     def walk(span, lo, hi):
         if span.get('body'):
             span['body'] = Markup(markdown.render(span['body']))
@@ -64,14 +102,18 @@ def trace(root):
                 if not lo <= clo <= chi <= hi:
                     raise ValueError(f"Trace span {child['id']} falls outside {span['id']}")
                 child['months'] = chi - clo + 1
-                child['bar'] = f'--start:{(clo-first)/total*100:.2f}%;--len:{child["months"]/total*100:.2f}%'
-            walk(child, clo, chi)
+                child['bar'] = bar(clo, chi)
+                child['at'] = f'{(clo-first)/total*100:.2f}'
+                child['began'] = when(clo, clo)  # the axis marker sits on the start month
+                child['when'] = when(clo, chi, child.get('status') == 'running' and chi == last)
+            walk(child, clo, chi)  # undated children are checked against their parent's range
         return span
     root['ticks'] = [(year, f'{(year*12-first)/total*100:.2f}%') for year in range(first//12+1, last//12+1)]
+    root['first'] = when(first, first)
     return walk(root, first, last)
 
 
-def build(output=ROOT/'dist', posts_dir=SITE/'posts', pi=False):
+def build(output=ROOT/'dist', feed_url=BLOG_URL+'feed/', pi=False):
     output = Path(output).resolve()
     if output.exists() and any(output.iterdir()) and not (output/'.portfolio-build').is_file():
         raise ValueError(f'Refusing to replace unrelated files in {output}')
@@ -80,12 +122,9 @@ def build(output=ROOT/'dist', posts_dir=SITE/'posts', pi=False):
     stories = {item['slug']: item for item in work}
     for item in work:
         item['card'] = card_lines(item)
-    posts = sorted(articles(posts_dir), key=lambda item: (item['date'], item['slug']), reverse=True)
-    for post in posts:
-        if not isinstance(post['date'], date) or not post['summary'].strip():
-            raise ValueError(f"Post {post['slug']} needs a date and summary")
+    posts = feed(feed_url)
     icons = {path.stem for path in (SITE/'assets/icons').glob('*.svg')}
-    common = dict(groups=groups, work=work[:3], stories=stories, posts=posts, pi=pi, icons=icons,
+    common = dict(groups=groups, work=work, stories=stories, posts=posts, blog_url=BLOG_URL, pi=pi, icons=icons, site_url=SITE_URL,
                   trace=trace(yaml.safe_load((SITE/'trace.yaml').read_text())),
                   medal=(SITE/'assets/medal.webp').exists(),
                   atelier=(SITE/'assets/atelier-hero.webp').exists())
@@ -107,23 +146,29 @@ def build(output=ROOT/'dist', posts_dir=SITE/'posts', pi=False):
     with TemporaryDirectory(dir=output.parent) as tmp:
         stage = Path(tmp)/'build'
         stage.mkdir()
+        routes = []
         def page(route, template, title, **context):
             dest = stage/route.strip('/')/'index.html'
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_text(render(template, title=title, route=route, **context))
+            routes.append(route)
         shutil.copytree(SITE/'assets', stage/'assets')
         (stage/'assets/phone-panels.js').write_text('window.skillPanels = '+json.dumps(panels, ensure_ascii=False)+';\n')
         page('/', 'home', 'Krishna Misra — Founding AI Engineer', panel_html=panels['/skills/']['html'])
         for route, data in panels.items():
             page(route, 'skills', data['title'], panel_html=data['html'])
         for item in work:
-            page('/work/'+item['slug']+'/', 'article', item['title'], item=item, is_post=False)
-        page('/blog/', 'blog', 'Blog')
-        for post in posts:
-            page('/blog/'+post['slug']+'/', 'article', post['title'], item=post, is_post=True)
+            page('/work/'+item['slug']+'/', 'article', item['title'], item=item)
         page('/resume/', 'resume', 'Résumé')
+        # Served by the web server for unknown paths (nginx: error_page 404 /404.html;). Not in the sitemap.
+        (stage/'404.html').write_text(render('notfound', title='Not found', route='/404.html'))
+        (stage/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + ''.join(f'  <url><loc>{SITE_URL}{route}</loc></url>\n' for route in routes)
+            + '</urlset>\n')
+        (stage/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n')
         (stage/'.portfolio-build').touch()
-        # Stage the entire release first so withdrawn posts and failed builds are safe.
+        # Stage the entire release first so removed pages and failed builds are safe.
         previous = Path(tmp)/'previous'
         if output.exists():
             output.rename(previous)
@@ -133,14 +178,14 @@ def build(output=ROOT/'dist', posts_dir=SITE/'posts', pi=False):
             if previous.exists():
                 previous.rename(output)
             raise
-    return len(panels) + len(work) + len(posts) + 3
+    return len(panels) + len(work) + 2
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--output', type=Path, default=ROOT/'dist')
-    parser.add_argument('--posts', type=Path, default=SITE/'posts')
+    parser.add_argument('--feed', default=BLOG_URL+'feed/', help='Blog RSS feed URL (file:// works offline)')
     parser.add_argument('--pi', action='store_true', help='Include the Raspberry Pi hosting credit')
     args = parser.parse_args()
-    count = build(args.output, args.posts, args.pi)
+    count = build(args.output, args.feed, args.pi)
     print(f'Built {count} pages in {args.output}')

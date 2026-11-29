@@ -1,6 +1,6 @@
 # Krishna Misra’s portfolio
 
-A static portfolio and Markdown blog. Python renders public HTML with Jinja, markdown-it-py and PyYAML. The Raspberry Pi only needs to serve files.
+A static portfolio, with writing on a separate WriteFreely blog. Python renders public HTML with Jinja, markdown-it-py and PyYAML. The Raspberry Pi only needs to serve files.
 
 ## Connected prototype
 
@@ -16,24 +16,17 @@ python3 build.py
 python3 -m http.server 8000 --directory dist --bind 127.0.0.1
 ```
 
-Open <http://localhost:8000/>. The homepage, [Redis entry](http://localhost:8000/skills/redis/), [audit reconstruction](http://localhost:8000/work/unfinished-audit/), and [public résumé](http://localhost:8000/resume/) share the same navigation. The temporary keyboard photo is local at site/assets/desk.webp.
+Open <http://localhost:8000/>. The homepage, [Redis entry](http://localhost:8000/skills/redis/), [audit reconstruction](http://localhost:8000/work/unfinished-audit/), and [public résumé](http://localhost:8000/resume/) share the same navigation.
 
-## Publish a post
+## Blog
 
-Add a file such as `site/posts/a-note-from-the-pi.md`. Its filename becomes the URL slug.
+Posts live on the WriteFreely blog, krishna.log, at <https://blog.krishnamisra.com/>. Write and publish there. Every build reads its RSS feed (`BLOG_URL` in build.py) and lists the latest three posts under Writing on the homepage, linking out to the blog. Nav and footer always link to the blog. If the feed can't be reached, the build continues with no Writing list and prints a warning, so rebuild after a new post goes up. To build offline, pass `--feed file:///path/to/feed.xml`.
 
-```markdown
----
-title: A note from the Pi
-date: 2026-11-27
-summary: What I learned serving a static site from my desk.
-draft: true
----
+To make the blog match the portfolio, paste [writefreely/custom.css](writefreely/custom.css) into the blog's **Customize → Custom CSS**. It loads the portfolio's fonts from www, so the portfolio server must allow that origin for font files (nginx):
 
-Write the post here in Markdown.
+```nginx
+location ~* \.woff2$ { add_header Access-Control-Allow-Origin https://blog.krishnamisra.com; }
 ```
-
-Remove `draft: true` when ready and rebuild. Published posts appear in reverse date order at /blog/ and the latest three appear on the homepage. Build output is replaced as a set, including when a published post is withdrawn. To preview sample posts separately, pass `--posts PATH --output PATH` to build.py.
 
 ## Verify
 
@@ -41,13 +34,13 @@ Remove `draft: true` when ready and rebuild. Published posts appear in reverse d
 python3 -m unittest discover -s tests
 ```
 
-The publishing check builds a temporary sample archive, tests draft exclusion, removes a published post and checks every internal HTML link and fragment. The release test checks activation, preservation of the prior build and read access under a restrictive umask. With jsdom 21 available on the Node module path, run `node tests/phone.cjs` after building to check all search results, rapid navigation and focus restoration, and `node tests/trace.cjs` to check the work-trace figures.
+The publishing check builds from a sample RSS feed, checks post order, plain-text summaries and that only blog links are kept, builds again with the feed unreachable, and checks every internal HTML link and fragment. The release test checks activation, preservation of the prior build and read access under a restrictive umask. With jsdom 21 available on the Node module path, run `node tests/phone.cjs` after building to check all search results, rapid navigation and focus restoration, `node tests/trace.cjs` to check the work-trace figures, and `node tests/life.cjs` to check the Game of Life interlude.
 
 The homepage work story lives in `site/trace.yaml`: each span has `YYYY-MM` dates, and a child must fall inside its parent or the build stops.
 
 ## Deploy to the Raspberry Pi
 
-Point the existing web server document root to the release directory’s `current` symlink. A build machine with SSH access can deploy using the actual SSH alias and absolute release directory.
+Point the existing web server document root to the release directory’s `current` symlink, and have it serve `404.html` for unknown paths (nginx: `error_page 404 /404.html;`). Canonical links, social previews and `sitemap.xml` use `SITE_URL` in `build.py` (`https://www.krishnamisra.com`). A build machine with SSH access can deploy using the actual SSH alias and absolute release directory.
 
 ```sh
 scripts/deploy-pi.sh USER@HOST /srv/portfolio

@@ -9,7 +9,6 @@
   const SIGILS = [
     { id: 'miku', label: '01 · Miku Board', glyph: '01', hint: 'Tune the keyboard to Tokyo Cyan 01.' },
     { id: 'spqr', label: 'SPQR · Porcelain', glyph: 'SPQR', hint: 'Invoke classical Rome on the keyboard.' },
-    { id: 'singularity', label: 'Singularity ×3', glyph: '⊗×3', hint: 'Strike Space three times on the 3D board.' },
     { id: 'linux', label: 'Workstation CLI', glyph: '>_', hint: 'Open the Manjaro/Pop!_OS terminal overlay.' },
     { id: 'konami', label: 'Kyoto Konami', glyph: '↑↓', hint: 'Enter the classic directional cipher.' },
     { id: 'pi-inspect', label: 'BCM2711 Die', glyph: 'Pi4', hint: 'Click the SoC die on the 3D Raspberry Pi.' },
@@ -78,7 +77,7 @@
   }
 
   /* ========================================================================
-     1. Seven-Sigil Discovery Vault & Ex-Libris SVG Pass Generator
+     1. Sigil Discovery Vault & Ex-Libris SVG Pass Generator
      ======================================================================== */
   const unlockedSigils = new Set();
 
@@ -183,7 +182,7 @@
 
     const sigilWidth = 96;
     const sigilGap = 10;
-    const startX = 46;
+    const startX = (820 - SIGILS.length * sigilWidth - (SIGILS.length - 1) * sigilGap) / 2; // centred in the 820-wide pass
     const sigilRowSvg = SIGILS.map((sigil, idx) => {
       const x = startX + idx * (sigilWidth + sigilGap);
       const y = 336;
@@ -282,7 +281,7 @@
     <text x="0" y="34" text-anchor="middle" font-family="Hack, ui-monospace, monospace" font-size="7.5" fill="#8e90b8">12.9716° N · 77.5946° E</text>
   </g>
 
-  <!-- Bottom Seven-Sigil strip -->
+  <!-- Bottom sigil strip -->
   <text x="46" y="328" font-family="Hack, ui-monospace, monospace" font-size="8.5" letter-spacing="1.8" fill="#8e90b8">SEVEN-SIGIL DISCOVERY VAULT (${unlockedCount} / ${SIGILS.length} UNLOCKED)</text>
   ${sigilRowSvg}
 
@@ -515,7 +514,7 @@
   const cliHistory = [];
   let cliHistoryIdx = -1;
 
-  const CLI_COMMANDS = ['help', 'whoami', 'stack', 'os', 'books', 'secrets', 'singularity', 'grid', 'clear', 'exit'];
+  const CLI_COMMANDS = ['help', 'whoami', 'stack', 'os', 'books', 'secrets', 'grid', 'clear', 'exit'];
 
   const ASCII_KM = [
     '██╗  ██╗███╗   ███╗',
@@ -584,8 +583,7 @@
           '  stack        AI engineering stack & verified benchmarks',
           '  os           Manjaro, Pop!_OS, CalyxOS & Raspberry Pi node',
           '  books        Reading shelf, classical Rome & Miku 01',
-          '  secrets      Seven-Sigil Discovery Vault progress',
-          '  singularity  Invoke the Keystroke 03 Singularity prompt',
+          '  secrets      Discovery Vault progress',
           '  grid         Toggle the 12-column Fashion Proportion Grid',
           '  clear        Clear terminal scrollback',
           '  exit         Close terminal overlay',
@@ -691,30 +689,9 @@
       });
       appendCliEntry(
         trimmed,
-        [`Seven-Sigil Discovery Vault (${unlockedSigils.size} / ${SIGILS.length}):`, ...lines].join('\n'),
+        [`Discovery Vault (${unlockedSigils.size} / ${SIGILS.length}):`, ...lines].join('\n'),
         'accent'
       );
-      return;
-    }
-
-    if (cmd === 'singularity') {
-      emitUnlock('singularity', 'Singularity ×3');
-      const singDialog = document.getElementById('singularity-dialog');
-      if (singDialog && typeof singDialog.showModal === 'function') {
-        appendCliEntry(trimmed, 'Sigil unlocked. Handing off to #singularity-dialog...', 'accent');
-        closeCli();
-        if (!singDialog.open) singDialog.showModal();
-      } else {
-        appendCliEntry(
-          trimmed,
-          [
-            'Keystroke 03 // Singularity sigil unlocked.',
-            '“Singularity is approaching. Are you ready for it?”',
-            'Visit the 3D keyboard on / or press Space ×3 on the ANSI board.',
-          ].join('\n'),
-          'accent'
-        );
-      }
       return;
     }
 
@@ -1074,7 +1051,7 @@
 
       if (isEditableTarget(e.target)) return;
 
-      // Track Konami code for the Seven-Sigil Vault
+      // Track Konami code for the sigil vault
       if (e.code === KONAMI_SEQ[konamiIdx]) {
         konamiIdx++;
         if (konamiIdx === KONAMI_SEQ.length) {
@@ -1183,21 +1160,9 @@
     });
   }
 
-  function observeExistingSingularityDialog() {
-    const singDialog = document.getElementById('singularity-dialog');
-    if (!singDialog) return;
-    const obs = new MutationObserver(() => {
-      if (singDialog.open || singDialog.hasAttribute('open')) {
-        emitUnlock('singularity', 'Singularity ×3');
-      }
-    });
-    obs.observe(singDialog, { attributes: true, attributeFilter: ['open'] });
-  }
-
   function bootstrap() {
     loadVaultFromSession();
     renderVaultUI(false);
-    observeExistingSingularityDialog();
     initVelocityReticle();
     if (hudActive) updateHudStaticMetrics();
   }

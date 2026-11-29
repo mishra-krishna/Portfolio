@@ -1,10 +1,22 @@
 <!doctype html>
 <html lang="en" data-theme="porcelain"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#03040a">
+<meta name="theme-color" content="#edefea">
 <meta name="generator" content="Python · Jinja · markdown-it-py · PyYAML">
-<title>{{ title }}{% if route != '/' %} · Krishna Misra{% endif %}</title>
-<meta name="description" content="{% block description %}Krishna Misra — Founding AI Engineer at AuditSail. Multimodal AI systems, compliance architecture, tactile hardware, classical reading, and a self-hosted Raspberry Pi node.{% endblock %}">
+{% set page_title %}{{ title }}{% if route != '/' %} · Krishna Misra{% endif %}{% endset %}
+{% set page_description %}{% block description %}Krishna Misra, Founding AI Engineer at AuditSail in Bengaluru. I build LLM systems that fail loudly instead of passing quietly.{% endblock %}{% endset %}
+<title>{{ page_title }}</title>
+<meta name="description" content="{{ page_description }}">
+{% if route != '/404.html' %}<link rel="canonical" href="{{ site_url }}{{ route }}">{% endif %}
+<meta property="og:type" content="{{ 'article' if item is defined else 'website' }}">
+<meta property="og:site_name" content="Krishna Misra">
+<meta property="og:title" content="{{ page_title }}">
+<meta property="og:description" content="{{ page_description }}">
+<meta property="og:url" content="{{ site_url }}{{ route }}">
+<meta property="og:image" content="{{ site_url }}/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Krishna Misra. I build LLM systems that fail loudly instead of passing quietly.">
+<meta name="twitter:card" content="summary_large_image">
 <script>try{var t=localStorage.getItem('atelier-theme');if(t==='indigo'||t==='porcelain')document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -14,7 +26,7 @@
 
 <link rel="stylesheet" href="/assets/atelier-toys.css">
 <link rel="stylesheet" href="/assets/subpages.css">
-{% if panel_html is defined %}<link rel="stylesheet" href="/assets/phone.css"><script defer src="/assets/phone-panels.js"></script><script defer src="/assets/phone.js"></script>{% endif %}
+{% if panel_html is defined %}<link rel="stylesheet" href="/assets/phone.css"><script defer src="/assets/lazy-scripts.js"></script><script defer src="/assets/phone-loader.js"></script>{% endif %}
 {% if route == '/' %}
 <link rel="stylesheet" href="/assets/interludes.css">
 <script defer src="/assets/interludes.js"></script>
@@ -24,7 +36,7 @@
 <script defer src="/assets/vendor/gsap.min.js"></script>
 <script defer src="/assets/vendor/RoomEnvironment.js"></script>
 <script defer src="/assets/vendor/RoundedBoxGeometry.js"></script>
-<script defer src="/assets/cover-3d.js"></script>
+<script defer src="/assets/cover-calls.js"></script>
 <script defer src="/assets/hardware-3d.js"></script>
 <script defer src="/assets/vendor/vanilla-tilt.min.js"></script>
 {% endif %}
@@ -40,9 +52,9 @@
     <a href="/#trace">Work</a>
     <a href="/#skills">Tools</a>
     <a href="/#keyboard">Desk</a>
-    <a href="/#monograph">Reading</a>
+    <a href="/#monograph">Off hours</a>
     <a href="/#node">Server</a>
-    <a href="/blog/">Writing</a>
+    <a href="{{ blog_url }}">Writing</a>
   </nav>
   <div class="mast-right">
     <button type="button" class="edition-toggle" data-theme-toggle aria-label="Switch color theme">Dark</button>
@@ -68,7 +80,9 @@
         <ul>
           <li><a href="mailto:mishra-krishna@proton.me">mishra-krishna@proton.me</a></li>
           <li><a href="https://github.com/mishra-krishna">github.com/mishra-krishna ↗</a></li>
-          <li><a href="/resume/">Résumé and PDF</a></li>
+          <li><a href="https://www.linkedin.com/in/mishra-krishna/">linkedin.com/in/mishra-krishna ↗</a></li>
+          <li><a href="https://mastodon.social/@Krishnamishra" rel="me">@Krishnamishra@mastodon.social ↗</a></li>
+          <li><a href="/resume/">Résumé</a></li>
           <li class="foot-muted">Local time (IST)<br><span data-ist-clock>UTC+05:30</span></li>
         </ul>
       </div>
@@ -76,9 +90,9 @@
       <div class="foot-block">
         <h3>This server</h3>
         <ul>
-          <li>{% if pi %}Served from my Raspberry Pi.{% else %}Running on my Raspberry Pi at home.{% endif %}</li>
-          <li><a href="/blog/">The blog</a></li>
-          <li>No cookies, no external CDNs.</li>
+          <li>{% if pi %}Served from my Raspberry Pi.{% else %}Running on my Raspberry Pi, on my desk.{% endif %}</li>
+          <li><a href="{{ blog_url }}">krishna.log, the blog ↗</a></li>
+          <li>No trackers, no cookies, no external CDNs.</li>
           <li><button type="button" class="foot-top-btn" data-scroll-top>Back to top ↑</button></li>
         </ul>
       </div>
@@ -95,12 +109,12 @@
         <span aria-hidden="true">/</span>
         <button type="button" class="foot-inline-link is-miku" data-download-exlibris>ex-libris pass</button>
       </div>
-      <span class="foot-vault-text" data-vault-badge>vault 0/7</span>
+      <span class="foot-vault-text" data-vault-badge>Unlocked: 0 / 6</span>
     </div>
 
     <div class="foot-base">
       <span>© Krishna Misra · Founding AI Engineer at AuditSail</span>
-      <span>Built with Python, Jinja &amp; Three.js · No tracking scripts</span>
+      <span>Built with Python, Jinja &amp; Three.js</span>
     </div>
   </div>
 </footer>

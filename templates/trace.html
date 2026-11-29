@@ -1,37 +1,59 @@
-{% macro meta(s) %}<span class="trace-meta"><span class="trace-name">{{ s.name }}</span>{% if s.get('role') %} · {{ s.role }}{% endif %}{% if s.get('status') == 'error' %} · <em class="is-error">{{ s.reason }}</em>{% elif s.get('status') == 'running' %} · <em class="is-running">running</em>{% endif %}{% if s.get('months') and not s.get('event') %} · {{ s.months }} mo{% endif %}{% if s.get('usage') %} · {{ s.usage }}{% endif %}</span>{% endmacro %}
-{% macro span(s, depth=0) %}
-{% if s.get('event') %}
-<div class="trace-event" id="span-{{ s.id }}" style="--depth:{{ depth }}">
-  <div class="trace-row"><span class="trace-text"><span class="trace-headline">{{ s.headline }}</span>{{ meta(s) }}</span><span class="trace-track"><i class="trace-tick" style="{{ s.bar }}"></i></span></div>
-</div>
+{% macro readout(s, cls='') %}{% if s.get('readout') %}{% set a, arrow, b = s.readout.partition(' → ') %}<p class="trace-readout{{ cls }}"><span class="trace-num">{% if b %}<span class="is-from">{{ a }}</span><span class="is-arrow"> → </span><span class="is-to">{{ b }}</span>{% else %}<span class="is-to">{{ a }}</span>{% endif %}</span>{% if s.get('note') %}<span class="trace-note">{{ s.note }}</span>{% endif %}</p>{% endif %}{% endmacro %}
+{% macro body(s) %}<div class="trace-body">{{ s.body }}{% if s.get('link') %}<a class="trace-link" href="{{ s.link }}">Read the write-up →</a>{% endif %}</div>
+{% if s.get('figure') %}<details class="trace-more"><summary>{{ s.figure_label }}</summary>{% if s.figure == 'unfinished-audit' %}{% include "audit-proof.html" %}{% else %}{% include "trace-figures/" ~ s.figure ~ ".html" %}{% endif %}</details>{% endif %}{% endmacro %}
+{% macro moment(s, job) %}
+<article class="trace-moment" id="span-{{ s.id }}" data-status="{{ s.status }}" data-reveal{% if s.get('at') %} data-at="{{ s.at }}" data-when="{{ s.began }}" data-job="{{ job.id }}"{% endif %}>
+  <p class="trace-time">{% if s.get('when') %}<span class="trace-when">{{ s.when }}</span>{% endif %}<code class="trace-name">{{ s.name }}</code>{% if s.status == 'error' %}<span class="trace-status is-error">✕ {{ s.reason }}</span>{% elif s.status == 'running' %}<span class="trace-status is-running"><i class="trace-live" aria-hidden="true"></i>running</span>{% endif %}</p>
+  <h4 class="trace-headline">{{ s.headline }}</h4>
+  {{ readout(s) }}
+  {{ body(s) }}
+</article>
+{% endmacro %}
+{% macro job(s, short=false) %}
+{% set head %}<p class="trace-time"><b class="trace-company">{{ s.company }}</b><span>{{ s.role }}</span><span class="trace-when">{{ s.when }}{% if s.status == 'running' %} <i class="trace-live" title="Running"></i>{% endif %}</span></p>
+  <h3 class="trace-headline">{{ s.headline }}</h3>
+  {{ readout(s, ' is-chapter' if not short else '') }}
+  {{ body(s) }}{% endset %}
+{% if short %}
+<article class="trace-short" id="span-{{ s.id }}" data-status="{{ s.status }}" data-reveal data-at="{{ s.at }}" data-when="{{ s.began }}" data-job="{{ s.id }}">{{ head }}</article>
 {% else %}
-<details class="trace-span{% if depth == 0 and s.get('children') %} is-job{% endif %}" id="span-{{ s.id }}" data-status="{{ s.status }}" style="--depth:{{ depth }}"{% if s.get('open') %} open{% endif %}>
-  <summary class="trace-row">
-    <span class="trace-text"><span class="trace-headline">{{ s.headline }}</span>{{ meta(s) }}</span>
-    <span class="trace-track">{% if s.get('bar') %}<i class="trace-bar" style="{{ s.bar }}"></i>{% else %}<i class="trace-unknown" title="No verified month"></i>{% endif %}</span>
-  </summary>
-  <div class="trace-body">
-    {{ s.body }}
-    {% if s.get('figure') == 'unfinished-audit' %}{% include "audit-proof.html" %}{% elif s.get('figure') %}{% include "trace-figures/" ~ s.figure ~ ".html" %}{% endif %}
-    {% if s.get('link') %}<a class="trace-link" href="{{ s.link }}">Read the case study</a>{% endif %}
-  </div>
-  {% for child in s.get('children', []) %}{{ span(child, depth + 1) }}{% endfor %}
-</details>
+<article class="trace-job" id="span-{{ s.id }}" data-status="{{ s.status }}">
+  <header class="trace-job-head" data-reveal data-at="{{ s.at }}" data-when="{{ s.began }}" data-job="{{ s.id }}">{{ head }}</header>
+  {% for child in s.get('children', []) %}{{ moment(child, s) }}{% endfor %}
+</article>
 {% endif %}
 {% endmacro %}
+{# Short jobs at the start (the internships) sit side by side as a prologue; everything after reads as chapters. #}
+{% set ns = namespace(lead=[]) %}{% for s in trace.children %}{% if not s.get('children') and not s.get('event') and ns.lead|length == loop.index0 %}{% set ns.lead = ns.lead + [s] %}{% endif %}{% endfor %}
 <section id="trace" class="trace-section" aria-labelledby="trace-heading" data-chapter="I" data-chapter-name="Work">
   <div class="wrap">
     <header class="proof-intro">
       <div><span class="chapter-no" aria-hidden="true"><b>I</b>Work</span><h2 id="trace-heading">How the work ran.</h2></div>
-      <p>Two years, four jobs, and the moments that mattered in each. Read down the list; open any line for the story. The bars on the right are time.</p>
+      <p>Two years, four companies: from OCR models as an intern to running a live AI platform alone.</p>
     </header>
     <div class="trace" role="group" aria-label="Career trace, {{ trace.start }} to {{ trace.end }}">
-      <button type="button" class="trace-replay" data-trace-replay hidden>▶ Replay the trace</button>
-      <div class="trace-row trace-head" aria-hidden="true">
-        <span class="trace-text"><span class="trace-name">{{ trace.name }}</span></span>
-        <span class="trace-track">{% for year, at in trace.ticks %}<b style="--start:{{ at }}">{{ year }}</b>{% endfor %}</span>
+      <div class="trace-axis" data-reveal>
+        <p class="trace-axis-label"><span class="trace-run">{{ trace.name }}</span><button type="button" class="trace-replay" data-trace-replay hidden>▶ Replay</button><span class="trace-pos" data-trace-pos aria-hidden="true"></span></p>
+        <div class="trace-track" aria-hidden="true">
+          <b class="trace-year">{{ trace.first }}</b>{% for year, at in trace.ticks %}<b class="trace-year" style="--start:{{ at }}">{{ year }}</b>{% endfor %}<b class="trace-year is-now">now</b>
+          {% for s in trace.children if s.get('at') %}
+          {% if s.get('event') %}<i class="trace-tick is-turn" data-at="{{ s.at }}" data-label="{{ s.began }} · {{ s.name }}" style="--start:{{ s.at }}%"></i>
+          {% else %}<i class="trace-bar" data-at="{{ s.at }}" data-job="{{ s.id }}" data-status="{{ s.status }}" data-label="{{ s.began }} · {{ s.company }}" style="{{ s.bar }}"></i>
+          {% for m in s.get('children', []) if m.get('at') %}<i class="trace-tick" data-at="{{ m.at }}" data-job="{{ s.id }}" data-status="{{ m.status }}" data-label="{{ m.began }} · {{ m.get('readout') or m.name }}" style="--start:{{ m.at }}%"></i>{% endfor %}
+          {% endif %}
+          {% endfor %}
+          <span class="trace-marker" data-trace-marker></span>
+        </div>
       </div>
-      {% for child in trace.children %}{{ span(child) }}{% endfor %}
+      <div class="trace-prologue">{% for s in ns.lead %}{{ job(s, short=true) }}{% endfor %}</div>
+      {% for s in trace.children[ns.lead|length:] %}
+      {% if s.get('event') %}
+      <article class="trace-turn" id="span-{{ s.id }}" data-reveal data-at="{{ s.at }}" data-when="{{ s.began }}">
+        <p class="trace-turn-line">{{ s.headline }}</p>
+        <p class="trace-time"><span class="trace-when">{{ s.when }}</span><code class="trace-name">{{ s.name }}</code></p>
+      </article>
+      {% else %}{{ job(s) }}{% endif %}
+      {% endfor %}
       <p class="trace-finish"><code title="The One Piece is real.">finish_reason: "stop"</code><span>End of trace, for now. <a href="/resume/">Read the résumé</a> or <a href="mailto:mishra-krishna@proton.me">write to me</a>.</span></p>
     </div>
   </div>

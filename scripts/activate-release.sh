@@ -18,7 +18,7 @@ release=$(mktemp -d "releases/$(date -u +%Y%m%dT%H%M%SZ)-XXXXXX")
 # Only the locally generated public archive is sent by deploy-pi.sh.
 tar --extract --no-same-owner --directory="$release"
 chmod -R a+rX "$release"
-for page in index.html blog/index.html skills/redis/index.html assets/krishna-misra-resume.pdf; do
+for page in index.html skills/redis/index.html assets/krishna-misra-resume.pdf; do
   test -s "$release/$page" || { echo "Incomplete release: $page" >&2; exit 1; }
 done
 temp_links=$(mktemp -d .links-XXXXXX)

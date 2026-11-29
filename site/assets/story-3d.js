@@ -69,7 +69,7 @@
       );
     }
 
-    document.querySelectorAll('.work-row, .essay-block, .spec-table>div, .foot-block').forEach((el, i) => {
+    document.querySelectorAll('.work-row, .off-index>div, .spec-table>div, .foot-block').forEach((el, i) => {
       gsap.from(el, {
         y: 22,
         opacity: 0,

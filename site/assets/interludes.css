@@ -1,40 +1,40 @@
-/* Two set pieces between homepage sections. Each shows something true about the work. */
+/* Two set pieces: the Game of Life before the work, and a dark band that turns the page to the person. */
 .interlude { position:relative; overflow:clip; }
 
-/* 1. A sentence that runs out of tokens. Inverted band: ink ground, page-colour type. */
+/* The hinge: a streamed sentence on an inverted band (ink ground, page-colour type). */
 .interlude-cut { background:var(--ink); color:var(--bg); padding-block:clamp(4.5rem,10vw,8.5rem); }
 .cut-text { max-width:18ch; margin:0; font:400 clamp(2.6rem,6.4vw,6.6rem)/1.02 var(--serif); letter-spacing:-.035em; min-height:4.1em; }
 .cut-caret { display:inline-block; width:.07em; height:.82em; margin-left:.04em; vertical-align:-.08em; background:currentColor; }
 .interlude-cut.is-streaming .cut-caret { animation:cut-blink .9s steps(1) infinite; }
 @keyframes cut-blink { 50% { opacity:0; } }
-.cut-stamp { margin:2.2rem 0 0; font:400 clamp(.95rem,1.4vw,1.2rem) var(--mono); }
-.cut-stamp code { color:#ff5b6e; border:1px solid currentColor; padding:.35em .6em; }
 .cut-after { margin:1.4rem 0 0; max-width:40ch; font-size:clamp(1.05rem,1.6vw,1.4rem); opacity:.78; }
 .cut-after strong { font-weight:500; opacity:1; }
-.interlude-cut.is-waiting .cut-stamp,.interlude-cut.is-waiting .cut-after { opacity:0; }
-.interlude-cut .cut-stamp,.interlude-cut .cut-after { transition:opacity .3s ease-out; }
+.interlude-cut.is-waiting .cut-after { opacity:0; }
+.interlude-cut .cut-after { transition:opacity .3s ease-out; }
 
-/* 2. 1,250 dots drain to 22 as you scroll. The section is tall; the stage is pinned. */
-.interlude-calls { height:200vh; background:var(--bg); border-top:1px solid var(--line); }
-.calls-pin { position:sticky; top:0; min-height:100vh; display:grid; align-items:center; padding-block:4rem; }
-.calls-inner { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:clamp(2rem,5vw,5rem); align-items:center; }
-.calls-count { grid-row:span 2; margin:0; font:400 clamp(5rem,15vw,15rem)/.82 var(--serif); letter-spacing:-.06em; font-variant-numeric:tabular-nums; }
-.calls-count small { display:block; margin-top:1.2rem; font:400 1rem var(--sans); letter-spacing:0; color:var(--dim); }
-.calls-dots { --p:1; display:grid; grid-template-columns:repeat(50,1fr); gap:2px; }
-.calls-dots i { aspect-ratio:1; border-radius:50%; background:var(--ink); opacity:clamp(.08, calc((var(--r) - var(--p) * 1.05) * 24 + 1), 1); }
-.calls-dots i:nth-child(-n+22) { background:var(--miku); opacity:1; }
-.calls-copy { margin:0; max-width:46ch; color:var(--dim); }
-.calls-copy strong { color:var(--ink); font-weight:500; }
-.calls-copy a { color:var(--ink); }
+/* Conway's Game of Life on a 50×25 dot grid; scroll picks the generation. The section is tall; the stage is pinned. */
+.interlude-life { height:220vh; background:var(--bg); border-top:1px solid var(--line); }
+.life-pin { position:sticky; top:0; min-height:100vh; display:grid; align-items:center; padding-block:4rem; }
+.life-inner { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:clamp(2rem,5vw,5rem); align-items:center; }
+.life-count { grid-row:span 2; margin:0; font:400 clamp(5rem,15vw,15rem)/.82 var(--serif); letter-spacing:-.06em; font-variant-numeric:tabular-nums; }
+.life-count small { display:block; margin-top:1.2rem; font:400 1rem var(--sans); letter-spacing:0; color:var(--dim); }
+.life-grid { display:grid; grid-template-columns:repeat(50,1fr); gap:2px; }
+.life-grid i { aspect-ratio:1; border-radius:50%; background:var(--ink); opacity:.08; transition:opacity .12s ease-out; }
+.life-grid i.is-on { opacity:1; }
+.life-copy { margin:0; max-width:46ch; color:var(--dim); }
 @media (max-width:760px) {
-  .interlude-calls { height:170vh; }
-  .calls-inner { grid-template-columns:minmax(0,1fr); gap:1.5rem; }
-  .calls-count { grid-row:auto; font-size:clamp(6rem,30vw,9rem); }
+  .interlude-life { height:190vh; }
+  .life-inner { grid-template-columns:minmax(0,1fr); gap:1.5rem; }
+  .life-count { grid-row:auto; font-size:clamp(6rem,30vw,9rem); }
+  .life-grid { gap:1px; }
 }
 @media (prefers-reduced-motion:reduce) {
-  .interlude-calls { height:auto; }
-  .calls-pin { position:static; min-height:0; }
+  .interlude-life { height:auto; }
+  .life-pin { position:static; min-height:0; }
+  .life-grid i { transition:none; }
 }
+
+.interlude-hinge .cut-text { max-width:22ch; min-height:3.1em; font-size:clamp(2.1rem,4.4vw,4.4rem); }
 
 /* Two acts. Act I (the work) sits on the page ground; Act II (the person) on one continuous second tone. */
 /* The homepage Tools band sits on the ground; /skills/ keeps its own glow. Same specificity, later file: no !important needed. */

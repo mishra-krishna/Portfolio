@@ -456,13 +456,10 @@
   }
 }
 
-/* Trace: a usage column (measured values only) and hatched tracks for months nobody verified. */
-.trace-unknown { position:absolute; inset:30% 0; background:repeating-linear-gradient(135deg, var(--line-strong) 0 1px, transparent 1px 7px); opacity:.55; }
-.trace-span .trace-span .trace-unknown { inset:38% 0; }
 .trace-fig [data-show][hidden] { display:none; }
 .fig-source { margin:0 0 .8rem; font-size:.95rem; }
 .fig-source b { display:block; font:400 .75rem var(--mono); color:var(--dim); margin-bottom:.2rem; }
-.fig-out code { display:block; font-size:.85rem; }
+.fig-out code { font-size:.85rem; }
 .fig-verdict { display:block; margin-top:.35rem; font:.8rem var(--mono); }
 .fig-verdict.is-ok { color:var(--ink); }
 .fig-verdict.is-bad { color:var(--danger); }
@@ -470,11 +467,20 @@
 .barn-diff { margin:.7rem 0 0; font:.8rem/1.6 var(--mono); white-space:pre-wrap; }
 .barn-diff del { color:var(--danger); }
 .barn-diff ins { text-decoration:none; color:var(--ink); }
+/* Armed by atelier.js when the note scrolls into view: strike the old line, then type the new one in. */
+.barn-diff.is-armed del { text-decoration:none; background:linear-gradient(currentColor,currentColor) no-repeat 0 58% / 0 1px; }
+.barn-diff.is-armed ins { display:inline-block; vertical-align:top; clip-path:inset(0 100% 0 0); }
+.barn-diff.is-playing del { animation:barn-strike .7s .4s cubic-bezier(.6,0,.3,1) forwards; }
+.barn-diff.is-playing ins:nth-of-type(1) { animation:barn-type 1s 1.4s steps(23, end) forwards; }
+.barn-diff.is-playing ins:nth-of-type(2) { animation:barn-type 1.7s 2.6s steps(46, end) forwards; }
+@keyframes barn-strike { to { background-size:100% 1px; } }
+@keyframes barn-type { to { clip-path:inset(0 0 0 0); } }
 
 /* Colour means something: red is failure, cyan is live. Decorative instruments go monochrome. */
 .astrolabe-open { --miku:var(--ink); --bronze:var(--dim); --orange:var(--ink); }
 .astrolabe-svg .roman-ring text { fill:var(--dim); }
-.astrolabe-readout,.pi-readout,.margin-slip-open cite,.foot-vault-text { text-transform:none; letter-spacing:0; color:var(--dim); }
+.astrolabe-readout,.pi-readout,.margin-slip-open cite { text-transform:none; letter-spacing:0; color:var(--dim); }
+.foot-vault-text { text-transform:none; letter-spacing:0; } /* keeps the footer's own grey: --dim is too dark on graphite */
 .margin-slip-open { border-left-color:var(--line-strong); }
 .foot-cols { grid-template-columns:repeat(2, minmax(0,1fr)); }
 @media (max-width:760px) { .foot-cols { grid-template-columns:minmax(0,1fr); } }
@@ -485,22 +491,30 @@
 .article-head > .eyebrow,.back { color:var(--dim); font-family:var(--sans); font-size:.875rem; letter-spacing:0; text-transform:none; }
 .back:hover { color:var(--ink); }
 .cv-meta { color:var(--dim); }
+.cv-filter-bar .lab-btn { border-radius:999px; background:transparent; padding:.42rem .95rem; font:400 .82rem var(--sans); letter-spacing:0; text-transform:none; color:var(--ink); }
+.cv-filter-bar .lab-btn:hover { border-color:var(--ink); }
 .cv-filter-bar .lab-btn.is-active,.cv-filter-bar .lab-btn[aria-pressed="true"] { background:var(--ink); border-color:var(--ink); color:var(--bg); }
+/* Work pages read down one column: summary, figure and prose share a left edge. */
+.article.has-card :is(.article-head,.diagram,.audit-proof,.prose) { max-width:44rem; margin-inline:auto; }
+.article.has-card .article-head { padding-top:clamp(1.5rem,3vw,2.5rem); }
+.sliders input { accent-color:var(--ink); }
+/* The call pipeline is an instrument too: monochrome, with red kept for the flagged turn. */
+.interactive-diagram { --orange:var(--ink); --bronze:var(--dim); }
+.diagram figcaption { font:400 .875rem var(--sans); letter-spacing:0; text-transform:none; color:var(--dim); }
 
 /* Trace replay */
-.trace-replay { margin:0 0 .8rem; min-height:44px; padding:.5rem .9rem; font:.8rem var(--mono); color:var(--ink); background:transparent; border:1px solid var(--line-strong); cursor:pointer; }
-.trace-replay:hover { border-color:var(--ink); }
-.trace-playhead { position:absolute; top:3.2rem; bottom:0; width:1px; background:var(--danger); opacity:0; pointer-events:none; }
-.trace.is-replaying .trace-playhead { opacity:1; }
-.trace.is-replaying .trace-playhead::before { content:''; position:absolute; top:-4px; left:-4px; width:9px; height:9px; border-radius:50%; background:inherit; }
+.trace-replay { min-height:44px; padding:0; font:.75rem var(--mono); color:var(--ink); background:none; border:0; cursor:pointer; text-decoration:underline; text-decoration-color:var(--line-strong); text-underline-offset:.3em; }
+.trace-replay:hover { text-decoration-color:currentColor; }
+.trace-replay[aria-pressed="true"] { text-decoration-color:currentColor; }
 
 /* The guarded verdict lands like a ledger stamp. */
 [data-proof-verdict].is-stamped { display:inline-block; padding:.02em .22em; border:3px double currentColor; transform:rotate(-3deg); animation:stamp .32s cubic-bezier(.2,.9,.3,1.2) both; }
 @keyframes stamp { from { opacity:0; transform:rotate(-3deg) scale(1.6); } 60% { opacity:1; transform:rotate(-3deg) scale(.96); } }
 @media (prefers-reduced-motion:reduce) { [data-proof-verdict].is-stamped { animation:none; } }
 @media (max-width:760px) {
+  .ad-sample { flex-direction:column; }
   .sliders { min-width:0; }
-  .sliders label { grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); }
+  .sliders label { grid-template-columns:8.5rem minmax(0,1fr); }
   .sliders input { width:100%; min-width:0; }
 }
 
@@ -524,8 +538,30 @@
 /* Bleeds sized with 100vw include the scrollbar; never let them scroll the page sideways. */
 html { overflow-x:clip; }
 
-/* Guided replay */
-.trace-playhead { left:0; transition:transform .6s ease-out, opacity .2s ease-out; }
-.trace .is-current > summary,.trace .trace-event.is-current > .trace-row { background:color-mix(in srgb, var(--ink) 5%, transparent); box-shadow:inset 2px 0 0 var(--danger); }
-.trace-span,.trace-event { scroll-margin-top:6rem; }
-@media (prefers-reduced-motion:reduce) { .trace-playhead { transition:none; } }
+/* Trace motion: each entry rises in once as it arrives (never tied to scroll position, so nothing un-draws on the
+   way back up); the axis draws its bars once; figures open in .3s. Content is only hidden while JS has set .has-reveal. */
+.trace article[id] { scroll-margin-top:10.5rem; }
+@media (prefers-reduced-motion:no-preference) {
+  .trace.has-reveal [data-reveal] > * { transition:opacity .5s var(--ease), transform .5s var(--ease); }
+  .trace.has-reveal [data-reveal]:not(.is-in) > * { opacity:0; transform:translateY(12px); }
+  .trace.has-reveal [data-reveal] > :nth-child(2) { transition-delay:60ms; }
+  .trace.has-reveal [data-reveal] > :nth-child(n+3) { transition-delay:120ms; }
+  .trace.has-reveal .is-arrow,.trace.has-reveal .is-arrow + .is-to { transition:opacity .4s ease-out .3s; }
+  .trace.has-reveal .is-arrow + .is-to { transition-delay:.45s; }
+  .trace.has-reveal [data-reveal]:not(.is-in) :is(.is-arrow,.is-arrow + .is-to) { opacity:0; }
+  .trace.has-reveal .trace-axis:not(.is-in) .trace-bar { transform:scaleX(0); }
+  .trace.has-reveal .trace-axis:not(.is-in) .trace-tick { opacity:0; }
+  .trace-more { interpolate-size:allow-keywords; }
+  .trace-more::details-content { block-size:0; opacity:0; overflow-y:clip; transition:block-size .3s var(--ease), opacity .3s ease-out, content-visibility .3s allow-discrete; }
+  .trace-more[open]::details-content { block-size:auto; opacity:1; }
+}
+@media (prefers-reduced-motion:reduce) { .trace-marker { transition:none; } .trace-tick.is-lit { animation:none; } }
+
+/* 404: its own stop reason, on the page ground so it doesn't merge with the graphite footer. */
+.notfound { padding-block:clamp(5rem,12vw,10rem); }
+.notfound h1 { max-width:16ch; margin:1.6rem 0 0; font:400 clamp(2.8rem,7vw,6.4rem)/1 var(--serif); letter-spacing:-.04em; }
+.notfound-stamp { margin:0; font:400 clamp(.9rem,1.3vw,1.1rem) var(--mono); }
+.notfound-stamp code { color:var(--miku); border:1px solid currentColor; padding:.35em .6em; }
+.notfound-after { max-width:44ch; margin:1.4rem 0 0; font-size:clamp(1.05rem,1.5vw,1.3rem); color:var(--dim); }
+.notfound-links { display:flex; flex-wrap:wrap; gap:.6rem; margin:2.2rem 0 0; }
+.next h2 a { text-decoration-thickness:1px; text-underline-offset:.14em; }

@@ -1,9 +1,9 @@
 (() => {
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 1. Stream the sentence token by token, stop mid-word, then show the stop reason.
-  const cut = document.querySelector('[data-interlude-cut]');
-  if (cut && !reduced && 'IntersectionObserver' in window) {
+  // 1. Stream the hinge band's sentence token by token, then show what follows it.
+  document.querySelectorAll('[data-interlude-cut]').forEach(cut => {
+    if (reduced || !('IntersectionObserver' in window)) return;
     const out = cut.querySelector('[data-cut-stream]');
     const full = out.textContent;
     const tokens = full.match(/\s*\S{1,4}/g) || [full];
@@ -22,37 +22,81 @@
       tick();
     }, { threshold: 0.45 });
     io.observe(cut);
-  }
+  });
 
-  // 2. Scroll drains 1,250 calls to 22. One CSS variable drives every dot's opacity.
-  const calls = document.querySelector('[data-interlude-calls]');
-  if (!calls) return;
-  const dots = calls.querySelector('[data-calls-dots]');
-  const count = calls.querySelector('[data-calls-count]');
-  const TOTAL = 1250, KEPT = 22;
-  let html = '';
-  for (let i = 0; i < TOTAL; i++) html += i < KEPT ? '<i></i>' : `<i style="--r:${((i - KEPT) / (TOTAL - KEPT)).toFixed(4)}"></i>`;
-  dots.innerHTML = html;
-  const fmt = n => n.toLocaleString('en-US');
-  if (reduced) { dots.style.setProperty('--p', 1); count.textContent = fmt(KEPT); return; }
-  let queued = false, lastShown = -1;
+  // 2. Conway's Game of Life. Every generation is computed once on load, so scroll can scrub both ways.
+  const life = document.querySelector('[data-interlude-life]');
+  if (!life) return;
+  const grid = life.querySelector('[data-life-grid]');
+  const count = life.querySelector('[data-life-count]');
+  const COLS = 50, ROWS = 25, GENS = 360;
+  // The visible grid is a window onto a larger board, so gliders fly off the edge instead of crashing into it.
+  const PAD = 100, W = COLS + 2 * PAD, H = ROWS + 2 * PAD;
+  let minX = W, maxX = -1, minY = H, maxY = -1;
+  const rle = (src, x0, y0, board) => {
+    let x = PAD + x0, y = PAD + y0, n = '';
+    for (const ch of src) {
+      if (/\d/.test(ch)) { n += ch; continue; }
+      const k = n ? +n : 1; n = '';
+      if (ch === 'b') x += k;
+      else if (ch === 'o') {
+        minX = Math.min(minX, x); maxX = Math.max(maxX, x + k - 1);
+        minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+        board.fill(1, y * W + x, y * W + x + k);
+        x += k;
+      } else if (ch === '$') { y += k; x = PAD + x0; }
+    }
+  };
+  let board = new Uint8Array(W * H);
+  rle('24bo$22bobo$12b2o6b2o12b2o$11bo3bo4b2o12b2o$2o8bo5bo3b2o$2o8bo3bob2o4bobo$10bo5bo7bo$11bo3bo$12b2o!', 1, 0, board); // Gosper glider gun
+  rle('2b3o3b3o2$o4bobo4bo$o4bobo4bo$o4bobo4bo$2b3o3b3o2$2b3o3b3o$o4bobo4bo$o4bobo4bo$o4bobo4bo2$2b3o3b3o!', 4, 12, board); // pulsar, placed clear of the gun
+  rle('bob$bob$obo$bob$bob$bob$bob$obo$bob$bob!', 44, 7, board); // pentadecathlon, right of the glider stream
+  const crop = b => { const f = new Uint8Array(COLS * ROWS); for (let r = 0; r < ROWS; r++) f.set(b.subarray((PAD + r) * W + PAD, (PAD + r) * W + PAD + COLS), r * COLS); return f; };
+  const frames = [crop(board)];
+  let next = new Uint8Array(W * H);
+  for (let g = 1; g <= GENS; g++) {
+    // Births can only occur within one cell of the previous live bounds.
+    const left = Math.max(1, minX - 1), right = Math.min(W - 2, maxX + 1);
+    const top = Math.max(1, minY - 1), bottom = Math.min(H - 2, maxY + 1);
+    minX = W; maxX = -1; minY = H; maxY = -1;
+    next.fill(0);
+    for (let y = top; y <= bottom; y++) for (let x = left; x <= right; x++) {
+      const i = y * W + x;
+      const n = board[i - W - 1] + board[i - W] + board[i - W + 1] + board[i - 1] + board[i + 1] + board[i + W - 1] + board[i + W] + board[i + W + 1];
+      if (n === 3 || (n === 2 && board[i])) {
+        next[i] = 1;
+        minX = Math.min(minX, x); maxX = Math.max(maxX, x);
+        minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+      }
+    }
+    [board, next] = [next, board];
+    frames.push(crop(board));
+  }
+  grid.innerHTML = '<i></i>'.repeat(COLS * ROWS);
+  const cells = grid.children;
+  let shownGen = -1;
+  const show = g => {
+    if (g === shownGen) return; // one write per visible change, not per scroll frame
+    const f = frames[g], prev = shownGen < 0 ? null : frames[shownGen];
+    for (let i = 0; i < f.length; i++) if (!prev || f[i] !== prev[i]) cells[i].classList.toggle('is-on', f[i] === 1);
+    shownGen = g;
+    count.textContent = g;
+  };
+  window.__life = frames; // exposed for the self-check in tests/life.cjs
+  if (reduced) { show(120); return; }
+  let queued = false;
   const update = () => {
     queued = false;
-    const r = calls.getBoundingClientRect();
+    const r = life.getBoundingClientRect();
     const span = r.height - window.innerHeight;
-    // Hold the full grid for the first fifth, drain over the middle, hold the result at the end.
+    // Hold generation 0 for the first tenth, run through the middle, hold the last generation at the end.
     const raw = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 1;
-    const p = Math.min(1, Math.max(0, (raw - 0.2) / 0.6));
-    const shown = Math.round(TOTAL - p * (TOTAL - KEPT));
-    if (shown === lastShown) return; // one write per visible change, not per scroll frame
-    lastShown = shown;
-    dots.style.setProperty('--p', p.toFixed(4));
-    count.textContent = fmt(shown);
+    show(Math.round(Math.min(1, Math.max(0, (raw - 0.1) / 0.8)) * GENS));
   };
   const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
   new IntersectionObserver(([e]) => {
     if (e.isIntersecting) { addEventListener('scroll', onScroll, { passive: true }); update(); }
     else removeEventListener('scroll', onScroll);
-  }).observe(calls);
+  }).observe(life);
   addEventListener('resize', update);
 })();

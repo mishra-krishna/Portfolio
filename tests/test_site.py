@@ -3,6 +3,8 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 from tempfile import TemporaryDirectory
+from email.utils import format_datetime
+from datetime import datetime, timezone
 import json
 import yaml
 
@@ -22,10 +24,19 @@ class Links(HTMLParser):
         self.urls.extend(values[key] for key in ('href', 'src') if key in values)
 
 
+def rss(path, items):
+    """Write a WriteFreely-shaped RSS feed: (title, link, html body, day of October 2026)."""
+    path.write_text('<?xml version="1.0"?><rss version="2.0"><channel><title>krishna.log</title>' + ''.join(
+        f'<item><title>{t}</title><link>{l}</link><description><![CDATA[{b}]]></description>'
+        f'<pubDate>{format_datetime(datetime(2026, 10, d, tzinfo=timezone.utc))}</pubDate></item>'
+        for t, l, b, d in items) + '</channel></rss>')
+    return path.as_uri()
+
+
 class Portfolio(unittest.TestCase):
     def test_title_card_reads_as_title(self):
         from build import card_lines
-        item = dict(slug='x', title='A call-auditing tool', card=['A call-', {'big': 'auditing', 'at': 'right'}, 'tool'])
+        item = dict(slug='x', title='A call-auditing tool', card=['A call-', {'big': 'auditing'}, 'tool'])
         self.assertEqual([l['sep'] for l in card_lines(item)], ['', ' ', ' '])
         with self.assertRaises(ValueError):
             card_lines(dict(item, title='Something else'))
@@ -33,34 +44,50 @@ class Portfolio(unittest.TestCase):
     def test_public_journeys_and_publication(self):
         from build import build
         with TemporaryDirectory() as tmp:
-            dest, posts = Path(tmp)/'public', Path(tmp)/'posts'
-            posts.mkdir()
-            for i in range(5):
-                (posts/f'note-{i}.md').write_text(f'---\ntitle: Note {i}\ndate: 2026-10-0{i+1}\nsummary: Summary {i}\ndraft: {str(i == 4).lower()}\n---\nA **sample** post.\n')
-            build(dest, posts)
+            dest = Path(tmp)/'public'
+            blog = 'https://blog.krishnamisra.com/'
+            feed = rss(Path(tmp)/'feed.xml', [(f'Note {i}', f'{blog}note-{i}', f'<p>Summary {i} &amp; <em>more</em></p>', i+1) for i in range(4)]
+                       + [('Elsewhere', 'javascript:alert(1)', '<p>x</p>', 9), ('Long', blog+'long', '<p>'+'word '*80+'</p>', 8)])
+            build(dest, feed)
             def page(route):
                 return (dest/route/'index.html').read_text()
-            self.assertIn('<strong>sample</strong>', page('blog/note-3'))
-            self.assertLess(page('blog').index('Note 3'), page('blog').index('Note 2'))
+            writing = page('').partition('id="writing"')[2]
+            self.assertLess(writing.index('Long'), writing.index('Note 3'))
+            self.assertLess(writing.index('Note 3'), writing.index('Note 2'))
+            self.assertIn(f'href="{blog}note-3"', writing)
+            self.assertIn('Summary 3 &amp; more</p>', writing, 'summaries are plain text')
+            self.assertIn('word…</p>', writing, 'long summaries are cut at a word')
+            self.assertNotIn('Elsewhere', page(''), 'only links to the blog itself')
             cover = page('').partition('</section>')[0]
-            for slug in ('call-platform', 'unfinished-audit', 'reading-the-same-ad'):
+            for slug in ('call-platform', 'unfinished-audit', 'reading-the-same-ad', 'redis-slots'):
                 self.assertIn(f'href="/work/{slug}/"', cover)
-            self.assertIn('data-cover-model', cover)
+                meta = yaml.safe_load((ROOT/f'site/work/{slug}.md').read_text().split('---')[1])
+                self.assertIn(meta['index'], cover)
+            self.assertIn('data-cover-calls', cover)
+            self.assertNotIn('cover-3d.js', page(''))
             self.assertNotIn('world-3d', page(''))
             home = page('')
             def span_ids(span):
                 for child in span.get('children', []):
                     yield child['id']
                     yield from span_ids(child)
-            for span_id in span_ids(yaml.safe_load((ROOT/'site/trace.yaml').read_text())):
+            trace_root = yaml.safe_load((ROOT/'site/trace.yaml').read_text())
+            for span_id in span_ids(trace_root):
                 self.assertIn(f'id="span-{span_id}"', home)
-            self.assertRegex(home, r'id="span-false-pass"[^>]* open')
+            def spans(span):
+                for child in span.get('children', []):
+                    yield child
+                    yield from spans(child)
+            # Reading-first: every number is in the page itself, not behind a collapsed row.
+            for span in spans(trace_root):
+                if 'readout' in span:
+                    self.assertIn(span['readout'].split(' → ')[-1].replace('&', '&amp;'), home)
+            self.assertNotIn('<details class="trace-span', home)
+            self.assertRegex(home, r'id="span-false-pass" data-status="error"')
             finish = home.partition('class="trace-finish"')[2]
             self.assertIn('href="/resume/"', finish)
             self.assertIn('mailto:', finish)
-            self.assertIn('Summary 3', page(''))
-            self.assertNotIn('Summary 0', page(''))
-            self.assertFalse((dest/'blog/note-4').exists())
+            self.assertNotIn('Note 1', page(''), 'the homepage shows the latest three')
             self.assertIn('mailto:mishra-krishna@proton.me', page('resume'))
             groups = json.loads((ROOT/'site/skills.json').read_text())
             self.assertEqual([len(g['entries']) for g in groups], [10,6,12,14,11,5])
@@ -84,9 +111,37 @@ class Portfolio(unittest.TestCase):
             self.assertFalse(any(p.suffix in ('.md','.json','.yaml') for p in dest.rglob('*')))
             for p in pages:
                 self.assertNotRegex(p.read_text(), r'(?i)AUDITSAIL_CONTRIBUTIONS_CONTEXT|\bMobile:\s*\+?[0-9]')
-            (posts/'note-3.md').unlink()
-            build(dest, posts)
-            self.assertFalse((dest/'blog/note-3').exists(), 'withdrawn posts must disappear')
+
+    def test_launch_files_and_no_dead_ends(self):
+        from build import build, SITE_URL, BLOG_URL
+        with TemporaryDirectory() as tmp:
+            dest = Path(tmp)/'public'
+            build(dest, (Path(tmp)/'unreachable.xml').as_uri())  # a blog outage still builds the portfolio
+            pages = {p: p.read_text() for p in dest.rglob('*.html')}
+            self.assertNotIn('id="writing"', pages[dest/'index.html'])
+            self.assertIn(f'href="{BLOG_URL}"', pages[dest/'index.html'])
+            for p, text in pages.items():
+                self.assertIn(f'<meta property="og:image" content="{SITE_URL}/assets/og.png">', text, p)
+            self.assertTrue((dest/'assets/og.png').is_file())
+            resume = pages[dest/'resume/index.html']
+            self.assertIn(f'<link rel="canonical" href="{SITE_URL}/resume/">', resume)
+            self.assertIn('finish_reason: "not_found"', pages[dest/'404.html'])
+            self.assertNotIn('rel="canonical"', pages[dest/'404.html'])
+            sitemap = (dest/'sitemap.xml').read_text()
+            for route in ['/', '/resume/'] + [f'/work/{p.stem}/' for p in (ROOT/'site/work').glob('*.md')]:
+                self.assertIn(f'<loc>{SITE_URL}{route}</loc>', sitemap)
+            self.assertNotIn('/blog/', sitemap)
+            # Every write-up is reachable from both the cover and the trace, and "Read next" visits all of them.
+            home = pages[dest/'index.html']
+            stems = {p.stem for p in (ROOT/'site/work').glob('*.md')}
+            for stem in stems:
+                self.assertGreaterEqual(home.count(f'href="/work/{stem}/"'), 2, stem)
+            nxt = {p.stem: yaml.safe_load(p.read_text().split('---')[1])['next'] for p in (ROOT/'site/work').glob('*.md')}
+            seen, at = set(), next(iter(stems))
+            while at not in seen:
+                seen.add(at); at = nxt[at]
+            self.assertEqual(seen, stems)
+            self.assertIn(f'Sitemap: {SITE_URL}/sitemap.xml', (dest/'robots.txt').read_text())
 
     def test_trace_spans_stay_inside_their_parent(self):
         from build import trace

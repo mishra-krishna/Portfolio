@@ -60,7 +60,7 @@
     btn.addEventListener('click', () => {
       if (btn.classList.contains('is-playing')) {
         clearPlayback();
-        if (status) status.textContent = 'Preview stopped · click to replay [01:58 → 02:14]';
+        if (status) status.textContent = 'Stopped';
         return;
       }
 
@@ -71,20 +71,20 @@
 
       // [01:58] Customer speaker turn pip
       selectTurn('diarize', '46%');
-      if (status) status.textContent = '[01:58] Customer speaker envelope…';
+      if (status) status.textContent = '01:58 · customer';
       playPip(330, 392, 0.22, 'sine', 0);
 
       // [02:14] Agent flagged turn + alert chime
       timers.push(setTimeout(() => {
         selectTurn('audit', '78%');
-        if (status) status.textContent = '[02:14] Agent flagged · FCA rule #R-04 chime';
+        if (status) status.textContent = '02:14 · agent, flagged';
         playPip(587.33, 659.25, 0.16, 'triangle', 0);
         playPip(880, 987.77, 0.24, 'triangle', 0.14);
       }, 540));
 
       timers.push(setTimeout(() => {
         clearPlayback();
-        if (status) status.textContent = 'Completed [01:58 → 02:14] speaker envelope preview';
+        if (status) status.textContent = 'Customer at 01:58, flagged agent at 02:14';
       }, 1250));
     });
   }
@@ -220,7 +220,7 @@
       summary.className = 'ad-fan-summary';
       summary.innerHTML =
         `<span>Exhaustive: ${cards} × ${heads} × ${texts} = ${exhaustive} full renders</span>` +
-        `<span>Decomposed: ${cards} + ${heads} + ${texts} + 2 = ${decomposed} asset passes</span>`;
+        `<span>Decomposed: ${cards} + ${heads} + ${texts} + 2 combination checks = ${decomposed} passes</span>`;
 
       fan.append(grid, summary);
     }
@@ -242,17 +242,17 @@
     let tickTimer = null;
 
     function syncButton() {
-      toggleBtn.textContent = running ? 'Pause TTL Decay' : 'Resume TTL Decay';
+      toggleBtn.textContent = running ? 'Pause expiry' : 'Resume expiry';
       toggleBtn.classList.toggle('is-active', running);
       toggleBtn.setAttribute('aria-pressed', String(running));
       if (meta) {
         const hasOutage = Boolean(grid.querySelector('.slot-cell.is-warn'));
         if (hasOutage) {
-          meta.textContent = 'Redis outage active · lease TTL sweeps paused until shared lock recovers';
+          meta.textContent = 'Redis is down · leases stay put until it recovers';
         } else {
           meta.textContent = running
-            ? 'TTL lease decay active · expired worker slots release automatically back to pool'
-            : 'TTL lease decay paused · leased slots remain pinned until resumed';
+            ? 'Leases expire on their own and return to the pool'
+            : 'Expiry paused · leased slots stay held';
         }
       }
     }
@@ -311,7 +311,7 @@
 
       if (released > 0) {
         const remaining = grid.querySelectorAll('.slot-cell.is-busy').length;
-        status.textContent = `${remaining * 10} / 500 fleet slots leased · TTL expired, reclaimed ${released * 10} slots`;
+        status.textContent = `${remaining * 10} of 500 slots leased · ${released * 10} expired and returned`;
       }
     }
 
@@ -459,93 +459,82 @@
     });
   }
 
-  // A link to /#span-<id> opens that span and every span around it.
-  function openSpanFromHash() {
-    const el = location.hash.startsWith('#span-') && document.getElementById(location.hash.slice(1));
-    if (!el) return;
-    for (let d = el; d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;
-    el.scrollIntoView();
-  }
-  window.addEventListener('hashchange', openSpanFromHash);
-  openSpanFromHash();
-
-  // Replay: a guided tour. Each step opens one span, brings it into view and moves the playhead to its date.
-  // Any scroll, key or tap from the visitor stops the tour; reduced motion just opens everything.
-  function initTraceReplay() {
-    const btn = document.querySelector('[data-trace-replay]');
-    const trace = btn && btn.closest('.trace');
-    if (!trace) return;
+  // The trace reads on scroll. Entries rise in once as they arrive; the axis marker sits on the month you're reading;
+  // ▶ Replay sweeps the whole axis in eight seconds, lighting each moment as it passes. Any visitor input stops it.
+  function initTrace() {
+    const trace = document.querySelector('.trace');
+    if (!trace || !('IntersectionObserver' in window)) return;
+    const axis = trace.querySelector('.trace-axis');
+    const pos = axis.querySelector('[data-trace-pos]');
+    const btn = axis.querySelector('[data-trace-replay]');
     const label = btn.textContent;
-    const track = trace.querySelector('.trace-head .trace-track');
-    const head = document.createElement('i');
-    head.className = 'trace-playhead';
-    trace.appendChild(head);
-    const steps = [...trace.querySelectorAll('.trace-span, .trace-event')].map(el => {
-      const bar = el.querySelector(':scope > summary .trace-bar, :scope > .trace-row .trace-tick');
-      const hasFigure = !!el.querySelector(':scope > .trace-body > figure');
-      const ms = el.classList.contains('is-job') || el.classList.contains('trace-event') ? 1700 : hasFigure ? 2600 : 1300;
-      return { el, at: bar ? parseFloat(bar.style.getPropertyValue('--start')) : null, ms };
-    });
-    const finish = trace.querySelector('.trace-finish');
-    let timer = 0, running = false;
+    const marks = [...axis.querySelectorAll('[data-at]')].sort((a, b) => a.dataset.at - b.dataset.at);
+    let reading = null, sweeping = false, raf = 0, timer = 0;
 
-    const bringIntoView = el => {
-      const top = el.getBoundingClientRect().top + scrollY - innerHeight * 0.22;
-      scrollTo({ top, behavior: 'smooth' });
+    const show = el => {
+      axis.classList.toggle('has-pos', !!el);
+      if (!el) return;
+      axis.style.setProperty('--at', el.dataset.at);
+      pos.textContent = el.dataset.when;
+      marks.forEach(m => m.classList.toggle('is-current', !!el.dataset.job && m.dataset.job === el.dataset.job));
     };
-    const movePlayhead = pct => {
-      const tr = track.getBoundingClientRect(), base = trace.getBoundingClientRect();
-      head.style.transform = `translateX(${tr.left - base.left + tr.width * pct / 100}px)`;
-    };
+    // A zero-height band a third of the way down the screen: whichever entry crosses it is the one being read.
+    const band = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      reading = e.target;
+      if (!sweeping) show(reading);
+    }), { rootMargin: '-35% 0px -65% 0px' });
+    trace.querySelectorAll(':is(article, header)[data-at]').forEach(el => band.observe(el));
+
+    if (!REDUCED_MOTION) {
+      const io = new IntersectionObserver(entries => entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      }), { rootMargin: '0px 0px -8% 0px' });
+      // Whatever is already on screen stays put; only what is still below the fold waits to rise in.
+      trace.querySelectorAll('[data-reveal]').forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.top < innerHeight && r.bottom > 0) el.classList.add('is-in'); else io.observe(el);
+      });
+      trace.classList.add('has-reveal');
+    }
+
     const stop = () => {
-      if (!running) return;
-      running = false;
+      sweeping = false;
+      cancelAnimationFrame(raf);
       clearTimeout(timer);
-      trace.classList.remove('is-replaying');
-      trace.querySelectorAll('.is-current').forEach(e => e.classList.remove('is-current'));
+      axis.classList.remove('is-sweeping');
+      marks.forEach(m => m.classList.remove('is-lit'));
       btn.textContent = label;
       btn.setAttribute('aria-pressed', 'false');
       ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(t => removeEventListener(t, onUser, true));
+      show(reading);
     };
-    const onUser = e => { if (e.target === btn) return; stop(); };
-
-    const run = i => {
-      if (!running) return;
-      const prev = steps[i - 1];
-      if (prev) {
-        prev.el.classList.remove('is-current');
-        // Close the moment we just read so the page doesn't balloon; chapters stay open.
-        if (prev.el.matches('details:not(.is-job)')) prev.el.open = false;
-      }
-      if (i >= steps.length) {
-        if (finish) bringIntoView(finish);
-        movePlayhead(100);
-        timer = setTimeout(stop, 1200);
-        return;
-      }
-      const step = steps[i];
-      for (let d = step.el; d; d = d.parentElement && d.parentElement.closest('details')) if (d.tagName === 'DETAILS') d.open = true;
-      step.el.classList.add('is-current');
-      if (step.at !== null) movePlayhead(step.at);
-      bringIntoView(step.el);
-      timer = setTimeout(() => run(i + 1), step.ms);
-    };
-
-    btn.hidden = false;
+    const onUser = e => { if (e.type === 'wheel' || e.target !== btn) stop(); };
     btn.addEventListener('click', () => {
-      if (running) { stop(); return; }
-      if (REDUCED_MOTION) { trace.querySelectorAll('details.trace-span').forEach(d => { d.open = true; }); return; }
-      trace.querySelectorAll('details.trace-span').forEach(d => { d.open = false; });
-      running = true;
+      if (sweeping) { stop(); return; }
+      sweeping = true;
       btn.textContent = '■ Stop';
       btn.setAttribute('aria-pressed', 'true');
-      trace.classList.add('is-replaying');
-      movePlayhead(0);
+      axis.classList.add('is-sweeping', 'has-pos');
+      marks.forEach(m => m.classList.remove('is-current'));
       ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, onUser, { capture: true, passive: true }));
-      run(0);
+      let i = 0;
+      const t0 = performance.now();
+      const frame = now => {
+        const at = Math.min(1, (now - t0) / 8000) * 100;
+        axis.style.setProperty('--at', at);
+        for (; i < marks.length && +marks[i].dataset.at <= at; i++) {
+          marks[i].classList.add('is-lit');
+          pos.textContent = marks[i].dataset.label;
+        }
+        if (at < 100) raf = requestAnimationFrame(frame);
+        else timer = setTimeout(stop, 1600);
+      };
+      raf = requestAnimationFrame(frame);
     });
+    if (!REDUCED_MOTION) btn.hidden = false;
   }
-  initTraceReplay();
+  initTrace();
 
   // Quote resolver: exact → normalised → fuzzy (≥85) with negation, number and coverage guards.
   const QR = (() => {

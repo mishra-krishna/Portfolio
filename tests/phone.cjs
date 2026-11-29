@@ -1,17 +1,33 @@
 // Run against the generated site with jsdom available on the Node module path.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const { JSDOM } = require('jsdom');
+const { JSDOM, ResourceLoader } = require('jsdom');
 
 async function checkPhone() {
+  let release;
+  const delay = new Promise(resolve => { release = resolve; });
+  const requested = [];
+  class PhoneAssets extends ResourceLoader {
+    fetch(url) {
+      const path = new URL(url).pathname;
+      if (!/^\/assets\/(?:lazy-scripts|phone(?:-loader|-panels)?)\.js$/.test(path)) return null;
+      requested.push(path);
+      const contents = fs.readFileSync('dist' + path);
+      return path.endsWith('/phone-panels.js') ? delay.then(() => contents) : Promise.resolve(contents);
+    }
+  }
   const dom = new JSDOM(fs.readFileSync('dist/index.html', 'utf8'), {
     url: 'https://portfolio.test/',
-    runScripts: 'outside-only',
+    runScripts: 'dangerously',
+    resources: new PhoneAssets(),
+    beforeParse(window) {
+      window.IntersectionObserver = class { observe() {} disconnect() {} };
+    },
   });
   const { window } = dom;
   const { document } = window;
-  window.eval(fs.readFileSync('dist/assets/phone-panels.js', 'utf8'));
-  window.eval(fs.readFileSync('dist/assets/phone.js', 'utf8'));
+  assert.ok(!requested.includes('/assets/phone-panels.js'), 'cover eagerly requests panel data');
+  await new Promise(resolve => window.addEventListener('DOMContentLoaded', resolve, { once: true }));
   const panel = document.getElementById('phone-panel');
   const open = path => panel.querySelector('a[href="' + path + '"]').click();
   function search(text) {
@@ -24,6 +40,24 @@ async function checkPhone() {
     window.history.back();
     return finished;
   }
+  const firstLink = panel.querySelector('.folders a');
+  firstLink.focus();
+  firstLink.click();
+  assert.ok(requested.includes('/assets/phone-panels.js'), 'first activation starts loading');
+  assert.equal(window.location.pathname, '/');
+  release();
+  for (let i = 0; i < 50 && window.location.pathname === '/'; i++) {
+    await new Promise(resolve => setTimeout(resolve, 10));
+  }
+  assert.equal(window.location.pathname, firstLink.pathname, 'first activation opens the folder');
+  assert.equal(document.activeElement, panel.querySelector('h2'));
+  await back();
+  assert.equal(document.activeElement.pathname, firstLink.pathname);
+  const forward = new Promise(resolve => window.addEventListener('popstate', resolve, { once: true }));
+  window.history.forward();
+  await forward;
+  assert.equal(panel.querySelector('h2').textContent, 'Languages & backend');
+  await back();
   const groups = JSON.parse(fs.readFileSync('site/skills.json', 'utf8'));
   for (const group of groups) {
     for (const entry of group.entries) {
@@ -38,7 +72,7 @@ async function checkPhone() {
   open('/skills/folders/data-storage/');
   open('/skills/redis/');
   assert.equal(document.activeElement.textContent, 'Redis');
-  assert.equal(panel.querySelector('.project-link').pathname, '/work/redis-slots/');
+  assert.equal(panel.querySelector('.project-link'), null);
   await back();
   assert.equal(document.activeElement.pathname, '/skills/redis/');
   open('/skills/postgresql/');
@@ -58,14 +92,6 @@ async function checkPhone() {
   // Clear button resets search and reveals folders
   panel.querySelector('[data-search-clear]').click();
   assert.equal(panel.querySelector('input').value, '');
-  assert.equal(panel.querySelector('.folders').hidden, false);
-
-  // Case-study filter pill filters results and restores on All 58
-  panel.querySelector('[data-filter-project="redis-slots"]').click();
-  assert.equal(panel.querySelector('.folders').hidden, true);
-  assert.equal(panel.querySelector('[data-results]').hidden, false);
-  assert.equal(panel.querySelector('[data-results] a[href="/skills/lua/"]').closest('li').hidden, false);
-  panel.querySelector('[data-filter-project="all"]').click();
   assert.equal(panel.querySelector('.folders').hidden, false);
 
   // Entry sibling pager navigates forward/backward within folder

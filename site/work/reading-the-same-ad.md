@@ -2,14 +2,15 @@
 span: bundle
 title: Reading the same ad once
 order: 3
+index: Reading the same ad once
 category: Multimodal AI
 summary: One benchmark bundle went from $1.27 to $0.17, with matching verdicts on 10 of 10 rules.
-next: unfinished-audit
+next: redis-slots
 skills: [multimodal-models, llm-evaluation, google-gemini]
 card:
   - Reading
-  - {line: the same ad, at: mid}
-  - {big: once, at: right}
+  - the same ad
+  - {big: once}
 ---
 ## What the exhaustive checker kept rereading
 
@@ -21,7 +22,7 @@ I separated the work into facts about individual assets and judgments about comb
 
 ## What I measured
 
-On **one real social-ad fixture in the test_bundle_format proof-of-concept benchmark**, the exhaustive pass cost **$1.27** and the decomposed pass cost **$0.17**. They agreed on the status of **10 of 10 rules**. Mean pair-level agreement was 98%. The comparison measures agreement with the exhaustive baseline on this fixture.
+On one real social-ad fixture from the proof-of-concept benchmark (`test_bundle_format`), the exhaustive pass cost **$1.27** and the decomposed pass cost **$0.17**. They agreed on the status of **10 of 10 rules**. Mean pair-level agreement was 98%. The comparison measures agreement with the exhaustive baseline on this fixture.
 
 ## What shipped
 

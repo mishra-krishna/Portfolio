@@ -12,7 +12,7 @@ class PiRelease(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
             public, target = root/'public', root/'pi'
-            build(public, pi=True)
+            build(public, (root/'no-feed.xml').as_uri(), pi=True)
             self.assertIn('Served from my Raspberry Pi.', (public/'index.html').read_text())
             (public/'index.html').chmod(0o600)
             archive = root/'build.tar'

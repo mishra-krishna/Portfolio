@@ -16,9 +16,9 @@
   let activeBoardTheme = 'sapphire';
 
   const SYNTH_VOICES = [
-    { id: 'triangle', label: 'TRIANGLE', oled: 'TRIANGLE' },
-    { id: 'square', label: 'SQUARE', oled: '8-BIT SQR' },
-    { id: 'fm-bell', label: 'FM BELL', oled: 'FM BELL' },
+    { id: 'triangle', label: 'Triangle', oled: 'TRIANGLE' },
+    { id: 'square', label: 'Square', oled: '8-BIT SQR' },
+    { id: 'fm-bell', label: 'FM bell', oled: 'FM BELL' },
   ];
   let voiceIdx = 0;
 
@@ -574,10 +574,10 @@
       knobTargetRot += Math.PI / 3;
       underglowPulse = 0.45;
       if (voiceBtn) {
-        voiceBtn.textContent = `VOICE: ${v.label}`;
+        voiceBtn.textContent = `Voice: ${v.label}`;
         voiceBtn.dataset.voice = v.id;
       }
-      if (statusEl) statusEl.textContent = `SYNTH VOICE // ${v.label}`;
+      if (statusEl) statusEl.textContent = `Synth voice · ${v.label}`;
       playKeyAudio('down', false, 4, true);
       drawOled();
     }
@@ -590,14 +590,14 @@
       soundBtn.addEventListener('click', () => {
         soundOn = !soundOn;
         soundBtn.setAttribute('aria-pressed', String(soundOn));
-        soundBtn.textContent = soundOn ? 'AUDIO: ON' : 'AUDIO: MUTED';
+        soundBtn.textContent = soundOn ? 'Audio: On' : 'Audio: Off';
       });
     }
     if (synthBtn) {
       synthBtn.addEventListener('click', () => {
         synthMode = !synthMode;
         synthBtn.setAttribute('aria-pressed', String(synthMode));
-        synthBtn.textContent = synthMode ? 'SYNTH: MIKU 01' : 'SYNTH: SWITCHES';
+        synthBtn.textContent = synthMode ? 'Synth: Miku 01' : 'Synth: Switches';
         if (synthMode) playKeyAudio('down', false, 4);
         drawOled();
       });
@@ -631,38 +631,6 @@
       });
     }
 
-    const SINGULARITY_URL = 'https://en.wikipedia.org/wiki/Technological_singularity';
-    const singDialog = document.getElementById('singularity-dialog');
-    let openedWikiWindow = null;
-
-    if (singDialog) {
-      singDialog.querySelectorAll('[data-singularity-choice]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const choice = btn.dataset.singularityChoice;
-          if (!openedWikiWindow || openedWikiWindow.closed) {
-            openedWikiWindow = window.open(SINGULARITY_URL, '_blank', 'noopener');
-          }
-          singDialog.close();
-          if (statusEl) {
-            statusEl.textContent = choice === 'no'
-              ? 'Honest answer logged. Singularity stands ready.'
-              : 'Bluff logged. Singularity awaits anyway.';
-          }
-        });
-      });
-    }
-
-    function triggerSingularity() {
-      spacePressCount = 0;
-      openedWikiWindow = window.open(SINGULARITY_URL, '_blank', 'noopener');
-      if (singDialog && typeof singDialog.showModal === 'function' && !singDialog.open) {
-        singDialog.showModal();
-        singDialog.querySelector('[data-singularity-choice="lying"]')?.focus({ preventScroll: true });
-      }
-      if (statusEl) statusEl.textContent = 'SINGULARITY ×3 // OPENING DIALOG & WIKIPEDIA';
-      drawOled();
-    }
-
     function spawnRipple(originMesh) {
       if (prefersReducedMotion) return;
       const pal = BOARD_PAL[activeBoardTheme] || BOARD_PAL.sapphire;
@@ -693,18 +661,16 @@
           if (lcdEl && keyChar && !opts.fromArpeggio) {
             if (keyChar === 'Backspace') lcdText = lcdText.slice(0, -1);
             else if (keyChar.length === 1) lcdText = (lcdText + keyChar).slice(-24);
-            lcdEl.textContent = lcdText || 'Type or click any key · Space ×3 for Singularity';
+            lcdEl.textContent = lcdText || 'Type or click any key';
           }
           const audioIdx = typeof opts.noteIdx === 'number' ? opts.noteIdx : mesh.userData.idx;
           playKeyAudio('down', mesh.userData.isBig, audioIdx, Boolean(opts.forceSynth));
 
           if (!opts.fromArpeggio) {
-            if (mesh.userData.code === 'Space') {
-              spacePressCount++;
-              if (statusEl) statusEl.textContent = `SINGULARITY (${spacePressCount}/3)`;
-              if (spacePressCount >= 3) triggerSingularity();
-            } else {
+            spacePressCount = mesh.userData.code === 'Space' ? spacePressCount + 1 : 0;
+            if (spacePressCount >= 3) {
               spacePressCount = 0;
+              window.open('https://en.wikipedia.org/wiki/Technological_singularity', '_blank', 'noopener');
             }
             if (mesh.userData.code === 'Escape') window.dispatchEvent(new CustomEvent('atelier:toggle-xray'));
           }
@@ -763,9 +729,23 @@
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       if (!cutawayActive) {
-        const distance = Math.max(13.8, 24.5 / camera.aspect);
-        camera.position.sub(controls?.target || scene.position).normalize().multiplyScalar(distance);
-        camera.position.add(controls?.target || scene.position);
+        // Fit the board's eight box corners, as seen from the current angle, inside the frustum with a 10% margin.
+        const box = new THREE.Box3().setFromObject(kbGroup);
+        const target = box.getCenter(new THREE.Vector3());
+        const direction = camera.position.clone().sub(controls?.target || scene.position).normalize();
+        const right = new THREE.Vector3().crossVectors(direction, camera.up).negate().normalize();
+        const up = new THREE.Vector3().crossVectors(right, direction).negate();
+        const tanV = Math.tan(camera.fov * Math.PI / 360) * 0.9;
+        const tanH = tanV * camera.aspect;
+        let distance = 0;
+        for (let i = 0; i < 8; i++) {
+          const p = new THREE.Vector3(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).sub(target);
+          const depth = p.dot(direction);
+          distance = Math.max(distance, Math.abs(p.dot(right)) / tanH + depth, Math.abs(p.dot(up)) / tanV + depth);
+        }
+        controls?.target.copy(target);
+        camera.position.copy(target).addScaledVector(direction, distance);
+        camera.lookAt(target);
       }
       camera.updateProjectionMatrix();
     }
@@ -860,7 +840,7 @@
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(36, 1.5, 0.1, 100);
-    camera.position.set(5.8, 6.4, 8.2);
+    camera.position.set(7.5, 8.3, 10.7);
 
     const controls = THREE.OrbitControls ? new THREE.OrbitControls(camera, piCanvas) : null;
     if (controls) {
@@ -1089,7 +1069,7 @@
       top: { pos: [0.01, 11.2, 1.4], target: [0, 0, 0], autoRotate: false, info: 'CAMERA PRESET // TOP-DOWN PCB SILKSCREEN' },
       soc: { pos: [-1.2, 4.2, 3.8], target: [-0.9, 0.25, -0.15], autoRotate: false, info: 'CAMERA PRESET // BCM2711 ARM64 SILICON' },
       ports: { pos: [8.4, 3.8, 2.8], target: [2.8, 0.65, 0.0], autoRotate: false, info: 'CAMERA PRESET // GIGABIT RJ45 & USB I/O' },
-      reset: { pos: [5.8, 6.4, 8.2], target: [0, 0, 0], autoRotate: true, info: 'ASSEMBLED RASPBERRY PI 4B // DRAG TO ORBIT 360°' },
+      reset: { pos: [7.5, 8.3, 10.7], target: [0, 0, 0], autoRotate: true, info: 'ASSEMBLED RASPBERRY PI 4B // DRAG TO ORBIT 360°' },
     };
 
     if (camButtons.length) {
@@ -1158,18 +1138,25 @@
       const h = Math.max(360, Math.min(520, w * 0.78));
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
+      camera.zoom = Math.min(1, camera.aspect / 1.3); // the presets are framed for a 1.3 canvas; narrower ones zoom out instead of cropping the ports
       camera.updateProjectionMatrix();
     }
     window.addEventListener('resize', resizePi);
     resizePi();
 
-    let piVisible = false;
-    new IntersectionObserver(e => { piVisible = e[0].isIntersecting; }, { threshold: 0.02 }).observe(piCanvas);
-
     const clock = new THREE.Clock();
-    (function loopPi() {
-      requestAnimationFrame(loopPi);
-      if (!piVisible) return;
+    let piFrame = null;
+    new IntersectionObserver(entries => {
+      if (entries[entries.length - 1].isIntersecting) {
+        if (piFrame === null) piFrame = requestAnimationFrame(loopPi);
+      } else if (piFrame !== null) {
+        cancelAnimationFrame(piFrame);
+        piFrame = null;
+      }
+    }, { threshold: 0.02 }).observe(piCanvas);
+
+    function loopPi() {
+      piFrame = requestAnimationFrame(loopPi);
       const dt = Math.min(0.05, clock.getDelta());
       const t = clock.elapsedTime;
 
@@ -1194,6 +1181,6 @@
       actMat.color.setHex(blink ? 0x4cd964 : 0x163d1e);
       if (controls) controls.update();
       renderer.render(scene, camera);
-    })();
+    }
   });
 })();

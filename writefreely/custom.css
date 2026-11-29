@@ -1,0 +1,62 @@
+/* krishna.log — paste into the blog's Customize → Custom CSS so it reads as part of krishnamisra.com.
+   Tokens and fonts are the portfolio's own (site/assets/style.css). The fonts load from www, which must
+   send Access-Control-Allow-Origin for .woff2 (see README); without it the Georgia/Arial fallbacks apply. */
+@font-face { font-family:Desk; src:url('https://www.krishnamisra.com/assets/sans.woff2') format('woff2'); font-weight:400 600; font-display:swap; }
+@font-face { font-family:InstrumentSerif; src:url('https://www.krishnamisra.com/assets/serif-display.woff2') format('woff2'); font-display:swap; }
+@font-face { font-family:InstrumentSerif; src:url('https://www.krishnamisra.com/assets/serif-italic.woff2') format('woff2'); font-style:italic; font-display:swap; }
+
+:root {
+  --bg:#111416; --surface:#0a0d1d; --ink:#f2efe8; --dim:#b1afa9; --line:#34383a; --line-strong:#626663;
+  --accent:#4a7cff; --miku:#39c5bb;
+  --mono:'Hack','Inconsolata',ui-monospace,'Liberation Mono',monospace;
+  --serif:InstrumentSerif,Georgia,'Liberation Serif',serif;
+  --sans:Desk,Inter,Arial,sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:light) {
+  :root { --bg:#edefea; --surface:#f6f7f3; --ink:#1b201e; --dim:#5c605b; --line:#cdd1ca; --line-strong:#9ea39b;
+          --accent:#2955e6; --miku:#0f716b; color-scheme:light; }
+}
+
+html, body { background:var(--bg); color:var(--ink); }
+body { font:100%/1.6 var(--sans); }
+body#collection, body#post, body#subpage { max-width:none; }
+a { color:inherit; text-underline-offset:.22em; }
+a:hover { color:var(--miku); }
+a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+::selection { background:var(--miku); color:var(--bg); }
+
+/* Masthead: the blog title set like a portfolio section head. */
+body#collection header, body#post header { max-width:54rem; margin:0 auto; padding:clamp(3rem,7vw,5.5rem) 1.5rem 0; text-align:left; }
+#blog-title, body#post header h1 { font:400 clamp(2.9rem,5.6vw,5.4rem)/1 var(--serif); letter-spacing:-.035em; margin:0; }
+#blog-title a, body#post header h1 a { color:var(--ink); text-decoration:none; }
+header .description { color:var(--dim); font-size:1.05rem; max-width:54ch; margin:1rem 0 0; }
+header nav, header nav a, #manage, #manage a { font-family:var(--mono); font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); }
+#manage ul ul { background:var(--surface); border:1px solid var(--line-strong); }
+
+/* Post list: rule-separated rows, mono dates, serif titles — the homepage's Writing list. */
+body#collection #wrapper { max-width:54rem; margin:2rem auto 0; padding:0 1.5rem; }
+body#collection #wrapper article { max-width:none; border-top:1px solid var(--line); padding:1.6rem 0; margin:0; }
+body#collection article h2.post-title { color:var(--ink); font:400 clamp(1.7rem,3vw,2.3rem)/1.05 var(--serif); letter-spacing:-.03em; margin:0 0 .4rem; }
+body#collection article h2.post-title a { color:var(--ink); text-decoration:none; }
+body#collection article h2.post-title a:hover { color:var(--miku); }
+body#collection #wrapper time, body#post time.dt-published { display:block; margin:0 0 .6rem; font-family:var(--mono); font-size:.75rem; letter-spacing:.06em; color:var(--dim); text-transform:uppercase; }
+
+/* Reading a post: the work write-ups' prose measure. */
+body#post article#post-body { max-width:66ch; margin:3rem auto 0; padding:0 1.5rem; }
+#post-body #title, .p-name { font:600 clamp(2.5rem,5.5vw,4.6rem)/1 var(--sans); letter-spacing:-.055em; margin:0 0 1.5rem; }
+.e-content { line-height:1.75; font-size:1.06rem; color:color-mix(in srgb, var(--ink) 88%, var(--dim)); }
+.e-content h2, .e-content h3 { font:400 clamp(1.9rem,3vw,2.35rem)/1.05 var(--serif); letter-spacing:-.035em; margin:2.4rem 0 .7rem; color:var(--ink); }
+.e-content a { color:var(--miku); }
+.e-content strong { color:var(--ink); }
+.e-content blockquote { margin:1.5rem 0; padding-left:1.1rem; border-left:3px solid var(--miku); color:var(--dim); }
+body#collection .e-content code, body#post .e-content code { font-family:var(--mono); font-size:.88em; color:var(--miku); background:none; border:0; padding:0; }
+body#collection .e-content pre, body#post .e-content pre { max-width:none; background:var(--surface); border:1px solid var(--line-strong); padding:1rem 1.2rem; overflow-x:auto; }
+body#collection .e-content pre code, body#post .e-content pre code { color:var(--ink); }
+.e-content p { margin:.7rem 0 1rem; }
+.e-content img { max-width:100%; height:auto; }
+.e-content hr, body#collection footer hr, body#post footer hr { width:auto; max-width:none; margin:0 0 1.2rem; border:0; border-top:1px solid var(--line); }
+
+body#collection footer, body#post footer { max-width:54rem; margin:4rem auto 0; text-align:left; padding:0 1.5rem 3rem; color:var(--dim); font-family:var(--mono); font-size:.75rem; letter-spacing:.06em; text-transform:uppercase; }
+body#collection footer nav, body#post footer nav { text-align:left; }
+footer nav p { font-size:inherit !important; } /* WriteFreely sets an inline font-size on this line */

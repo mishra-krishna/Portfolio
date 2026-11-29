@@ -223,12 +223,30 @@
     'animal-farm': { title: 'Animal Farm — George Orwell', note: 'The seventh commandment, before and after. Nobody announced the change.', diff: '<pre class="barn-diff"><del>- All animals are equal.</del>\n<ins>+ All animals are equal</ins>\n<ins>+ but some animals are more equal than others.</ins></pre>' },
     'meditations': { title: 'Meditations — Marcus Aurelius', note: 'Private notes by a Roman emperor, written as reminders to himself.' },
     'metamorphosis': { title: 'The Metamorphosis — Franz Kafka', note: 'Gregor wakes up transformed. His first worry is how he will get to work.' },
+    'i-fell-in-love-with-hope': { title: 'I Fell in Love with Hope — Lancali', note: 'A hospital ward, a handful of friends, and a book that earns its title.' },
   };
+  // The barn wall edits itself: the old commandment is struck out, then the new one is written in.
+  // Armed only when this script runs, so without JS (or with reduced motion) the finished diff simply shows.
+  const quiet = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const playDiff = () => {
+    const diff = shelfNote && shelfNote.querySelector('.barn-diff');
+    if (!diff || quiet) return;
+    diff.classList.remove('is-playing');
+    void diff.offsetWidth; // restart the animation when the book is picked again
+    diff.classList.add('is-armed', 'is-playing');
+  };
+  if (shelfNote && !quiet && 'IntersectionObserver' in window) {
+    const firstDiff = shelfNote.querySelector('.barn-diff');
+    if (firstDiff) firstDiff.classList.add('is-armed');
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); playDiff(); } }, { threshold: 0.6 });
+    io.observe(shelfNote);
+  }
   document.querySelectorAll('[data-book]').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('[data-book]').forEach(b => b.classList.toggle('is-active', b === btn));
+      document.querySelectorAll('[data-book]').forEach(b => b.classList.toggle('is-active', b.dataset.book === btn.dataset.book));
       const info = BOOKS[btn.dataset.book];
       if (shelfNote && info) shelfNote.innerHTML = `<cite>${info.title}</cite><p>${info.note}</p>${info.diff || ''}`;
+      playDiff();
     });
   });
 
@@ -277,7 +295,7 @@
         cell.className = 'slot-cell' + (i < busyCells ? (outage ? ' is-warn' : ' is-busy') : '');
         grid.appendChild(cell);
       }
-      status.textContent = msg || `${busyCells * 10} / 500 fleet slots leased · ${outage ? 'REDIS DOWN: local instance limiter active + Slack alert' : 'Redis Lua atomic semaphore healthy'}`;
+      status.textContent = msg || `${busyCells * 10} of 500 slots leased · ${outage ? 'Redis down: each worker falls back to a local limit and alerts' : 'Redis healthy'}`;
     };
     renderGrid();
     redisSim.querySelectorAll('[data-redis-act]').forEach(btn => {
@@ -286,7 +304,7 @@
         if (act === 'burst') busyCells = Math.min(50, busyCells + 8);
         if (act === 'crash') busyCells = Math.max(4, busyCells - 6);
         if (act === 'outage') outage = !outage;
-        renderGrid(act === 'crash' ? `Dead worker lease TTL expired → reclaimed 60 slots (${busyCells * 10} / 500 active)` : null);
+        renderGrid(act === 'crash' ? `A worker died · its 60 slots expired and returned (${busyCells * 10} of 500 leased)` : null);
       });
     });
   }

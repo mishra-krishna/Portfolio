@@ -7,6 +7,7 @@ end: 2026-11
 children:
   - id: medwander
     name: medwander.intern
+    company: MedWander
     headline: "First models in production: OCR and entity extraction"
     role: Business Analyst Intern
     start: 2024-08
@@ -17,22 +18,27 @@ children:
 
   - id: anagram
     name: anagram.etl
+    company: Anagram Media Labs
     headline: "Data plumbing, from 1M to 4.5M records"
     role: Data Scientist Intern
     start: 2024-12
     end: 2025-03
     status: ok
+    readout: "1M → 4.5M"
+    note: "records into PostgreSQL"
     body: |
       Plumbing before intelligence. Python ETL into PostgreSQL on RDS, from 1M to 4.5M records, and a media migration to S3.
 
   - id: qwikgig
     name: qwikgig.platform
+    company: QwikGig
     headline: "Turning hand-sampled call audits into a product"
-    role: Lead · two engineers
+    role: AI Developer & Consultant · led two engineers
     start: 2025-03
     end: 2026-08
     status: ok
-    open: true
+    readout: "2.5M+"
+    note: "recordings, 40+ call centers"
     body: |
       I worked with the founders to turn hand-sampled call audits into a product, and led two engineers from prototypes to production. By August 2026 the platform had reached **40+ call centers** and ingested **2.5M+ recordings**.
     link: /work/call-platform/
@@ -45,12 +51,22 @@ children:
         status: ok
         body: |
           Before the AI, the claims business. I wrote the checks that compare each letter of authority against the CRM record before it can be emailed. A `false` means the email never leaves. Sanctions screening ran against the live UK list.
+      - id: first-scorer
+        name: calls.first_scorer
+        headline: "The first AI check was a batch job"
+        start: 2025-09
+        end: 2025-09
+        status: ok
+        body: |
+          The platform started as a batch job. It took call transcripts with no compliance report yet, checked them against a written FCA and SRA ruleset for car-finance claims, and wrote the result back onto the call. The production pipeline is that job, rebuilt around a queue.
       - id: one-pass-video
         name: video.one_pass
         headline: "Three minutes per ten-second ad, down to one model pass"
         start: 2025-09
         end: 2025-09
         status: ok
+        readout: "3 min → 1 pass"
+        note: "per 10-second ad"
         body: |
           Captioning a video frame by frame took about **3 minutes for a 10-second ad**. I replaced it with one native Gemini pass over the whole file.
       - id: build-then-buy
@@ -59,6 +75,8 @@ children:
         start: 2026-02
         end: 2026-03
         status: ok
+        readout: "2.5 weeks"
+        note: "to swap the GPU stack for AssemblyAI"
         link: /work/redis-slots/
         body: |
           I built a self-hosted WhisperX and pyannote stack on a GPU instance, then replaced it with AssemblyAI inside the same queue design within about **2.5 weeks**. Owning the model was not the product.
@@ -68,40 +86,61 @@ children:
         start: 2026-03
         end: 2026-04
         status: ok
+        readout: "14 vs 9"
+        note: "violations flagged; 4 vs 16 inconclusive"
         body: |
-          Gemini 2.5 Flash against 3.1 Flash-Lite on the same calls: **14 vs 9** violations caught, **4 vs 16** inconclusive. The lighter model hedged. I chose the decisive one.
+          Gemini 2.5 Flash against 3.1 Flash-Lite on the same calls: **14 vs 9** violations flagged, **4 vs 16** inconclusive. The lighter model hedged. I chose the decisive one.
       - id: dual-mono
         name: audio.dual_mono
-        headline: "Every call was being transcribed twice"
+        headline: "Two identical channels, so every line was transcribed twice"
         status: ok
+        readout: "2× → 1×"
+        note: "transcripts per utterance"
         figure: dual-mono
+        figure_label: "Show the channel check"
         body: |
-          Some stereo files carried the same audio on both channels, so every utterance was transcribed twice. One ffmpeg `astats` pass now tells true stereo from a copy, and any failure falls back to mono, which can't duplicate.
+          Some stereo files carried the same audio on both channels, so every utterance was transcribed twice. One ffmpeg `astats` pass now tells true stereo from a copy, and any failure falls back to mono, which can’t duplicate.
       - id: cpu-reencode
         name: image.cpu_reencode
         headline: "An SDK silently re-encoding every image"
-        usage: "~0.1 ms / asset"
         status: ok
+        readout: "~0.1 ms"
+        note: "per image, was 0.9–3.4 s"
         body: |
           The SDK silently re-encoded every image to PNG: **0.9–3.4 s** of CPU per asset, blocking the event loop. After the fix it takes **~0.1 ms**, with byte-identical regression tests.
       - id: evidence-recovery
         name: evidence.recovery
         headline: "Cited quotes that couldn’t be found: 0/9 to 9/9"
         status: ok
+        readout: "0/9 → 9/9"
+        note: "rules with their evidence found"
         figure: quote-resolver
+        figure_label: "Try the quote matcher"
         body: |
           Quotes the model cited kept failing to match the source after markdown, punctuation and smart quotes. I rebuilt the normalisation. Checked on real traces, evidence recovery went from **0/9 to 9/9 rules**.
+      - id: scoring
+        name: scorer.penalty_model
+        headline: "The model doesn’t set its own penalty"
+        start: 2026-06
+        end: 2026-06
+        status: ok
+        readout: "−15 / −10 / −5 / −2"
+        note: "critical to low, set by the rule"
+        body: |
+          I designed the scoring used across calls, images, video and text. Severity comes from the client’s rule, never from the model. When several violations share one piece of evidence, each extra one counts for less. In June 2026 I took the model’s confidence out of the score.
       - id: false-pass
         name: scorer.false_pass
         headline: "A model ran out of words, and the audit passed"
         start: 2026-07
         end: 2026-07
         status: error
-        reason: MAX_TOKENS → retried
-        open: true
+        readout: "MAX_TOKENS → pass"
+        note: "fixed in the bundle checker"
+        reason: MAX_TOKENS
         figure: unfinished-audit
+        figure_label: "Open the scoring sheet"
         body: |
-          I swept six scorers for how they handled a model that stopped mid-answer. Truncated output meant fewer violations, and fewer violations meant a pass.
+          I swept six scorers for how they handled a model that stopped mid-answer. Truncated output meant fewer violations, and fewer violations meant a pass. I made it a rule that an unfinished answer is retried or marked undetermined, never passed. It landed fully in the bundle checker at AuditSail.
         link: /work/unfinished-audit/
       - id: dashboard-average
         name: dashboard.average
@@ -109,9 +148,20 @@ children:
         start: 2026-08
         end: 2026-08
         status: ok
+        readout: "38 of 39"
+        note: "calls counted; the lost one scored 87"
         figure: dashboard-average
+        figure_label: "Show the lost call"
         body: |
-          The customer dashboard's averages were wrong, in a backend I didn't own. The proof came from production: an hour with 39 scored calls showed a count of 38 and an average of 87, which was exactly the score of the missing call.
+          The customer dashboard’s averages were wrong, in a backend I didn’t own. The proof came from production: an hour with 39 scored calls showed a count of 38 and an average of 87, which was exactly the score of the missing call.
+      - id: backfill
+        name: backfill.resume
+        headline: "A backfill interrupted halfway still landed exactly"
+        status: ok
+        readout: "384 + 109 = 493"
+        note: "updates; none lost, none doubled"
+        body: |
+          Syncing scores from MongoDB to Postgres, a dry run planned **493** updates. The live run stopped after 384. It resumed from its checkpoint and applied 109 more: exactly 493, nothing lost and nothing written twice.
 
   - id: handoff
     name: team.laid_off
@@ -123,14 +173,16 @@ children:
 
   - id: auditsail
     name: auditsail.ai
+    company: AuditSail
     headline: "Running a live AI platform alone"
     role: Founding AI Engineer · solo
     start: 2026-09
     end: 2026-11
     status: running
-    open: true
+    readout: "15 services"
+    note: "one AI engineer"
     body: |
-      I'm the sole AI engineer on a live platform, with **15 services** to own. The work now is making one fix reach everything.
+      I’m the sole AI engineer on a live platform, with **15 services** to own. The work now is making one fix reach everything.
     children:
       - id: library
         name: lib.adoption
@@ -138,23 +190,42 @@ children:
         start: 2026-09
         end: 2026-11
         status: ok
+        readout: "9 services"
+        note: "on one library, 19 releases"
         body: |
           My first shared library was a broad SDK with 315 tests, and nobody adopted it. I narrowed it to the contract around the model call: *the library owns the contract, the service owns its dependencies*. **19 releases** later, **9 services** run on it, and one release corrected a ~2× cost over-estimate everywhere at once.
       - id: guideline-agent
         name: agent.guidelines
         headline: "An agent that writes the rules the audits run on"
-        usage: "<4 min · $0.38"
         status: running
+        readout: "$0.38"
+        note: "per quick run, under 4 min · dev/test"
         body: |
-          Turns a regulatory document into the rules the audits run on. It fans out across eight UK regimes, and a citation ledger checks every citation against the sources actually retrieved during the run. Quick runs finish in under 4 minutes for $0.38. Still in dev/test.
+          Turns a regulatory document into the rules the audits run on. It fans out across eight UK regimes, and a citation ledger checks every citation against the sources actually retrieved during the run. Quick runs finish in under 4 minutes for $0.38.
+      - id: rule-schema
+        name: rules.legalruleml_lite
+        headline: "A rule schema the checkers can decide on"
+        status: ok
+        readout: "6 rule types"
+        note: "derived by code, never by the model"
+        body: |
+          I designed LegalRuleML-lite, a rule-derivation schema. The model never picks a rule’s type: code derives one of six from the rule’s modality and its condition. Each rule carries a verbatim citation, and code assigns its ID and hash. A rule reaches the compliance checkers with enough context to decide pass or fail on its own.
+      - id: reg-numbers
+        name: onboarding.verbatim
+        headline: "A registration number counts only if the company printed it"
+        status: ok
+        body: |
+          Onboarding reads a company’s own website and prefills its UK registration numbers: FCA, SRA, Companies House, ICO. A number the model reports is kept only if it appears word for word on a page it scraped.
       - id: bundle
         name: bundle.decompose
         headline: "1,250 model calls, down to 22"
-        usage: "$0.17 · 22 calls"
         start: 2026-11
         end: 2026-11
         status: ok
+        readout: "1,250 → 22"
+        note: "model calls; $1.27 → $0.17"
         figure: calls-collapse
+        figure_label: "Show 1,250 calls become 22"
         body: |
-          A full social ad bundle has 1,250 combinations to check. Reading each piece once and combining facts in code needs **22 model calls**. On a real fixture it cost **$0.17 instead of $1.27**, with 10/10 agreement on rule status.
+          A full social ad bundle has 1,250 combinations to check. Reading each piece once and combining facts in code needs **22 model calls**. On a real fixture it cost **$0.17 instead of $1.27**, with 10/10 agreement on rule status. A model that stops early now splits the batch and retries; anything still undecided is marked undetermined, not compliant.
         link: /work/reading-the-same-ad/
