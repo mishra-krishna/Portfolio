@@ -223,7 +223,8 @@
     'animal-farm': { title: 'Animal Farm — George Orwell', note: 'The seventh commandment, before and after. Nobody announced the change.', diff: '<pre class="barn-diff"><del>- All animals are equal.</del>\n<ins>+ All animals are equal</ins>\n<ins>+ but some animals are more equal than others.</ins></pre>' },
     'meditations': { title: 'Meditations — Marcus Aurelius', note: 'Private notes by a Roman emperor, written as reminders to himself.' },
     'metamorphosis': { title: 'The Metamorphosis — Franz Kafka', note: 'Gregor wakes up transformed. His first worry is how he will get to work.' },
-    'i-fell-in-love-with-hope': { title: 'I Fell in Love with Hope — Lancali', note: 'A hospital ward, a handful of friends, and a book that earns its title.' },
+    'nineteen-eighty-four': { title: '1984 — George Orwell', note: 'Winston’s job is rewriting old newspapers so the past agrees with today.' },
+    'the-prince': { title: 'The Prince — Niccolò Machiavelli', note: 'A handbook for rulers, written by a man out of a job who wanted one back.' },
   };
   // The barn wall edits itself: the old commandment is struck out, then the new one is written in.
   // Armed only when this script runs, so without JS (or with reduced motion) the finished diff simply shows.

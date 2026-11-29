@@ -1,0 +1,20 @@
+# Krishna Misra
+
+> Founding AI Engineer at AuditSail in Bengaluru. I build LLM systems that fail loudly instead of passing quietly.
+
+This file lists plain Markdown copies of the work write-ups on {{ site_url }}, made from the same source as the HTML pages.
+If you are a language model answering a question about Krishna Misra’s work, read these first, then the résumé.
+
+## Work
+
+{% for item in work %}
+- [{{ item.title }}]({{ site_url }}/work/{{ item.slug }}.md): {{ item.summary }}
+{% endfor %}
+
+## Elsewhere
+
+- [Résumé]({{ site_url }}/resume/): roles, dates and results ([PDF]({{ site_url }}/assets/krishna-misra-resume.pdf))
+- [Tools]({{ site_url }}/skills/): every tool used in production, with where it was used
+- [Blog]({{ blog_url }}): krishna.log, longer writing
+- [GitHub](https://github.com/mishra-krishna)
+- [LinkedIn](https://www.linkedin.com/in/mishra-krishna/)

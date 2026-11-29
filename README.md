@@ -60,4 +60,32 @@ flock .portfolio-release.lock sh -eu -c '
 '
 ```
 
+### Domain and search setup
+
+As of 2026-11-30, `https://www.krishnamisra.com` returns Cloudflare error 525, and the apex and plain `http://www` both serve the registrar's parking page. Search engines can't see the portfolio until this is fixed.
+
+1. In Cloudflare DNS, delete the registrar's parking records for `@` and `www`. Point `www` at the Pi the same way `blog` reaches it (a Cloudflare Tunnel public hostname, or a proxied A record).
+2. If you use an A record, install a Cloudflare Origin CA certificate in nginx on port 443 and set SSL/TLS to **Full (strict)**. That's what clears the 525.
+3. For the apex, add a proxied placeholder record (`A @ 192.0.2.1`), plus a Redirect Rule: `krishnamisra.com/*` → `https://www.krishnamisra.com/${1}`, 301, preserve the query string.
+4. In nginx, serve the Markdown copies as text, next to `error_page 404 /404.html;`:
+
+   ```nginx
+   location ~ \.md$ { types { } default_type text/markdown; charset utf-8; charset_types text/markdown; }
+   location = /llms.txt { charset utf-8; }
+   ```
+
+5. In WriteFreely, fill in the blog's **Description**. Its meta description is empty right now.
+6. Once www serves the portfolio, add a Search Console **Domain** property for `krishnamisra.com` and submit `https://www.krishnamisra.com/sitemap.xml`.
+
+Check it with:
+
+```sh
+curl -sI https://www.krishnamisra.com/ | head -1                                         # 200
+curl -sI https://krishnamisra.com/work/ | grep -i '^location'                            # https://www.krishnamisra.com/work/
+curl -sI https://www.krishnamisra.com/work/redis-slots.md | grep -i content-type         # text/markdown; charset=utf-8
+curl -sI https://www.krishnamisra.com/nope | head -1                                     # 404
+```
+
+Cloudflare's bot protection may reject curl's default User-Agent. If it does, pass a browser one with `-A`.
+
 [Editorial sourcebook](notes/sourcebook.md) · [Reuse catalog](notes/reuse-catalog.md).

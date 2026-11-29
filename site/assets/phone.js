@@ -336,6 +336,8 @@
     }
     panel.scrollTop = state.scroll || 0;
     document.title = location.pathname === '/' ? homeTitle : screen.title + ' · Krishna Misra';
+    const heading = document.querySelector('[data-skill-heading]');  // standalone skill pages name the open screen
+    if (heading) heading.textContent = state.path === '/skills/' ? heading.dataset.index : screen.title;
     current = state;
     syncFolderAccent(state.path);
   }

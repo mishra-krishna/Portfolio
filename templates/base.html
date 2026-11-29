@@ -23,6 +23,7 @@
 <link rel="preload" href="/assets/serif-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/serif-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
+{% block head %}{% endblock %}
 
 <link rel="stylesheet" href="/assets/atelier-toys.css">
 <link rel="stylesheet" href="/assets/subpages.css">
@@ -51,10 +52,10 @@
   <nav aria-label="Main navigation">
     <a href="/#trace">Work</a>
     <a href="/#skills">Tools</a>
+    <a href="/#blog">Blog</a>
     <a href="/#keyboard">Desk</a>
     <a href="/#monograph">Off hours</a>
     <a href="/#node">Server</a>
-    <a href="{{ blog_url }}">Writing</a>
   </nav>
   <div class="mast-right">
     <button type="button" class="edition-toggle" data-theme-toggle aria-label="Switch color theme">Dark</button>

@@ -448,6 +448,7 @@ h1 em, h2 em, h3 em { font-family:var(--serif); font-style:italic; font-weight:4
   clip-path:polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
 }
 .spine-author,.spine-num { font-family:var(--mono); font-size:.58rem; letter-spacing:.14em; }
+.spine-btn[data-book="the-prince"] .spine-author { letter-spacing:.02em; } /* MACHIAVELLI is too long for the 76px spine at the usual tracking */
 .spine-btn strong { writing-mode:vertical-rl; font-family:var(--serif); font-size:1.18rem; letter-spacing:.02em; font-weight:400; }
 .margin-slip-open { margin:0 0 1.8rem; padding:.4rem 0 .4rem 1.25rem; border-left:2px solid var(--orange); }
 .margin-slip-open cite { display:block; font-family:var(--mono); font-size:.75rem; font-style:normal; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); margin-bottom:.4rem; }
@@ -1409,6 +1410,8 @@ h1 em, h2 em, h3 em { font-family:var(--serif); font-style:italic; font-weight:4
 .cv-item p { color:var(--dim); line-height:1.62; }
 
 .article,.writing { padding-block:clamp(3rem,6vw,5rem); }
+.blog-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(2rem,5vw,4.5rem); padding-top:2rem; }
+@media (max-width:760px) { .blog-grid { grid-template-columns:1fr; } }
 .article-head h1 { font-weight:600; letter-spacing:-.055em; font-size:clamp(2.5rem,5.5vw,5rem); line-height:1; }
 .article-head { max-width:54rem; margin:0 auto; }
 .resume .article-head { max-width:58rem; }

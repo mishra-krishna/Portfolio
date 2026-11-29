@@ -1,4 +1,18 @@
 {% extends "base.html" %}
+{% block head %}
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": site_url + "/#person",
+  "name": "Krishna Misra",
+  "jobTitle": "Founding AI Engineer",
+  "worksFor": {"@type": "Organization", "name": "AuditSail"},
+  "address": {"@type": "PostalAddress", "addressLocality": "Bengaluru", "addressCountry": "IN"},
+  "url": site_url + "/",
+  "image": site_url + "/assets/og.png",
+  "sameAs": ["https://github.com/mishra-krishna", "https://www.linkedin.com/in/mishra-krishna/", "https://mastodon.social/@Krishnamishra", blog_url]
+}|tojson }}</script>
+{% endblock %}
 {% block main %}
 <section class="cover wrap" id="story" aria-labelledby="name">
   <p class="cover-location">Bengaluru, India</p>
@@ -41,11 +55,32 @@
 
 {% include "interlude-hinge.html" %}
 
+<!-- BLOG: WriteFreely, federated over ActivityPub -->
+<section id="blog" class="wrap writing" aria-labelledby="blog-title" data-chapter="III" data-chapter-name="Blog">
+  <div class="section-head">
+    <div><span class="chapter-no" aria-hidden="true"><b>III</b>Blog</span><h2 id="blog-title">krishna.log</h2></div>
+    <a class="btn-rule" href="{{ blog_url }}">Read the blog ↗</a>
+  </div>
+  <div class="blog-grid">
+    <div class="node-spec">
+      <p class="node-lede"><strong>Not really a tech blog.</strong> Whatever I’m thinking about; code only sometimes.</p>
+      <p class="node-lede">It runs on <a href="https://writefreely.org">WriteFreely</a>, open-source software for writing: no ads, no feed algorithm, no tracking. Just posts.</p>
+      <p class="node-lede">It speaks ActivityPub, the protocol Mastodon uses. Gmail can write to Proton because both speak email; the same idea, for posts. Follow from any Mastodon account and new posts land in your timeline. No signup here, no platform in between.</p>
+      <dl class="spec-table">
+        <div><dt>Follow</dt><dd><code>@zimer@blog.krishnamisra.com</code></dd></div>
+        <div><dt>Or</dt><dd><a href="{{ blog_url }}feed/">RSS feed</a></dd></div>
+        <div><dt>New to this</dt><dd><a href="https://jointhefediverse.net/">Learn about the fediverse ↗</a></dd></div>
+      </dl>
+    </div>
+    {% if posts %}<div id="writing">{% with items=posts[:3] %}{% include "postlist.html" %}{% endwith %}</div>{% endif %}
+  </div>
+</section>
+
 <!-- FULL-BLEED 3D MECHANICAL KEYBOARD -->
-<section id="keyboard" class="kbd-fullbleed act-two" aria-labelledby="kbd-title" data-chapter="III" data-chapter-name="Desk">
+<section id="keyboard" class="kbd-fullbleed act-two" aria-labelledby="kbd-title" data-chapter="IV" data-chapter-name="Desk">
   <div class="wrap kbd-header-row">
     <div>
-      <span class="chapter-no" aria-hidden="true"><b>III</b>Desk</span><h2 id="kbd-title">Three keyboards on my desk.</h2>
+      <span class="chapter-no" aria-hidden="true"><b>IV</b>Desk</span><h2 id="kbd-title">Three keyboards on my desk.</h2>
       <p class="kbd-lede">In rotation. Pick a board and type, or inspect a switch.</p>
     </div>
     <div class="kbd-controls-open">
@@ -80,11 +115,11 @@
 </section>
 
 <!-- MONOGRAPH: OFF HOURS -->
-<section id="monograph" class="monograph-spread act-two" aria-labelledby="monograph-title" data-chapter="IV" data-chapter-name="Off hours">
+<section id="monograph" class="monograph-spread act-two" aria-labelledby="monograph-title" data-chapter="V" data-chapter-name="Off hours">
   <div class="wrap">
     <div class="section-head">
       <div>
-        <span class="chapter-no" aria-hidden="true"><b>IV</b>Off hours</span><h2 id="monograph-title">Away from the keyboard.</h2>
+        <span class="chapter-no" aria-hidden="true"><b>V</b>Off hours</span><h2 id="monograph-title">Away from the keyboard.</h2>
       </div>
     </div>
 
@@ -104,7 +139,8 @@
           ('animal-farm', 'ORWELL', 'Animal Farm', 'I', '194px', '#2a2d7c', '#f2f0ff'),
           ('meditations', 'AURELIUS', 'Meditations', 'II', '216px', '#4d257a', '#f2ecff'),
           ('metamorphosis', 'KAFKA', 'The Metamorphosis', 'III', '182px', '#162447', '#e6ecff'),
-          ('i-fell-in-love-with-hope', 'LANCALI', 'I Fell in Love with Hope', 'IV', '228px', '#7a2f4d', '#fff0f4'),
+          ('nineteen-eighty-four', 'ORWELL', '1984', 'IV', '206px', '#7a2424', '#fff0ec'),
+          ('the-prince', 'MACHIAVELLI', 'The Prince', 'V', '228px', '#5c4a1e', '#fff6e2'),
         ] %}
         <div class="shelf-window">
           <div class="spines" role="group" aria-label="Reading shelf">
@@ -147,13 +183,12 @@
 
 
 <!-- 3D RASPBERRY PI NODE & WRITEFREELY -->
-<section id="node" class="node-spread act-two" aria-labelledby="node-title" data-chapter="V" data-chapter-name="Server">
+<section id="node" class="node-spread act-two" aria-labelledby="node-title" data-chapter="VI" data-chapter-name="Server">
   <div class="wrap">
     <div class="section-head">
       <div>
-        <span class="chapter-no" aria-hidden="true"><b>V</b>Server</span><h2 id="node-title">Served from a Raspberry Pi.</h2>
+        <span class="chapter-no" aria-hidden="true"><b>VI</b>Server</span><h2 id="node-title">Served from a Raspberry Pi.</h2>
       </div>
-      <a class="btn-rule" href="{{ blog_url }}">Read the blog ↗</a>
     </div>
 
     <div class="node-grid-open">
@@ -191,7 +226,4 @@
   </div>
 </section>
 
-{% if posts %}
-<section id="writing" class="wrap writing"><div class="section-head"><div><h2>Writing</h2></div><a class="btn-rule" href="{{ blog_url }}">All posts ↗</a></div>{% with items=posts[:3] %}{% include "postlist.html" %}{% endwith %}</section>
-{% endif %}
 {% endblock %}

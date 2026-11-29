@@ -33,7 +33,7 @@ def articles(directory):
         data = yaml.safe_load(front)
         if data.get('draft', False):
             continue
-        yield dict(data, slug=path.stem, body=Markup(markdown.render(body)))
+        yield dict(data, slug=path.stem, body=Markup(markdown.render(body)), source=body)
 
 
 def feed(url):
@@ -132,10 +132,10 @@ def build(output=ROOT/'dist', feed_url=BLOG_URL+'feed/', pi=False):
         return env.get_template(template+'.html').render(**common, **context)
     panels = {}
     def panel(path, title, group=None, entry=None):
-        panels[path] = dict(title=title, html=render('panel', group=group, entry=entry))
+        panels[path] = dict(title=title, group=group, entry=entry, html=render('panel', group=group, entry=entry))
     panel('/skills/', 'Skills')
     for group in groups:
-        panel('/skills/folders/'+group['slug']+'/', group['name'], group)
+        panel('/skills/folders/'+group['slug']+'/', group['name']+' tools', group)
         for entry in group['entries']:
             path = '/skills/'+entry['slug']+'/'
             if path in panels:
@@ -156,17 +156,21 @@ def build(output=ROOT/'dist', feed_url=BLOG_URL+'feed/', pi=False):
         (stage/'assets/phone-panels.js').write_text('window.skillPanels = '+json.dumps(panels, ensure_ascii=False)+';\n')
         page('/', 'home', 'Krishna Misra — Founding AI Engineer', panel_html=panels['/skills/']['html'])
         for route, data in panels.items():
-            page(route, 'skills', data['title'], panel_html=data['html'])
+            page(route, 'skills', data['title'], panel_html=data['html'], group=data['group'], entry=data['entry'])
         for item in work:
             page('/work/'+item['slug']+'/', 'article', item['title'], item=item)
+            # A Markdown copy from the same source, listed in llms.txt
+            (stage/'work'/(item['slug']+'.md')).write_text(f"# {item['title']}\n\n{item['summary']}\n\n{item['source']}")
         page('/resume/', 'resume', 'Résumé')
         # Served by the web server for unknown paths (nginx: error_page 404 /404.html;). Not in the sitemap.
         (stage/'404.html').write_text(render('notfound', title='Not found', route='/404.html'))
+        (stage/'llms.txt').write_text(env.get_template('llms.txt').render(**common)+'\n')
         (stage/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
+            f'<!-- Markdown copies of the work write-ups are listed at {SITE_URL}/llms.txt -->\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + ''.join(f'  <url><loc>{SITE_URL}{route}</loc></url>\n' for route in routes)
             + '</urlset>\n')
-        (stage/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n')
+        (stage/'robots.txt').write_text(f'# Markdown copies of the work write-ups are listed at {SITE_URL}/llms.txt\nUser-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n')
         (stage/'.portfolio-build').touch()
         # Stage the entire release first so removed pages and failed builds are safe.
         previous = Path(tmp)/'previous'

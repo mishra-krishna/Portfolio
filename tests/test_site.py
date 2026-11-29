@@ -6,6 +6,7 @@ from tempfile import TemporaryDirectory
 from email.utils import format_datetime
 from datetime import datetime, timezone
 import json
+import re
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -108,7 +109,8 @@ class Portfolio(unittest.TestCase):
                     self.assertTrue(target.is_file(), f'{p}: {url}')
                     if parsed.fragment and target in pages:
                         self.assertIn(parsed.fragment, pages[target].ids, f'{p}: {url}')
-            self.assertFalse(any(p.suffix in ('.md','.json','.yaml') for p in dest.rglob('*')))
+            # Only the work write-ups' Markdown copies are published; no other source files.
+            self.assertFalse(any(p.suffix in ('.md','.json','.yaml') and p.parent != dest/'work' for p in dest.rglob('*')))
             for p in pages:
                 self.assertNotRegex(p.read_text(), r'(?i)AUDITSAIL_CONTRIBUTIONS_CONTEXT|\bMobile:\s*\+?[0-9]')
 
@@ -142,6 +144,18 @@ class Portfolio(unittest.TestCase):
                 seen.add(at); at = nxt[at]
             self.assertEqual(seen, stems)
             self.assertIn(f'Sitemap: {SITE_URL}/sitemap.xml', (dest/'robots.txt').read_text())
+            # Skill pages are not near-duplicates: each has its own description and H1.
+            skills = [text for p, text in pages.items() if '/skills/' in p.as_posix()]
+            for tag in ('<meta name="description"', '<h1'):
+                found = [text.split(tag, 1)[1].split('>', 2)[:2] for text in skills]
+                self.assertEqual(len({str(f) for f in found}), len(skills), tag)
+            json.loads(home.split('<script type="application/ld+json">', 1)[1].split('</script>', 1)[0])
+            # llms.txt links only to Markdown copies that exist and match their source.
+            for link in re.findall(r'\]\((\S+?\.md)\)', (dest/'llms.txt').read_text()):
+                copy = dest/link.removeprefix(SITE_URL+'/')
+                source = (ROOT/'site/work'/copy.name).read_text().split('\n---\n', 1)[1]
+                self.assertTrue(copy.read_text().endswith(source), link)
+            self.assertEqual(len(list((dest/'work').glob('*.md'))), len(stems))
 
     def test_trace_spans_stay_inside_their_parent(self):
         from build import trace

@@ -136,7 +136,29 @@ async function checkPhone() {
   dom.window.close();
 }
 
-checkPhone().then(() => console.log('Phone search, navigation, and focus checks passed.')).catch(error => {
+async function checkStandaloneHeading() {
+  // On /skills/<slug>/ the page H1 names the open screen and follows in-phone navigation.
+  class Assets extends ResourceLoader {
+    fetch(url) {
+      const path = new URL(url).pathname;
+      return /^\/assets\/(?:lazy-scripts|phone(?:-loader|-panels)?)\.js$/.test(path) ? Promise.resolve(fs.readFileSync('dist' + path)) : null;
+    }
+  }
+  const dom = new JSDOM(fs.readFileSync('dist/skills/redis/index.html', 'utf8'), {
+    url: 'https://portfolio.test/skills/redis/', runScripts: 'dangerously', resources: new Assets(),
+    beforeParse(window) { window.IntersectionObserver = class { observe() {} disconnect() {} }; },
+  });
+  const { document } = dom.window;
+  const heading = document.querySelector('h1');
+  assert.equal(heading.textContent, 'Redis');
+  await new Promise(resolve => dom.window.addEventListener('load', resolve, { once: true }));
+  const panel = document.getElementById('phone-panel');
+  panel.querySelector('[data-up]').click();
+  assert.equal(heading.textContent, 'Data & storage tools');
+  dom.window.close();
+}
+
+checkPhone().then(checkStandaloneHeading).then(() => console.log('Phone search, navigation, and focus checks passed.')).catch(error => {
   console.error(error);
   process.exitCode = 1;
 });
