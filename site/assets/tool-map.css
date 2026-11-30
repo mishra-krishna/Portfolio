@@ -9,7 +9,7 @@
 }
 .skills-copy { grid-area:copy; }
 #skill-card { grid-area:card; }
-.tool-map { grid-area:map; position:sticky; top:5rem; margin:0; }
+.tool-map { grid-area:map; margin:0; } /* not sticky: the columns are about equal, so sticking only made the map stall, then lurch */
 
 /* Folder hues: equal lightness, kept clear of the blue accent, which marks the open tool. */
 .tool-map,#skill-card { --g-l:76%; --g-c:.12; }
@@ -174,7 +174,6 @@
 
 @media (max-width:920px) {
   .skills-layout { grid-template-columns:minmax(0, 1fr); grid-template-areas:"copy" "map" "card"; grid-template-rows:auto; }
-  .tool-map { position:static; }
   #skill-card { min-height:0; }
 }
 /* Small screens: only the open tool, its neighbours and its folder keep labels. */
