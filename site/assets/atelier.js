@@ -130,6 +130,8 @@
     };
     narrow.addEventListener('change', bind);
     bind();
+    // Sticky bars (the trace axis) sit under the header while it is showing
+    new ResizeObserver(() => document.documentElement.style.setProperty('--mast-h', mast.offsetHeight + 'px')).observe(mast);
   }
 
   const topBtn = document.querySelector('[data-scroll-top]');

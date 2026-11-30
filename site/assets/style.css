@@ -211,7 +211,7 @@ h1 em, h2 em, h3 em { font-family:var(--serif); font-style:italic; font-weight:4
 .trace-link:hover { text-decoration-color:currentColor; }
 /* Career trace, read first. A sticky month axis on top; a prologue of short jobs; chapters for the long ones,
    each moment on one grid: time · story · the number that matters. Positions come from build.py (--start/--len, data-at). */
-.trace { --cols:10.5rem minmax(0,36rem) minmax(0,1fr); --gap:clamp(1.5rem,3vw,3rem); --ease:cubic-bezier(.2,.7,.1,1); position:relative; }
+.trace { --cols:10.5rem minmax(0,36rem) minmax(9rem,1fr); --gap:clamp(1.5rem,3vw,3rem); --ease:cubic-bezier(.2,.7,.1,1); position:relative; }
 .trace-time { display:flex; flex-direction:column; gap:.2rem; margin:0; font:.875rem/1.4 var(--sans); color:var(--dim); }
 .trace-when { color:var(--ink); white-space:nowrap; }
 .trace-name,.trace-status { font:.75rem/1.4 var(--mono); color:var(--dim); }

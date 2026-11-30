@@ -442,8 +442,10 @@
 @media (max-width:760px) {
   .mast { transition:transform .2s ease-out; }
   .mast.is-tucked { transform:translateY(-100%); }
+  .trace-axis { transition:top .2s ease-out; }
+  body:has(.mast:not(.is-tucked)) .trace-axis { top:var(--mast-h, 0); }
 }
-@media (max-width:760px) and (prefers-reduced-motion:reduce) { .mast { transition:none; } }
+@media (max-width:760px) and (prefers-reduced-motion:reduce) { .mast,.trace-axis { transition:none; } }
 
 /* Live quote resolver */
 .qr-label { display:block; margin:.4rem 0 .35rem; font:.875rem var(--sans); color:var(--dim); }
