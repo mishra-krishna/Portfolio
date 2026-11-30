@@ -63,5 +63,9 @@
 
 /* Hero thesis: the one sentence a visitor needs first. */
 .cover-thesis { max-width:26ch; margin:0 0 .9rem; font:400 clamp(1.35rem,2.1vw,1.85rem)/1.2 var(--serif); letter-spacing:-.015em; color:var(--ink); }
+@media screen and (prefers-reduced-motion:no-preference) {
+  .cover-thesis > span { animation:thesis-token 1ms step-end var(--reveal-at) both; }
+  @keyframes thesis-token { from { opacity:0; } to { opacity:1; } }
+}
 .medal-column { align-self:start; padding-top:2.4rem; }
 .medal-column .specimen-open { border-top:0; padding-top:0; }

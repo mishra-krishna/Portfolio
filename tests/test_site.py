@@ -106,14 +106,36 @@ class Portfolio(unittest.TestCase):
                     self.assertEqual(page('skills/'+slug).count('aria-current="page"'), 1)
                     self.assertIn(f'href="/skills/{slug}/" data-group="{group["slug"]}"', page('skills/'+slug))
                     self.assertEqual(page('skills/'+slug).count('<line '), 5)
-            places = json.loads((ROOT/'site/tool-map.json').read_text())['tools']
+                    # The Time view places it at the year the card states.
+                    self.assertIsInstance(entry['year'], int)
+                    self.assertIn(f'How it began · {entry["year"]}', page('skills/'+slug))
+            tool_map = json.loads((ROOT/'site/tool-map.json').read_text())
+            places = tool_map['tools']
             slugs = {e['slug'] for g in groups for e in g['entries']}
             self.assertEqual(set(places), slugs)
             for slug, place in places.items():
                 self.assertEqual(len(place['near']), 5)
                 self.assertLessEqual(set(place['near']), slugs - {slug})
                 self.assertTrue(all(3 <= place[k] <= 97 for k in 'xy'))
-            self.assertEqual(page('').count('class="map-dot'), 58)
+                self.assertEqual(place['sims'], sorted(place['sims'], reverse=True))
+                self.assertTrue(0 < place['sims'][-1] <= place['sims'][0] <= 1)
+            # The intro replays the run and ends on the placed map.
+            run = tool_map['run']
+            self.assertEqual(len(run['frames']), len(run['iters']))
+            last = run['frames'][-1]
+            for i, place in enumerate(places.values()):
+                self.assertAlmostEqual(last[2*i]/10, place['x'], delta=.1)
+                self.assertAlmostEqual(last[2*i+1]/10, place['y'], delta=.1)
+            self.assertIn('window.toolMapRun', (dest/'assets/tool-map-run.js').read_text())
+            home = page('')
+            self.assertEqual(home.count('class="map-dot'), 58)
+            self.assertGreater(home.count('<path d="M'), 3)
+            # Time view: no two tools in a lane overlap.
+            spots = re.findall(r'data-group="([^"]+)" data-near="[^"]*" data-sims="[^"]*" data-x="[^"]*" data-y="[^"]*" data-tx="([^"]+)" data-ty="([^"]+)"', home)
+            self.assertEqual(len(spots), 58)
+            for k, (g1, x1, y1) in enumerate(spots):
+                for g2, x2, y2 in spots[k+1:]:
+                    self.assertFalse(y1 == y2 and abs(float(x1) - float(x2)) < 3.2, (g1, x1, y1))
             self.assertFalse(any('data-phone' in p.read_text() or 'phone.css' in p.read_text() for p in dest.rglob('*.html')))
             pages = {p: Links(p.read_text()) for p in dest.rglob('*.html')}
             for p, links in pages.items():
@@ -139,6 +161,7 @@ class Portfolio(unittest.TestCase):
             build(dest, (Path(tmp)/'unreachable.xml').as_uri())  # a blog outage still builds the portfolio
             pages = {p: p.read_text() for p in dest.rglob('*.html')}
             self.assertNotIn('id="writing"', pages[dest/'index.html'])
+            self.assertIn('class="follow-trace"', pages[dest/'index.html'], 'the Blog half never goes empty')
             self.assertIn(f'href="{BLOG_URL}"', pages[dest/'index.html'])
             for p, text in pages.items():
                 self.assertIn(f'<meta property="og:image" content="{SITE_URL}/assets/og.png">', text, p)

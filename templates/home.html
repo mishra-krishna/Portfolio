@@ -18,7 +18,15 @@
   <p class="cover-location">Bengaluru, India</p>
   <h1 id="name"><span>Krishna</span> <em>Misra</em></h1>
   <div class="cover-copy">
-    <p class="cover-thesis">I build LLM systems that fail loudly instead of passing quietly.</p>
+    <p class="cover-thesis">
+      {%- for token, delay in [
+        ('I', 230), (' build', 305), (' L', 440), ('LM', 485), (' systems', 565),
+        (' that', 642), (' fail', 730), (' loudly', 835),
+        (' instead', 1410), (' of', 1490), (' passing', 1605), (' quietly', 1720), ('.', 1770),
+      ] -%}
+      <span style="--reveal-at:{{ delay }}ms">{{ token }}</span>
+      {%- endfor -%}
+    </p>
     <p class="cover-role">Founding AI Engineer at <strong>AuditSail</strong></p>
     <a class="cover-live" href="#span-auditsail"><i aria-hidden="true"></i><span><span>auditsail.ai</span> · <span>running</span> · <span>15 services, 1 engineer</span></span></a>
     <nav id="work" class="cover-index" aria-labelledby="cover-work-heading">
@@ -71,7 +79,18 @@
         <div><dt>New to this</dt><dd><a href="https://jointhefediverse.net/">Learn about the fediverse ↗</a></dd></div>
       </dl>
     </div>
-    {% if posts %}<div id="writing">{% with items=posts[:3] %}{% include "postlist.html" %}{% endwith %}</div>{% endif %}
+    <div class="blog-side">
+      {% if posts %}<div id="writing">{% with items=posts[:3] %}{% include "postlist.html" %}{% endwith %}</div>{% endif %}
+      {# What a follower's server actually does; endpoints checked against the live blog. Bars show order, not time. #}
+      <ol class="follow-trace" aria-label="What happens when you follow @zimer@blog.krishnamisra.com">
+        <li class="follow-head"><code>follow.run</code><span>@zimer@blog.krishnamisra.com</span></li>
+        <li style="--i:0;--at:0%"><code>webfinger</code><span><a href="{{ blog_url }}.well-known/webfinger?resource=acct:zimer@blog.krishnamisra.com">GET /.well-known/webfinger</a> → /api/collections/zimer</span><i class="follow-bar" aria-hidden="true"></i></li>
+        <li style="--i:1;--at:18%"><code>actor</code><span>GET /api/collections/zimer → Person · inbox · outbox</span><i class="follow-bar" aria-hidden="true"></i></li>
+        <li style="--i:2;--at:36%"><code>Follow</code><span>POST /api/collections/zimer/inbox · your server asks</span><i class="follow-bar" aria-hidden="true"></i></li>
+        <li style="--i:3;--at:54%"><code>Accept</code><span>POST → your inbox · the Pi answers</span><i class="follow-bar" aria-hidden="true"></i></li>
+        <li class="is-running" style="--i:4;--at:72%"><code>Create · Article</code><span>each new post → your inbox <b><i class="trace-live" aria-hidden="true"></i>running</b></span><i class="follow-bar" aria-hidden="true"></i></li>
+      </ol>
+    </div>
   </div>
 </section>
 

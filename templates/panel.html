@@ -6,15 +6,15 @@
 {% set prev_item = group.entries[(ns.idx - 1) % total] %}
 {% set next_item = group.entries[(ns.idx + 1) % total] %}
 <div class="card-bar">
-  <a class="card-up" data-up href="/skills/folders/{{ group.slug }}/">‹ {{ group.name }}</a>
+  <a class="card-up" data-up data-group="{{ group.slug }}" href="/skills/folders/{{ group.slug }}/">‹ {{ group.name }}</a>
   <span class="card-count">{{ '%02d' % (ns.idx + 1) }} / {{ '%02d' % total }}</span>
 </div>
 <div class="entry">
   <div class="entry-hero">{{ icon(entry) }}<h2 tabindex="-1">{{ entry.name }}</h2></div>
   <div class="entry-card"><h3>What it does</h3><p>{{ entry.meaning }}</p></div>
   <div class="entry-card"><h3>Where I used it</h3><p>{{ entry.use }}</p>{% if entry.project %}<a class="source" href="/work/{{ entry.project }}/">{{ stories[entry.project].title }}&nbsp;→</a>{% endif %}</div>
-  <div class="entry-card"><h3>How it began</h3><p>{{ entry.origin }}</p><a class="source" href="{{ entry.source }}">Primary source&nbsp;↗</a></div>
-  <p class="entry-near">Nearest by meaning: {% for slug in tool_map.tools[entry.slug].near %}<a href="/skills/{{ slug }}/">{{ tool_map.tools[slug].name }}</a>{{ ', ' if not loop.last }}{% endfor %}</p>
+  <div class="entry-card"><h3>How it began · {{ entry.year }}</h3><p>{{ entry.origin }}</p><a class="source" href="{{ entry.source }}">Primary source&nbsp;↗</a></div>
+  <p class="entry-near">Nearest by meaning: {% set t = tool_map.tools[entry.slug] %}{% for slug in t.near %}<a href="/skills/{{ slug }}/">{{ tool_map.tools[slug].name }}</a>&nbsp;<span class="sim">{{ '%.2f'|format(t.sims[loop.index0]) }}</span>{{ ', ' if not loop.last }}{% endfor %}</p>
   {% if total > 1 %}
   <nav class="entry-pager" aria-label="Adjacent skills in {{ group.name }}">
     <a data-pager="prev" href="/skills/{{ prev_item.slug }}/">‹ {{ prev_item.name }}</a>
@@ -30,7 +30,7 @@
 <h2 tabindex="-1">{{ group.name }}</h2>
 <ul class="skill-links">{% for item in group.entries %}<li><a href="/skills/{{ item.slug }}/">{{ icon(item) }}<span>{{ item.name }}</span><span aria-hidden="true">›</span></a></li>{% endfor %}</ul>
 {% else %}
-<h2 tabindex="-1">58 tools. Pick a dot.</h2>
+<h2 tabindex="-1">{{ tool_map.tools|length }} tools. Pick a dot.</h2>
 <p class="card-lede">Each one opens what it does, where I used it, and where it came from.</p>
-<ul class="card-groups">{% for g in groups %}<li><a href="/skills/folders/{{ g.slug }}/">{{ g.name }} <span>{{ g.entries|length }}</span></a></li>{% endfor %}</ul>
+<ul class="card-groups">{% for g in groups %}<li><a href="/skills/folders/{{ g.slug }}/" data-group="{{ g.slug }}">{{ g.name }} <span>{{ g.entries|length }}</span></a></li>{% endfor %}</ul>
 {% endif %}

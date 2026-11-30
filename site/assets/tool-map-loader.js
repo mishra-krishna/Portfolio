@@ -10,7 +10,7 @@
   function start() {
     if (!loading) {
       observer?.disconnect();
-      const files = offline ? ['tool-map.js'] : ['skill-panels.js', 'tool-map.js'];
+      const files = offline ? ['tool-map.js'] : ['skill-panels.js', 'tool-map-run.js', 'tool-map.js'];
       loading = window.loadPortfolioScripts(base, files)
         .catch(() => {}) // The printed map and card still have working links if a script fails.
         .then(() => listeners.abort());

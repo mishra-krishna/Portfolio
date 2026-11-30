@@ -6,25 +6,50 @@
   if (!map || !card) return;
 
   const reducedMotion = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+  const field = map.querySelector('.map-field');
   const svg = map.querySelector('.map-lines');
   const dots = new Map([...map.querySelectorAll('.map-dot')].map(dot => [dot.pathname, dot]));
   const at = dot => ['--x', '--y'].map(name => parseFloat(dot.style.getPropertyValue(name)));
+  const place = (dot, x, y) => { dot.style.setProperty('--x', x + '%'); dot.style.setProperty('--y', y + '%'); };
+  const home = dot => map.classList.contains('is-time') ? [dot.dataset.tx, dot.dataset.ty] : [dot.dataset.x, dot.dataset.y];
   let activePath = '';
+  let tween = 0;
+  // jsdom and old engines: fall back to timers.
+  const raf = window.requestAnimationFrame?.bind(window) || (fn => setTimeout(() => fn(performance.now()), 16));
+  const caf = window.cancelAnimationFrame?.bind(window) || clearTimeout;
 
-  // Draws a dot's five nearest; null clears. Used for the open tool and for hover/focus previews.
+  // Draws a dot's five nearest, with similarity; null clears. Used for the open tool and for hover/focus previews.
   function link(dot) {
-    for (const other of dots.values()) other.classList.remove('is-near');
+    for (const other of dots.values()) {
+      other.classList.remove('is-near');
+      other.firstElementChild.removeAttribute('data-sim');
+    }
+    caf(tween);
     svg.replaceChildren();
     if (!dot) return;
     const [x1, y1] = at(dot);
-    for (const slug of dot.dataset.near.split(' ')) {
+    const sims = dot.dataset.sims.split(' ');
+    const ends = dot.dataset.near.split(' ').map((slug, k) => {
       const near = dots.get('/skills/' + slug + '/');
-      const [x2, y2] = at(near);
       near.classList.add('is-near');
+      near.firstElementChild.dataset.sim = Number(sims[k]).toFixed(2); // attr() reads the label's own attribute
       const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-      Object.entries({ x1, y1, x2, y2 }).forEach(([key, value]) => line.setAttribute(key, value));
+      Object.entries({ x1, y1, x2: x1, y2: y1 }).forEach(([key, value]) => line.setAttribute(key, value));
       svg.append(line);
-    }
+      return [line, ...at(near)];
+    });
+    // Lines grow out from the dot.
+    const start = performance.now();
+    const grow = now => {
+      const t = reducedMotion ? 1 : Math.min(1, Math.max(0, now - start) / 220);
+      const e = 1 - (1 - t) ** 3;
+      for (const [line, x2, y2] of ends) {
+        line.setAttribute('x2', x1 + (x2 - x1) * e);
+        line.setAttribute('y2', y1 + (y2 - y1) * e);
+      }
+      if (t < 1) tween = raf(grow);
+    };
+    grow(start);
   }
 
   function mark(path) {
@@ -47,6 +72,106 @@
   map.addEventListener('focusout', event => {
     if (!map.contains(event.relatedTarget)) link(dots.get(activePath));
   });
+
+  // Meaning | Time: every dot flies to its other home.
+  const viewButtons = map.querySelectorAll('[data-view]');
+  let settle = 0;
+  function setView(view, animate = !reducedMotion) {
+    if (map.classList.contains('is-time') === (view === 'time')) return;
+    finishIntro();
+    viewButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
+    map.classList.toggle('is-time', view === 'time');
+    clearTimeout(settle);
+    if (animate) map.classList.add('is-moving');
+    for (const dot of dots.values()) place(dot, ...home(dot));
+    const done = () => { map.classList.remove('is-moving'); link(dots.get(activePath)); };
+    if (!animate) done();
+    else settle = setTimeout(done, 900 + dots.size * 8);
+  }
+  viewButtons.forEach(button => button.addEventListener('click', () => setView(button.dataset.view)));
+  map.querySelector('.map-views').hidden = false;
+
+  // The intro replays the recorded t-SNE run (scripts/embed_tools.py) the first time the map comes into view.
+  const run = window.toolMapRun;
+  const readout = { iter: map.querySelector('[data-iter]'), kl: map.querySelector('[data-kl]') };
+  const order = [...dots.values()];
+  let introFrame = 0;
+  function frame(k, mix = 0) {
+    const a = run.frames[k], b = run.frames[Math.min(k + 1, run.frames.length - 1)];
+    order.forEach((dot, i) => place(dot, ...[0, 1].map(d => (a[2 * i + d] + (b[2 * i + d] - a[2 * i + d]) * mix) / 10)));
+    readout.iter.textContent = run.iters[k];
+    readout.kl.textContent = run.kl[k].toFixed(2);
+  }
+  function finishIntro() {
+    if (!map.classList.contains('is-running')) return;
+    caf(introFrame);
+    map.classList.remove('is-running');
+    frame(run.frames.length - 1); // the last frame is the placed map
+    link(dots.get(activePath));
+  }
+  function playIntro() {
+    // From Time (or mid-flight), jump straight to the first frame instead of flying back to Meaning first.
+    setView('meaning', false);
+    clearTimeout(settle);
+    map.classList.remove('is-moving');
+    map.classList.add('is-running');
+    frame(0);
+    link(null);
+    const start = performance.now();
+    const last = run.frames.length - 1;
+    const step = now => {
+      const t = Math.min(1, Math.max(0, now - start) / 3000); // the first tick can be stamped before start
+      const f = t ** 1.5 * last; // clusters form in the early frames, so they get the most time
+      frame(Math.floor(f), f % 1);
+      if (t < 1) introFrame = raf(step);
+      else finishIntro();
+    };
+    introFrame = raf(step);
+  }
+  if (run && !reducedMotion) {
+    const replay = map.querySelector('[data-replay]');
+    replay.hidden = false;
+    replay.addEventListener('click', playIntro);
+    ['pointerdown', 'focusin'].forEach(type => field.addEventListener(type, finishIntro));
+    const standalone = map.closest('.skills-section')?.classList.contains('standalone');
+    if (!standalone && location.hash !== '#skills' && window.IntersectionObserver) {
+      let primed = false;
+      const watch = new IntersectionObserver(([entry]) => {
+        if (!primed && entry.intersectionRatio === 0) {
+          primed = true;
+          map.classList.add('is-running');
+          frame(0);
+        } else if (primed && entry.intersectionRatio >= .35) {
+          watch.disconnect();
+          playIntro();
+        } else if (!primed) watch.disconnect(); // already on screen: keep the finished map
+      }, { threshold: [0, .35] });
+      watch.observe(field);
+    }
+  }
+
+  // A soft light follows the pointer; labels within reach brighten.
+  if (!reducedMotion && window.matchMedia?.('(hover: hover)').matches) {
+    let lens = 0;
+    field.addEventListener('pointermove', event => {
+      caf(lens);
+      lens = raf(() => {
+        const box = field.getBoundingClientRect();
+        const mx = (event.clientX - box.left) / box.width * 100, my = (event.clientY - box.top) / box.height * 100;
+        field.style.setProperty('--mx', mx + '%');
+        field.style.setProperty('--my', my + '%');
+        for (const dot of dots.values()) {
+          const [x, y] = at(dot);
+          dot.classList.toggle('is-lit', Math.hypot(x - mx, y - my) < 12);
+        }
+      });
+    });
+    field.addEventListener('pointerleave', () => {
+      caf(lens);
+      field.style.removeProperty('--mx');
+      for (const dot of dots.values()) dot.classList.remove('is-lit');
+    });
+  }
 
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && document.activeElement?.closest('#skill-card, [data-tool-map]')) {

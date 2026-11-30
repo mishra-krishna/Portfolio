@@ -124,10 +124,32 @@ def tool_map(groups):
             text = entry['name'] + '. ' + entry['meaning']
             if not placed or placed['text_sha'] != hashlib.sha1(text.encode()).hexdigest():
                 raise ValueError(f"site/tool-map.json is stale for {entry['slug']}: rerun scripts/embed_tools.py")
-            placed.update(name=entry['name'], group=group['slug'])
+            if not isinstance(entry.get('year'), int) or not 1900 <= entry['year'] <= date.today().year:
+                raise ValueError(f"site/skills.json needs the year {entry['slug']} began")
+            placed.update(name=entry['name'], group=group['slug'], year=entry['year'])
     if len(data['tools']) != sum(len(group['entries']) for group in groups):
         raise ValueError('site/tool-map.json places tools that are no longer listed: rerun scripts/embed_tools.py')
+    data['time'] = time_layout(groups, data['tools'])
     return data
+
+
+def year_x(year):
+    """Time view x: 1950-2000 gets the left quarter, the busy decades after it the rest."""
+    return 6 + (year - 1950) * 28 / 50 if year < 2000 else 34 + (year - 2000) * 62 / 26
+
+
+def time_layout(groups, tools):
+    """Time view: one lane per folder, tools at the year they began, close ones stacked."""
+    for lane, group in enumerate(groups):
+        placed = []
+        for entry in sorted(group['entries'], key=lambda e: e['year']):
+            x = year_x(entry['year'])
+            row = next(r for r in (0, -3.5, 3.5, -7, 7, -10.5, 10.5)
+                       if all(abs(x - px) >= 3.2 for px, pr in placed if pr == r))
+            placed.append((x, row))
+            tools[entry['slug']].update(tx=round(x, 2), ty=12 + 15 * lane + row)
+    return dict(ticks=[(y, round(year_x(y), 2)) for y in (1950, 1975, 2000, 2010, 2020)],
+                lanes=[(g["short"], 12 + 15 * i) for i, g in enumerate(groups)])
 
 
 def build(output=ROOT/'dist', feed_url=BLOG_URL+'feed/', pi=False):
@@ -172,6 +194,7 @@ def build(output=ROOT/'dist', feed_url=BLOG_URL+'feed/', pi=False):
         shutil.copytree(SITE/'assets', stage/'assets')
         screens = {path: {'title': data['title'], 'html': data['html']} for path, data in panels.items()}
         (stage/'assets/skill-panels.js').write_text('window.skillPanels = '+json.dumps(screens, ensure_ascii=False, separators=(',', ':'))+';\n')
+        (stage/'assets/tool-map-run.js').write_text('window.toolMapRun = '+json.dumps(common['tool_map']['run'], separators=(',', ':'))+';\n')
         page('/', 'home', 'Krishna Misra — Founding AI Engineer', panel_html=panels['/skills/']['html'])
         for route, data in panels.items():
             page(route, 'skills', data['title'], panel_html=data['html'], group=data['group'], entry=data['entry'])

@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const { JSDOM, ResourceLoader } = require('jsdom');
 
-const SCRIPTS = /^\/assets\/(?:lazy-scripts|tool-map(?:-loader)?|skill-panels)\.js$/;
+const SCRIPTS = /^\/assets\/(?:lazy-scripts|tool-map(?:-loader|-run)?|skill-panels)\.js$/;
 
 async function checkMap() {
   let release;
@@ -88,6 +88,19 @@ async function checkMap() {
   await up;
   assert.equal(window.location.pathname, '/');
   assert.equal(document.activeElement.pathname, '/skills/folders/data-storage/');
+
+  // Meaning | Time moves every dot to its other home and back.
+  const time = document.querySelector('[data-view="time"]');
+  const redis = dot('/skills/redis/');
+  assert.equal(document.querySelector('.map-views').hidden, false);
+  time.click();
+  assert.equal(time.getAttribute('aria-pressed'), 'true');
+  assert.ok(document.querySelector('.tool-map').classList.contains('is-time'));
+  assert.equal(redis.style.getPropertyValue('--x'), redis.dataset.tx + '%');
+  assert.equal(redis.style.getPropertyValue('--y'), redis.dataset.ty + '%');
+  document.querySelector('[data-view="meaning"]').click();
+  assert.equal(time.getAttribute('aria-pressed'), 'false');
+  assert.equal(redis.style.getPropertyValue('--x'), redis.dataset.x + '%');
 
   dom.window.close();
 }

@@ -1,5 +1,6 @@
 /* Tools: an embedding map (positions from scripts/embed_tools.py) and the card for the open tool. */
 .skills-layout {
+  grid-template-columns:minmax(0, .85fr) minmax(0, 1.15fr);
   grid-template-areas:"copy map" "card map";
   grid-template-rows:auto 1fr;
   align-items:start;
@@ -10,18 +11,70 @@
 #skill-card { grid-area:card; }
 .tool-map { grid-area:map; position:sticky; top:5rem; margin:0; }
 
+/* Folder hues: equal lightness, kept clear of the blue accent, which marks the open tool. */
+.tool-map,#skill-card { --g-l:76%; --g-c:.12; }
+:root[data-theme="porcelain"] .tool-map,:root[data-theme="porcelain"] #skill-card { --g-l:55%; --g-c:.14; }
+[data-group="languages-backend"] { --hue:75; }
+[data-group="data-storage"] { --hue:25; }
+[data-group="generative-ai"] { --hue:320; }
+[data-group="speech-vision-language"] { --hue:170; }
+[data-group="cloud-infrastructure"] { --hue:210; }
+[data-group="observability-delivery"] { --hue:130; }
+.tool-map [data-group],#skill-card [data-group] { --g:oklch(var(--g-l) var(--g-c) var(--hue)); }
+
+.map-bar { display:flex; align-items:center; gap:1rem; min-height:2rem; margin-bottom:.6rem; font:400 .8rem var(--sans); color:var(--dim); }
+.map-views { display:inline-flex; border:1px solid var(--line-strong); border-radius:999px; padding:2px; }
+.map-views button,.map-replay { font:inherit; color:var(--dim); background:none; border:0; border-radius:999px; padding:.3rem .8rem; cursor:pointer; min-height:32px; }
+.map-views button[aria-pressed="true"] { background:var(--ink); color:var(--bg); }
+.map-views button:hover:not([aria-pressed="true"]),.map-replay:hover { color:var(--ink); }
+.map-views button:focus-visible,.map-replay:focus-visible { outline:2px solid var(--orange); outline-offset:2px; }
+.map-readout { margin:0 0 0 auto; font:400 .72rem var(--mono); letter-spacing:.02em; white-space:nowrap; }
+.map-readout b { font-weight:400; color:var(--ink); font-variant-numeric:tabular-nums; }
+.map-replay { padding-inline:.4rem; }
+
 .map-field {
   position:relative;
   aspect-ratio:1;
-  border:1px solid var(--line);
-  /* A faint 10% grid: reads as a plot, not decoration. */
+  /* Crop marks instead of a frame. */
   background:
-    repeating-linear-gradient(90deg, color-mix(in srgb, var(--line) 55%, transparent) 0 1px, transparent 1px 10%),
-    repeating-linear-gradient(0deg, color-mix(in srgb, var(--line) 55%, transparent) 0 1px, transparent 1px 10%),
-    var(--surface);
+    linear-gradient(var(--line-strong), var(--line-strong)) top left / 14px 1px,
+    linear-gradient(var(--line-strong), var(--line-strong)) top left / 1px 14px,
+    linear-gradient(var(--line-strong), var(--line-strong)) top right / 14px 1px,
+    linear-gradient(var(--line-strong), var(--line-strong)) top right / 1px 14px,
+    linear-gradient(var(--line-strong), var(--line-strong)) bottom left / 14px 1px,
+    linear-gradient(var(--line-strong), var(--line-strong)) bottom left / 1px 14px,
+    linear-gradient(var(--line-strong), var(--line-strong)) bottom right / 14px 1px,
+    linear-gradient(var(--line-strong), var(--line-strong)) bottom right / 1px 14px;
+  background-repeat:no-repeat;
 }
-.map-lines { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; }
-.map-lines line { stroke:var(--orange); stroke-opacity:.55; stroke-width:1; vector-effect:non-scaling-stroke; }
+/* The lens: a soft light under the pointer (position set by tool-map.js). */
+.map-field::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(circle 9rem at var(--mx, -50%) var(--my, -50%), color-mix(in srgb, var(--orange) 10%, transparent), transparent);
+}
+.map-svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; }
+.map-terrain path { fill:none; stroke:var(--line-strong); stroke-opacity:.55; stroke-width:1; vector-effect:non-scaling-stroke; }
+.map-lines line { stroke:var(--orange); stroke-opacity:.6; stroke-width:1.25; vector-effect:non-scaling-stroke; }
+.map-terrain,.map-regions,.map-lines,.map-time,.map-dot span { transition:opacity .6s ease; }
+
+.map-regions span {
+  position:absolute;
+  left:var(--x);
+  top:var(--y);
+  transform:translate(-50%, -50%);
+  color:color-mix(in srgb, var(--g) 70%, var(--dim));
+  opacity:.6;
+  font:italic 400 clamp(1.05rem, 1.7vw, 1.45rem)/1 var(--serif);
+  white-space:nowrap;
+  pointer-events:none;
+}
+
+.map-time { position:absolute; inset:0; opacity:0; pointer-events:none; }
+.map-lane { position:absolute; left:0; right:0; top:calc(var(--y) - 7.5%); border-top:1px solid color-mix(in srgb, var(--line) 70%, transparent); padding-top:.15rem; color:var(--g); font:400 .66rem var(--sans); letter-spacing:.04em; text-transform:uppercase; }
+.map-tick { position:absolute; top:5%; bottom:-1.4rem; left:var(--x); display:flex; align-items:flex-end; padding-left:.3rem; border-left:1px dashed var(--line); color:var(--dim); font:400 .64rem var(--mono); }
 
 .map-dot {
   position:absolute;
@@ -44,28 +97,42 @@
   width:8px;
   height:8px;
   border-radius:50%;
-  background:var(--line-strong);
+  background:var(--g);
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--g) 18%, transparent);
   transition:transform .15s ease, background-color .15s ease;
 }
 .map-dot::after { content:''; position:absolute; inset:-8px; } /* bigger tap target than the dot */
-.map-dot span { opacity:.7; padding:0 .2rem; border-radius:2px; transition:opacity .15s ease; }
+.map-dot span { opacity:.62; padding:0 .2rem; border-radius:2px; }
+.map-dot span[data-sim]::after { content:attr(data-sim); margin-left:.4em; color:var(--orange); font:400 .62rem var(--mono); }
 
-.map-dot.is-near,.map-dot[data-in-group],.map-dot:hover,.map-dot:focus-visible { color:var(--ink); z-index:2; }
-.map-dot.is-near::before,.map-dot[data-in-group]::before,.map-dot:hover::before { background:var(--ink); }
-.map-dot.is-near span,.map-dot[data-in-group] span,.map-dot:hover span,.map-dot:focus-visible span {
+.map-dot.is-near,.map-dot[data-in-group],.map-dot.is-lit,.map-dot:hover,.map-dot:focus-visible { color:var(--ink); z-index:2; }
+.map-dot.is-near::before,.map-dot:hover::before { transform:scale(1.25); }
+.map-dot.is-near span,.map-dot[data-in-group] span,.map-dot.is-lit span,.map-dot:hover span,.map-dot:focus-visible span {
   opacity:1;
-  background:color-mix(in srgb, var(--surface) 88%, transparent);
+  background:color-mix(in srgb, var(--bg) 85%, transparent);
 }
 .map-dot[aria-current] { color:var(--orange); font-weight:600; z-index:3; }
 .map-dot[aria-current]::before {
   background:var(--orange);
-  transform:scale(1.4);
-  box-shadow:0 0 0 4px color-mix(in srgb, var(--orange) 20%, transparent);
+  transform:scale(1.5);
+  box-shadow:0 0 0 4px color-mix(in srgb, var(--orange) 22%, transparent);
+  animation:ping .9s cubic-bezier(.22, 1, .36, 1);
 }
-.map-dot[aria-current] span { opacity:1; background:color-mix(in srgb, var(--surface) 88%, transparent); }
+@keyframes ping { from { box-shadow:0 0 0 0 color-mix(in srgb, var(--orange) 55%, transparent); } }
+.map-dot[aria-current] span { opacity:1; background:color-mix(in srgb, var(--bg) 85%, transparent); }
 .map-dot:focus-visible { outline:2px solid var(--orange); outline-offset:4px; border-radius:2px; }
 
-.tool-map figcaption { margin-top:.75rem; color:var(--dim); font:400 .8rem/1.5 var(--sans); max-width:60ch; }
+/* The intro replay: dots only, then the terrain, names and labels fade in. */
+.is-running .map-terrain,.is-running .map-regions,.is-running .map-lines,.is-running .map-dot span { opacity:0; transition:none; }
+/* Meaning <-> Time: dots fly, staggered. */
+.is-moving .map-dot { transition:left .8s cubic-bezier(.65, 0, .35, 1) calc(var(--i) * 8ms), top .8s cubic-bezier(.65, 0, .35, 1) calc(var(--i) * 8ms); }
+.is-moving .map-lines { opacity:0; transition:none; }
+.is-time .map-terrain,.is-time .map-regions { opacity:0; }
+.is-time .map-time { opacity:1; }
+.is-time .map-dot span { opacity:0; }
+.is-time .map-dot[aria-current] span,.is-time .map-dot:hover span,.is-time .map-dot:focus-visible span { opacity:1; }
+
+.tool-map figcaption { margin-top:2rem; color:var(--dim); font:400 .8rem/1.5 var(--sans); max-width:60ch; }
 
 /* The card */
 #skill-card { min-height:31rem; border-top:1px solid var(--line-strong); padding-top:1rem; }
@@ -87,6 +154,8 @@
 #skill-card .source { display:inline-block; margin-top:.35rem; color:var(--orange); font-size:.85rem; text-underline-offset:.2em; }
 .entry-near { color:var(--dim); font-size:.85rem; line-height:1.6; margin:0 0 1rem; }
 .entry-near a { text-underline-offset:.2em; }
+.entry-near .sim { font:400 .72rem var(--mono); color:var(--orange); }
+.card-up[data-group]::before,.card-groups a::before { content:''; display:inline-block; flex:none; width:8px; height:8px; margin-right:.45rem; border-radius:50%; background:var(--g); vertical-align:.05em; }
 .entry-pager { display:flex; justify-content:space-between; gap:1rem; padding-top:.8rem; border-top:1px solid var(--line); font-size:.85rem; }
 .entry-pager a { text-decoration:none; }
 .entry-pager a:hover { text-decoration:underline; text-underline-offset:.2em; }
@@ -102,7 +171,7 @@
 :root[data-theme="indigo"] .skill-icon { filter:invert(1) brightness(.9); }
 
 @media (max-width:920px) {
-  .skills-layout { grid-template-areas:"copy" "map" "card"; grid-template-rows:auto; }
+  .skills-layout { grid-template-columns:minmax(0, 1fr); grid-template-areas:"copy" "map" "card"; grid-template-rows:auto; }
   .tool-map { position:static; }
   #skill-card { min-height:0; }
 }
@@ -110,9 +179,12 @@
 @media (max-width:600px) {
   .map-dot span { display:none; }
   .map-dot[aria-current] span,.map-dot.is-near span,.map-dot[data-in-group] span,.map-dot:focus-visible span { display:inline; }
+  .map-regions span { font-size:.95rem; }
+  .map-readout { display:none; }
   .map-dot { font-size:.68rem; }
 }
 @media (prefers-reduced-motion:reduce) {
-  .map-dot::before,.map-dot span { transition:none; }
+  .map-dot::before,.map-dot span,.map-terrain,.map-regions,.map-lines,.map-time { transition:none; }
+  .map-dot[aria-current]::before { animation:none; }
   #skill-card.is-swapped { animation:none; }
 }
