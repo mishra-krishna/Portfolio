@@ -911,7 +911,6 @@
       if (!target || typeof target.closest !== 'function') return '';
       if (target.closest('#kbd-3d-canvas')) return 'ORBIT';
       if (target.closest('#pi-3d-canvas')) return 'INSPECT';
-      if (target.closest('.astrolabe-svg')) return 'TURN';
       return '';
     }
 

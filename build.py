@@ -169,8 +169,7 @@ def build(output=ROOT/'dist', feed_url=BLOG_URL+'feed/', pi=False):
     icons = {path.stem for path in (SITE/'assets/icons').glob('*.svg')}
     common = dict(groups=groups, tool_map=tool_map(groups), work=work, stories=stories, posts=posts, blog_url=BLOG_URL, pi=pi, icons=icons, site_url=SITE_URL,
                   trace=trace(yaml.safe_load((SITE/'trace.yaml').read_text())),
-                  medal=(SITE/'assets/medal.webp').exists(),
-                  atelier=(SITE/'assets/atelier-hero.webp').exists())
+                  medal=(SITE/'assets/medal.webp').exists())
     def render(template, **context):
         return env.get_template(template+'.html').render(**common, **context)
     panels = {}
@@ -218,7 +217,7 @@ def build(output=ROOT/'dist', feed_url=BLOG_URL+'feed/', pi=False):
         (stage/'robots.txt').write_text(f'# Markdown copies of the work write-ups are listed at {SITE_URL}/llms.txt\nUser-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n')
         if pi:
             for asset in stage.rglob('*'):
-                if asset.suffix not in {'.html', '.css', '.js', '.json', '.md', '.svg', '.txt', '.xml'} and asset.name != 'life.bin':
+                if asset.suffix not in {'.html', '.css', '.js', '.json', '.md', '.svg', '.txt', '.xml'}:
                     continue
                 source = asset.read_bytes()
                 compressed = gzip.compress(source, compresslevel=9, mtime=0)

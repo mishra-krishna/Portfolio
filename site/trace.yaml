@@ -168,8 +168,6 @@ children:
     headline: "The team was laid off. I kept the platform running."
     event: true
     start: 2026-09
-    body: |
-      The team was laid off. The product moved to AuditSail, and I kept running it alone.
 
   - id: auditsail
     name: auditsail.ai

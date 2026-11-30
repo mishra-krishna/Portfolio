@@ -337,38 +337,6 @@
     });
   }
 
-  /* 5. WriteFreely ActivityPub / WebFinger Inspector Tabs */
-  function initWriteFreelyTabs() {
-    const tabs = Array.from(document.querySelectorAll('[data-wf-tab]'));
-    const panels = Array.from(document.querySelectorAll('[data-wf-panel]'));
-    if (!tabs.length || !panels.length) return;
-
-    function activate(tab) {
-      const target = tab.dataset.wfTab;
-      tabs.forEach(t => {
-        const selected = t === tab;
-        t.classList.toggle('is-active', selected);
-        t.setAttribute('aria-selected', String(selected));
-      });
-      panels.forEach(p => {
-        p.hidden = p.dataset.wfPanel !== target;
-      });
-    }
-
-    tabs.forEach((tab, idx) => {
-      tab.addEventListener('click', () => activate(tab));
-      tab.addEventListener('keydown', e => {
-        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-        e.preventDefault();
-        const nextIdx = e.key === 'ArrowRight'
-          ? (idx + 1) % tabs.length
-          : (idx - 1 + tabs.length) % tabs.length;
-        tabs[nextIdx].focus();
-        activate(tabs[nextIdx]);
-      });
-    });
-  }
-
   /* 6. Résumé Experience Domain Filter */
   function initResumeFilter() {
     const buttons = Array.from(document.querySelectorAll('[data-cv-filter]'));
@@ -631,6 +599,5 @@
   initAuditStream();
   initAdFan();
   initRedisTtl();
-  initWriteFreelyTabs();
   initResumeFilter();
 })();

@@ -291,73 +291,6 @@
   color: var(--dim);
 }
 
-/* Section 8: WriteFreely ActivityPub / WebFinger Inspector */
-.wf-inspector {
-  margin-top: 1.65rem;
-  max-width: 44rem;
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-}
-
-.wf-inspector summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: .85rem 1.05rem;
-  cursor: pointer;
-  font-family: var(--mono);
-  font-size: .74rem;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--miku);
-  list-style: none;
-}
-
-.wf-inspector summary::-webkit-details-marker {
-  display: none;
-}
-
-.wf-inspector summary::after {
-  content: '+';
-  font-size: 1rem;
-  color: var(--bronze);
-}
-
-.wf-inspector[open] summary::after {
-  content: '−';
-}
-
-.wf-inspector-body {
-  padding: 0 1.05rem 1.05rem;
-  border-top: 1px solid var(--line);
-}
-
-.wf-meta-line {
-  margin: .85rem 0;
-  font-size: .9rem;
-  line-height: 1.55;
-  color: var(--dim);
-}
-
-.wf-tabs {
-  display: flex;
-  gap: .5rem;
-  flex-wrap: wrap;
-  margin-bottom: .8rem;
-}
-
-.wf-payload {
-  margin: 0;
-  padding: .85rem;
-  background: var(--bg);
-  border: 1px solid var(--line);
-  font-family: var(--mono);
-  font-size: .74rem;
-  line-height: 1.52;
-  color: var(--ink);
-  overflow-x: auto;
-}
-
 /* Section 9: Résumé Domain Filter */
 .cv-head-row {
   display: flex;
@@ -425,7 +358,6 @@
   .cv-filter-status,
   .cv-skills-cta,
   .back,
-  .wf-inspector,
   .sim-controls,
   .sim-audio-bar {
     display: none !important;
@@ -470,9 +402,7 @@
 @keyframes barn-type { to { clip-path:inset(0 0 0 0); } }
 
 /* Colour means something: red is failure, cyan is live. Decorative instruments go monochrome. */
-.astrolabe-open { --miku:var(--ink); --bronze:var(--dim); --orange:var(--ink); }
-.astrolabe-svg .roman-ring text { fill:var(--dim); }
-.astrolabe-readout,.pi-readout,.margin-slip-open cite { text-transform:none; letter-spacing:0; color:var(--dim); }
+.pi-readout,.margin-slip-open cite { text-transform:none; letter-spacing:0; color:var(--dim); }
 .foot-vault-text { text-transform:none; letter-spacing:0; } /* keeps the footer's own grey: --dim is too dark on graphite */
 .margin-slip-open { border-left-color:var(--line-strong); }
 .foot-cols { grid-template-columns:repeat(2, minmax(0,1fr)); }

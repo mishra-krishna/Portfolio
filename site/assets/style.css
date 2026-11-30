@@ -131,14 +131,13 @@ h1,h2,h3,p,figure,dl,dd { margin:0; }
 h1,h2,h3 { line-height:.96; text-wrap:pretty; }
 h1 em, h2 em, h3 em { font-family:var(--serif); font-style:italic; font-weight:400; letter-spacing:-.01em; }
 .period { color:inherit; }
-.folio-tag,.folio-line,.folio-count,.sub-label,.specimen-id,.astrolabe-readout,.pi-readout {
+.sub-label,.specimen-id,.pi-readout {
   font-family:var(--mono);
   font-size:.75rem;
   letter-spacing:.11em;
   text-transform:uppercase;
   color:var(--dim);
 }
-.folio-tag { display:block; font-size:.78rem; font-weight:500; line-height:1.45; color:var(--dim); margin-bottom:.65rem; }
 
 .btn-solid,.btn-rule { display:inline-flex; align-items:center; width:fit-content; padding:.66rem 1.2rem; font-size:.88rem; font-weight:500; text-decoration:none; border-radius:999px; transition:color .18s ease, background-color .18s ease, border-color .18s ease; cursor:pointer; }
 .btn-solid { background:#2845d1; color:#f4f3ff; border:1px solid rgba(132,122,255,.45); }
@@ -386,7 +385,7 @@ h1 em, h2 em, h3 em { font-family:var(--serif); font-style:italic; font-weight:4
   .kbd-lcd-inline { grid-column:1 / -1; grid-row:1; text-align:left; } /* first, so a wrapping status line below cannot push it */
 }
 
-/* Monograph, Still-Life Photography, Library & Eye */
+/* Monograph, Library & Eye */
 .monograph-spread { padding-block:clamp(3rem, 5vw, 4.5rem); border-bottom:1px solid var(--line); }
 .editorial-feature {
   margin-top:2.5rem;
@@ -524,12 +523,6 @@ h1 em, h2 em, h3 em { font-family:var(--serif); font-style:italic; font-weight:4
 .foot-inline-link.is-miku { color:#39c5bb; }
 .foot-vault-text { letter-spacing:.08em; text-transform:uppercase; color:#9da29c; }
 
-.astrolabe-open { margin:.75rem 0 0; display:grid; place-items:center; }
-.astrolabe-svg { width:min(100%, 310px); height:auto; cursor:grab; touch-action:none; }
-.astrolabe-svg:active { cursor:grabbing; }
-.roman-ring text { font-family:var(--serif); font-size:12px; fill:var(--bronze); text-anchor:middle; dominant-baseline:middle; user-select:none; }
-.astrolabe-rete,.astrolabe-alidade { transform-origin:160px 160px; transition:transform .08s linear; }
-.astrolabe-readout { margin-top:.75rem; color:var(--miku); text-align:center; }
 
 /* Skills: CalyxOS Pixel 8a */
 .skills-section {
@@ -776,6 +769,6 @@ strong { font-weight:600; }
 h1,h2,h3,h4 { font-weight:600; }
 
 /* Labels are information, not decoration: sentence case, body face, no tracking. */
-.folio-tag,.folio-line,.folio-count,.sub-label,.specimen-id,.cover-location,.cover-index h2,.foot-kicker,.foot-block h3,.pi-cam-label,.spec-table dt {
+.sub-label,.specimen-id,.cover-location,.cover-index h2,.foot-kicker,.foot-block h3,.pi-cam-label,.spec-table dt {
   font-family:var(--sans); font-size:.875rem; font-weight:400; letter-spacing:0; text-transform:none;
 }

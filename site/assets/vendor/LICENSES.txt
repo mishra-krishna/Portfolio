@@ -1,6 +1,4 @@
 Bundled open-source / free libraries self-hosted in site/assets/vendor/:
-- Three.js r147 (three.min.js, OrbitControls.js) — MIT License (Copyright 2010-2022 Three.js Authors)
-- Lenis 1.1.18 (lenis.min.js) — MIT License (Studio Freight / Darkroom Engineering)
-- RoughNotation 0.5.1 (rough-notation.iife.js) — MIT License (Preet Shihn)
+- Three.js r147 (three.min.js, OrbitControls.js, RoomEnvironment.js, RoundedBoxGeometry.js) — MIT License (Copyright 2010-2022 Three.js Authors)
 - VanillaTilt 1.8.1 (vanilla-tilt.min.js) — MIT License (Sergiu Șandor)
-- GSAP 3.12.5 + ScrollTrigger (gsap.min.js, ScrollTrigger.min.js) — Standard GSAP License (Webflow/GreenSock)
+- GSAP 3.12.5 (gsap.min.js) — Standard GSAP License (Webflow/GreenSock)
