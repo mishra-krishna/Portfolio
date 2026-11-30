@@ -17,7 +17,7 @@ card:
 
 In July 2026, while at QwikGig, I reviewed how six scoring services handled model responses. A model could reach its output limit halfway through a batch. The returned list then contained fewer violations than the checker had asked about. An empty or shortened list could let an asset pass.
 
-The three-rule example above reconstructs that failure. Two returned answers can be perfectly well formed while the third rule still has no verdict. Counting violations cannot tell you whether a check finished.
+Reconstructed with three rules: two returned answers can be perfectly well formed while the third rule still has no verdict. Counting violations cannot tell you whether a check finished.
 
 ## Make completeness an explicit decision
 

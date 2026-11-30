@@ -505,7 +505,7 @@
         "name": "Bedrock",
         "slug": "bedrock",
         "meaning": "An AWS service that exposes foundation models through managed APIs.",
-        "use": "I used Anthropic Claude on Bedrock in the guideline agent that drafts and extracts regulatory rules.",
+        "use": "I ran the guideline agent that drafts and extracts regulatory rules on Bedrock AgentCore Runtime; it calls Claude directly, for web search.",
         "origin": "Amazon Bedrock reached general availability in September 2023, offering models from several providers through AWS.",
         "source": "https://aws.amazon.com/about-aws/whats-new/2023/09/amazon-bedrock-generally-available/",
         "project": null,

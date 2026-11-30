@@ -20,10 +20,10 @@ When the checker reports a violation, the service matches its quoted evidence ba
 
 ## From a prototype to a service
 
-At QwikGig I worked with the founders to translate a manual sampling process into a product. I led two engineers through the move from prototypes to production. Our first speech stack ran WhisperX and pyannote on GPUs. Moving transcription to AssemblyAI shifted the engineering work toward queues, provider limits, and safe recovery.
+At QwikGig I worked with the founders to translate a manual sampling process into a product. I led two engineers through the move from prototypes to production. Our first self-hosted speech stack ran WhisperX and pyannote on GPUs. Moving transcription to AssemblyAI shifted the engineering work toward queues, provider limits, and safe recovery.
 
 During my time at QwikGig, the platform reached **40+ call centers** and ingested **2.5M+ recordings**. Those figures describe cumulative adoption through August 2026.
 
 ## One platform, two chapters
 
-I continued with the product at AuditSail in September 2026. As its sole AI engineer, I took ownership of 15 live services, consolidated shared reliability and cost reporting, and extended the checker to whole ad bundles.
+I continued with the product at AuditSail in September 2026. As its sole AI engineer, I took ownership of ~15 AI services, consolidated shared reliability and cost reporting, and extended the checker to whole ad bundles.

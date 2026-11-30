@@ -282,10 +282,10 @@
   </g>
 
   <!-- Bottom sigil strip -->
-  <text x="46" y="328" font-family="Hack, ui-monospace, monospace" font-size="8.5" letter-spacing="1.8" fill="#8e90b8">SEVEN-SIGIL DISCOVERY VAULT (${unlockedCount} / ${SIGILS.length} UNLOCKED)</text>
+  <text x="46" y="328" font-family="Hack, ui-monospace, monospace" font-size="8.5" letter-spacing="1.8" fill="#8e90b8">SIGIL VAULT (${unlockedCount} / ${SIGILS.length} UNLOCKED)</text>
   ${sigilRowSvg}
 
-  <text x="46" y="428" font-family="Hack, ui-monospace, monospace" font-size="8" fill="#8e90b8">ZERO COOKIES · ZERO EXTERNAL CDNS · GENERATED LOCALLY IN BROWSER</text>
+  <text x="46" y="428" font-family="Hack, ui-monospace, monospace" font-size="8" fill="#8e90b8">ZERO TRACKERS · ZERO THIRD-PARTY SCRIPTS · GENERATED IN YOUR BROWSER</text>
   <text x="774" y="428" text-anchor="end" font-family="Hack, ui-monospace, monospace" font-size="8" fill="#4a7cff">mishra-krishna@proton.me</text>
 </svg>`;
   }
@@ -638,10 +638,10 @@
         [
           'Production AI & Platform Stack:',
           '  Models / Audio : Gemini 2.5 Flash · WhisperX · pyannote · AssemblyAI',
-          '  Contracts      : Python · FastAPI · Pydantic · auditsail_ai (15 live services)',
+          '  Contracts      : Python · FastAPI · Pydantic · auditsail_ai (9 services)',
           '  Concurrency    : Redis/Lua semaphore (500 concurrent jobs, SQS TTL sync)',
           '  Data / Storage : PostgreSQL on RDS (1M -> 4.5M ETL) · S3 · CUDA OCR',
-          '  Verified Metrics:',
+          '  Results:',
           '    - Call platform : 40+ call centers · 2.5M+ recordings ingested',
           '    - Ad bundle POC : $1.27 exhaustive -> $0.17 decomposed (10/10 rule agreement)',
           '    - Finish guard  : Catches MAX_TOKENS truncation -> split/retry -> undetermined',
@@ -658,7 +658,7 @@
           '  Personal Laptop : Manjaro Linux',
           '  Work Machine    : Pop!_OS',
           '  Mobile Device   : Google Pixel 8a running CalyxOS',
-          '  Privacy Suite   : Proton Mail / Drive / VPN · 0 cookies · 0 external CDNs',
+          '  Privacy Suite   : Proton Mail / Drive / VPN · 0 trackers · 0 third-party scripts',
           '  Home Node       : Raspberry Pi 4B (BCM2711) serving static HTML +',
           '                    standalone WriteFreely blog (Go + Markdown + ActivityPub)',
           '  Keyboards       : 3 mechanical keyboards (Sapphire, Tokyo Cyan 01, Porcelain)',
@@ -732,7 +732,7 @@
             <div class="atelier-cli-spec-head">KM // Manjaro + Pop!_OS + CalyxOS</div>
             <div class="atelier-cli-spec-row"><span class="atelier-cli-spec-key">USER</span><span class="atelier-cli-spec-val">krishna@bengaluru (AuditSail)</span></div>
             <div class="atelier-cli-spec-row"><span class="atelier-cli-spec-key">PERSONAL OS</span><span class="atelier-cli-spec-val">Manjaro Linux</span></div>
-            <div class="atelier-cli-spec-row"><span class="atelier-cli-spec-key">WORK OS</span><span class="atelier-cli-spec-val">Pop!_OS · 15 live AI services</span></div>
+            <div class="atelier-cli-spec-row"><span class="atelier-cli-spec-key">WORK OS</span><span class="atelier-cli-spec-val">Pop!_OS · ~15 AI services</span></div>
             <div class="atelier-cli-spec-row"><span class="atelier-cli-spec-key">MOBILE</span><span class="atelier-cli-spec-val">Pixel 8a · CalyxOS + Proton Suite</span></div>
             <div class="atelier-cli-spec-row"><span class="atelier-cli-spec-key">SERVER</span><span class="atelier-cli-spec-val">Raspberry Pi 4B · Static + WriteFreely</span></div>
             <div class="atelier-cli-spec-row"><span class="atelier-cli-spec-key">OBJECTS</span><span class="atelier-cli-spec-val">3 Mechanical Keyboards · 2 Miku (01)</span></div>

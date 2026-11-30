@@ -25,4 +25,4 @@ The slot lifetime followed the queue visibility timeout. If a worker crashed, th
 
 ## Degraded operation
 
-If Redis became unavailable, each instance used a local limiter and raised an alert. Only the shared limiter could enforce the fleet-wide ceiling. That distinction mattered when diagnosing a provider-limit incident.
+If Redis became unavailable, each instance used a local limiter and raised an alert. Only the shared limiter could enforce the fleet-wide ceiling.
