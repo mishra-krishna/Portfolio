@@ -2,6 +2,7 @@
 import argparse
 from datetime import date
 from email.utils import parsedate_to_datetime
+import gzip
 import html
 import json
 from pathlib import Path
@@ -171,6 +172,16 @@ def build(output=ROOT/'dist', feed_url=BLOG_URL+'feed/', pi=False):
             + ''.join(f'  <url><loc>{SITE_URL}{route}</loc></url>\n' for route in routes)
             + '</urlset>\n')
         (stage/'robots.txt').write_text(f'# Markdown copies of the work write-ups are listed at {SITE_URL}/llms.txt\nUser-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n')
+        if pi:
+            for asset in stage.rglob('*'):
+                if asset.suffix not in {'.html', '.css', '.js', '.json', '.md', '.svg', '.txt', '.xml'} and asset.name != 'life.bin':
+                    continue
+                source = asset.read_bytes()
+                compressed = gzip.compress(source, compresslevel=9, mtime=0)
+                if len(compressed) < len(source):
+                    sidecar = asset.with_suffix(asset.suffix + '.gz')
+                    sidecar.write_bytes(compressed)
+                    shutil.copystat(asset, sidecar)
         (stage/'.portfolio-build').touch()
         # Stage the entire release first so removed pages and failed builds are safe.
         previous = Path(tmp)/'previous'
@@ -189,7 +200,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--output', type=Path, default=ROOT/'dist')
     parser.add_argument('--feed', default=BLOG_URL+'feed/', help='Blog RSS feed URL (file:// works offline)')
-    parser.add_argument('--pi', action='store_true', help='Include the Raspberry Pi hosting credit')
+    parser.add_argument('--pi', action='store_true', help='Include the Raspberry Pi hosting credit and gzip sidecars')
     args = parser.parse_args()
     count = build(args.output, args.feed, args.pi)
     print(f'Built {count} pages in {args.output}')

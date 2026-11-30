@@ -48,6 +48,13 @@ scripts/deploy-pi.sh USER@HOST /srv/portfolio
 
 The command tests and rebuilds in a temporary directory, includes the Pi credit, and transfers only the generated site. A new release directory is populated and checked before `current` changes. Existing releases are retained. The immediately preceding target is also recorded as `previous`.
 
+`build.py --pi` includes a deterministic `.gz` copy of each text asset and the Life frame data when compression saves bytes. The originals and sidecars share a file modification time and switch together on release or rollback. To measure the extra allocated KiB in a release on the Pi, run `find -L current -type f -name '*.gz' -exec du -ck {} + | tail -1` from the release directory.
+
+Inspect the portfolio’s active virtual host on the Pi before enabling sidecar serving. Keep its existing document root, font CORS header and custom 404 handler. The stable page and asset URLs need conditional revalidation on every visit.
+
+- For nginx, inspect `nginx -T` and check `nginx -V` for `--with-http_gzip_static_module`. In the portfolio server block, use `gzip_static on;`, `gzip_vary on;`, `gzip_proxied any;` and `expires -1;`. Remove conflicting long-lived cache rules in child locations and validate with `nginx -t`. [nginx gzip_static documentation](https://nginx.org/en/docs/http/ngx_http_gzip_static_module.html)
+- For Caddy, inspect the running service’s active configuration. Add `precompressed gzip` inside its existing `file_server` block and use `header Cache-Control no-cache` on the site’s static responses. Validate the service’s Caddyfile with `caddy validate --config /path/to/Caddyfile`. [Caddy file_server documentation](https://caddyserver.com/docs/caddyfile/directives/file_server)
+
 To roll back on the Pi, in the release directory, hold the same release lock and replace the current symlink atomically.
 
 ```sh
