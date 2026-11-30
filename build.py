@@ -3,6 +3,7 @@ import argparse
 from datetime import date
 from email.utils import parsedate_to_datetime
 import gzip
+import hashlib
 import html
 import json
 from pathlib import Path
@@ -114,6 +115,21 @@ def trace(root):
     return walk(root, first, last)
 
 
+def tool_map(groups):
+    """Map positions from scripts/embed_tools.py, checked against the tool text they were computed from."""
+    data = json.loads((SITE/'tool-map.json').read_text())
+    for group in groups:
+        for entry in group['entries']:
+            placed = data['tools'].get(entry['slug'])
+            text = entry['name'] + '. ' + entry['meaning']
+            if not placed or placed['text_sha'] != hashlib.sha1(text.encode()).hexdigest():
+                raise ValueError(f"site/tool-map.json is stale for {entry['slug']}: rerun scripts/embed_tools.py")
+            placed.update(name=entry['name'], group=group['slug'])
+    if len(data['tools']) != sum(len(group['entries']) for group in groups):
+        raise ValueError('site/tool-map.json places tools that are no longer listed: rerun scripts/embed_tools.py')
+    return data
+
+
 def build(output=ROOT/'dist', feed_url=BLOG_URL+'feed/', pi=False):
     output = Path(output).resolve()
     if output.exists() and any(output.iterdir()) and not (output/'.portfolio-build').is_file():
@@ -125,7 +141,7 @@ def build(output=ROOT/'dist', feed_url=BLOG_URL+'feed/', pi=False):
         item['card'] = card_lines(item)
     posts = feed(feed_url)
     icons = {path.stem for path in (SITE/'assets/icons').glob('*.svg')}
-    common = dict(groups=groups, work=work, stories=stories, posts=posts, blog_url=BLOG_URL, pi=pi, icons=icons, site_url=SITE_URL,
+    common = dict(groups=groups, tool_map=tool_map(groups), work=work, stories=stories, posts=posts, blog_url=BLOG_URL, pi=pi, icons=icons, site_url=SITE_URL,
                   trace=trace(yaml.safe_load((SITE/'trace.yaml').read_text())),
                   medal=(SITE/'assets/medal.webp').exists(),
                   atelier=(SITE/'assets/atelier-hero.webp').exists())
@@ -154,7 +170,8 @@ def build(output=ROOT/'dist', feed_url=BLOG_URL+'feed/', pi=False):
             dest.write_text(render(template, title=title, route=route, **context))
             routes.append(route)
         shutil.copytree(SITE/'assets', stage/'assets')
-        (stage/'assets/phone-panels.js').write_text('window.skillPanels = '+json.dumps(panels, ensure_ascii=False)+';\n')
+        screens = {path: {'title': data['title'], 'html': data['html']} for path, data in panels.items()}
+        (stage/'assets/skill-panels.js').write_text('window.skillPanels = '+json.dumps(screens, ensure_ascii=False, separators=(',', ':'))+';\n')
         page('/', 'home', 'Krishna Misra — Founding AI Engineer', panel_html=panels['/skills/']['html'])
         for route, data in panels.items():
             page(route, 'skills', data['title'], panel_html=data['html'], group=data['group'], entry=data['entry'])

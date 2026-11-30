@@ -1,0 +1,14 @@
+{% set active = entry.slug if entry is defined and entry else '' %}
+{% set open_group = group.slug if group is defined and group and not active else '' %}
+{% set near = tool_map.tools[active].near if active else [] %}
+<figure class="tool-map" data-tool-map>
+  <div class="map-field">
+    <svg class="map-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{% for slug in near %}<line x1="{{ tool_map.tools[active].x }}" y1="{{ tool_map.tools[active].y }}" x2="{{ tool_map.tools[slug].x }}" y2="{{ tool_map.tools[slug].y }}"/>{% endfor %}</svg>
+    <nav aria-label="All 58 tools, placed by meaning">
+      {% for g in groups %}{% for e in g.entries %}{% set t = tool_map.tools[e.slug] %}
+      <a class="map-dot{% if t.side == 'left' %} is-left{% endif %}{% if e.slug in near %} is-near{% endif %}" href="/skills/{{ e.slug }}/" data-group="{{ g.slug }}" data-near="{{ t.near|join(' ') }}" style="--x:{{ t.x }}%;--y:{{ t.y }}%"{% if e.slug == active %} aria-current="page"{% endif %}{% if g.slug == open_group %} data-in-group{% endif %}><span>{{ e.name }}</span></a>
+      {% endfor %}{% endfor %}
+    </nav>
+  </div>
+  <figcaption>Placed by meaning: {{ tool_map.model.split('/')[-1] }} embeddings of each tool’s description, {{ tool_map.projection }} to 2D. Lines join a tool to its five nearest.</figcaption>
+</figure>

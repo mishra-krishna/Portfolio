@@ -68,6 +68,11 @@ class Portfolio(unittest.TestCase):
             self.assertNotIn('cover-3d.js', page(''))
             self.assertNotIn('world-3d', page(''))
             home = page('')
+            self.assertNotIn('src="/assets/vendor/three.min.js"', home[:home.index('</head>')])
+            panel_script = (dest/'assets/skill-panels.js').read_text()
+            for route, panel in json.loads(panel_script.removeprefix('window.skillPanels = ').strip().removesuffix(';')).items():
+                self.assertEqual(set(panel), {'title', 'html'})
+                self.assertIn(panel['html'], page(route.strip('/')))
             def span_ids(span):
                 for child in span.get('children', []):
                     yield child['id']
@@ -97,6 +102,19 @@ class Portfolio(unittest.TestCase):
                     slug = entry['slug']
                     self.assertIn('/skills/'+slug+'/', page('skills/folders/'+group['slug']))
                     self.assertIn(entry['source'].replace('&','&amp;'), page('skills/'+slug))
+                    # The open tool is marked on its own map, with its five nearest joined to it.
+                    self.assertEqual(page('skills/'+slug).count('aria-current="page"'), 1)
+                    self.assertIn(f'href="/skills/{slug}/" data-group="{group["slug"]}"', page('skills/'+slug))
+                    self.assertEqual(page('skills/'+slug).count('<line '), 5)
+            places = json.loads((ROOT/'site/tool-map.json').read_text())['tools']
+            slugs = {e['slug'] for g in groups for e in g['entries']}
+            self.assertEqual(set(places), slugs)
+            for slug, place in places.items():
+                self.assertEqual(len(place['near']), 5)
+                self.assertLessEqual(set(place['near']), slugs - {slug})
+                self.assertTrue(all(3 <= place[k] <= 97 for k in 'xy'))
+            self.assertEqual(page('').count('class="map-dot'), 58)
+            self.assertFalse(any('data-phone' in p.read_text() or 'phone.css' in p.read_text() for p in dest.rglob('*.html')))
             pages = {p: Links(p.read_text()) for p in dest.rglob('*.html')}
             for p, links in pages.items():
                 for url in links.urls:

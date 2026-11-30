@@ -27,18 +27,13 @@
 
 <link rel="stylesheet" href="/assets/atelier-toys.css">
 <link rel="stylesheet" href="/assets/subpages.css">
-{% if panel_html is defined %}<link rel="stylesheet" href="/assets/phone.css"><script defer src="/assets/lazy-scripts.js"></script><script defer src="/assets/phone-loader.js"></script>{% endif %}
+{% if panel_html is defined %}<link rel="stylesheet" href="/assets/tool-map.css"><script defer src="/assets/lazy-scripts.js"></script><script defer src="/assets/tool-map-loader.js"></script>{% endif %}
 {% if route == '/' %}
 <link rel="stylesheet" href="/assets/interludes.css">
 <script defer src="/assets/interludes.js"></script>
 <script defer src="/assets/chapters.js"></script>
-<script defer src="/assets/vendor/three.min.js"></script>
-<script defer src="/assets/vendor/OrbitControls.js"></script>
-<script defer src="/assets/vendor/gsap.min.js"></script>
-<script defer src="/assets/vendor/RoomEnvironment.js"></script>
-<script defer src="/assets/vendor/RoundedBoxGeometry.js"></script>
 <script defer src="/assets/cover-calls.js"></script>
-<script defer src="/assets/hardware-3d.js"></script>
+<script defer src="/assets/hardware-loader.js"></script>
 <script defer src="/assets/vendor/vanilla-tilt.min.js"></script>
 {% endif %}
 <script defer src="/assets/atelier.js"></script>

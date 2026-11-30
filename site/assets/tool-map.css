@@ -1,0 +1,118 @@
+/* Tools: an embedding map (positions from scripts/embed_tools.py) and the card for the open tool. */
+.skills-layout {
+  grid-template-areas:"copy map" "card map";
+  grid-template-rows:auto 1fr;
+  align-items:start;
+  column-gap:clamp(2rem, 5vw, 4.5rem);
+  row-gap:1.5rem;
+}
+.skills-copy { grid-area:copy; }
+#skill-card { grid-area:card; }
+.tool-map { grid-area:map; position:sticky; top:5rem; margin:0; }
+
+.map-field {
+  position:relative;
+  aspect-ratio:1;
+  border:1px solid var(--line);
+  /* A faint 10% grid: reads as a plot, not decoration. */
+  background:
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--line) 55%, transparent) 0 1px, transparent 1px 10%),
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--line) 55%, transparent) 0 1px, transparent 1px 10%),
+    var(--surface);
+}
+.map-lines { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; }
+.map-lines line { stroke:var(--orange); stroke-opacity:.55; stroke-width:1; vector-effect:non-scaling-stroke; }
+
+.map-dot {
+  position:absolute;
+  left:var(--x);
+  top:var(--y);
+  display:flex;
+  align-items:center;
+  gap:.35rem;
+  transform:translate(-4px, -50%);
+  color:var(--dim);
+  text-decoration:none;
+  font:400 .72rem/1.2 var(--sans);
+  white-space:nowrap;
+  z-index:1;
+}
+.map-dot.is-left { flex-direction:row-reverse; transform:translate(calc(-100% + 4px), -50%); }
+.map-dot::before {
+  content:'';
+  flex:none;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--line-strong);
+  transition:transform .15s ease, background-color .15s ease;
+}
+.map-dot::after { content:''; position:absolute; inset:-8px; } /* bigger tap target than the dot */
+.map-dot span { opacity:.7; padding:0 .2rem; border-radius:2px; transition:opacity .15s ease; }
+
+.map-dot.is-near,.map-dot[data-in-group],.map-dot:hover,.map-dot:focus-visible { color:var(--ink); z-index:2; }
+.map-dot.is-near::before,.map-dot[data-in-group]::before,.map-dot:hover::before { background:var(--ink); }
+.map-dot.is-near span,.map-dot[data-in-group] span,.map-dot:hover span,.map-dot:focus-visible span {
+  opacity:1;
+  background:color-mix(in srgb, var(--surface) 88%, transparent);
+}
+.map-dot[aria-current] { color:var(--orange); font-weight:600; z-index:3; }
+.map-dot[aria-current]::before {
+  background:var(--orange);
+  transform:scale(1.4);
+  box-shadow:0 0 0 4px color-mix(in srgb, var(--orange) 20%, transparent);
+}
+.map-dot[aria-current] span { opacity:1; background:color-mix(in srgb, var(--surface) 88%, transparent); }
+.map-dot:focus-visible { outline:2px solid var(--orange); outline-offset:4px; border-radius:2px; }
+
+.tool-map figcaption { margin-top:.75rem; color:var(--dim); font:400 .8rem/1.5 var(--sans); max-width:60ch; }
+
+/* The card */
+#skill-card { min-height:31rem; border-top:1px solid var(--line-strong); padding-top:1rem; }
+#skill-card.is-swapped { animation:card-in .22s cubic-bezier(.22, 1, .36, 1); }
+@keyframes card-in { from { opacity:0; transform:translateY(6px); } }
+#skill-card h2 { margin:0 0 .9rem; font:400 clamp(1.7rem, 2.6vw, 2.2rem)/1.05 var(--serif); letter-spacing:-.01em; }
+#skill-card h2:focus { outline:none; }
+#skill-card a { color:var(--ink); }
+.card-bar { display:flex; justify-content:space-between; gap:1rem; margin-bottom:1rem; color:var(--dim); font:400 .8rem var(--sans); }
+.card-up { text-decoration:none; }
+.card-up:hover { text-decoration:underline; text-underline-offset:.2em; }
+.card-lede { color:var(--dim); line-height:1.6; margin:0 0 1rem; }
+.entry-hero { display:flex; align-items:center; gap:.7rem; }
+.entry-hero h2 { margin-bottom:.9rem; }
+.entry-hero .skill-icon,.entry-hero .family-icon { margin-bottom:.9rem; }
+.entry-card { margin:0 0 1rem; }
+.entry-card h3 { margin:0 0 .2rem; color:var(--dim); font:400 .8rem var(--sans); }
+.entry-card p { margin:0; font-size:.94rem; line-height:1.6; max-width:52ch; }
+#skill-card .source { display:inline-block; margin-top:.35rem; color:var(--orange); font-size:.85rem; text-underline-offset:.2em; }
+.entry-near { color:var(--dim); font-size:.85rem; line-height:1.6; margin:0 0 1rem; }
+.entry-near a { text-underline-offset:.2em; }
+.entry-pager { display:flex; justify-content:space-between; gap:1rem; padding-top:.8rem; border-top:1px solid var(--line); font-size:.85rem; }
+.entry-pager a { text-decoration:none; }
+.entry-pager a:hover { text-decoration:underline; text-underline-offset:.2em; }
+
+.skill-links,.card-groups { list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
+.skill-links li,.card-groups li { border-bottom:1px solid var(--line); }
+.skill-links a,.card-groups a { display:flex; align-items:center; gap:.65rem; min-height:44px; text-decoration:none; }
+.skill-links a span:last-child,.card-groups a span { margin-left:auto; color:var(--dim); }
+.skill-links a:hover span:first-of-type,.card-groups a:hover { text-decoration:underline; text-underline-offset:.2em; }
+
+.skill-icon,.family-icon { flex:none; width:22px; height:22px; object-fit:contain; }
+.family-icon { display:inline-grid; place-items:center; border:1px solid var(--line-strong); border-radius:4px; font:600 .72rem var(--sans); color:var(--dim); }
+:root[data-theme="indigo"] .skill-icon { filter:invert(1) brightness(.9); }
+
+@media (max-width:920px) {
+  .skills-layout { grid-template-areas:"copy" "map" "card"; grid-template-rows:auto; }
+  .tool-map { position:static; }
+  #skill-card { min-height:0; }
+}
+/* Small screens: only the open tool, its neighbours and its folder keep labels. */
+@media (max-width:600px) {
+  .map-dot span { display:none; }
+  .map-dot[aria-current] span,.map-dot.is-near span,.map-dot[data-in-group] span,.map-dot:focus-visible span { display:inline; }
+  .map-dot { font-size:.68rem; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .map-dot::before,.map-dot span { transition:none; }
+  #skill-card.is-swapped { animation:none; }
+}

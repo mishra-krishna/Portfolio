@@ -1,6 +1,6 @@
 (() => {
-  const phone = document.querySelector('[data-phone]');
-  const section = phone.closest('.skills-section');
+  const map = document.querySelector('[data-tool-map]');
+  const section = map.closest('.skills-section');
   const base = document.currentScript.src;
   const offline = location.protocol === 'file:';
   const listeners = new AbortController();
@@ -10,10 +10,9 @@
   function start() {
     if (!loading) {
       observer?.disconnect();
-      phone.querySelector('.search')?.removeAttribute('hidden');
-      const files = offline ? ['phone.js'] : ['phone-panels.js', 'phone.js'];
+      const files = offline ? ['tool-map.js'] : ['skill-panels.js', 'tool-map.js'];
       loading = window.loadPortfolioScripts(base, files)
-        .catch(() => {}) // The printed panel still has working links if a script fails.
+        .catch(() => {}) // The printed map and card still have working links if a script fails.
         .then(() => listeners.abort());
     }
     return loading;
@@ -21,10 +20,10 @@
 
   section.addEventListener('focusin', start, options);
   section.addEventListener('click', event => {
-    const control = event.target.closest('[data-phone] button, #phone-panel a, .skill-chips a');
+    const control = event.target.closest('.map-dot, #skill-card a, .skill-chips a');
     if (!control || event.defaultPrevented || event.button !== 0 || event.metaKey ||
         event.ctrlKey || event.shiftKey || event.altKey) return;
-    if (control.href && (offline || control.origin !== location.origin || !control.pathname.startsWith('/skills/'))) return;
+    if (offline || control.origin !== location.origin || !control.pathname.startsWith('/skills/')) return;
     event.preventDefault();
     event.stopPropagation();
     const url = location.href;
@@ -33,8 +32,8 @@
     });
   }, options);
   section.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && event.target.closest('#phone-panel')) {
-      phone.querySelector('[data-up]')?.click();
+    if (event.key === 'Escape' && event.target.closest('#skill-card, [data-tool-map]')) {
+      document.querySelector('#skill-card [data-up]')?.click();
     }
   }, options);
 
@@ -44,6 +43,6 @@
     observer = new IntersectionObserver(entries => {
       if (entries.some(entry => entry.isIntersecting)) start();
     }, { rootMargin: window.innerHeight + 'px 0px' });
-    observer.observe(phone);
+    observer.observe(map);
   }
 })();

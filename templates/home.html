@@ -39,17 +39,16 @@
 {% include "interlude-life.html" %}
 {% include "trace.html" %}
 
-<!-- SKILLS: CALYXOS PIXEL 8A -->
+<!-- TOOLS: EMBEDDING MAP -->
 <section id="skills" class="skills-section" data-chapter="II" data-chapter-name="Tools">
   <div class="wrap skills-layout">
     <div class="skills-copy">
       <span class="chapter-no" aria-hidden="true"><b>II</b>Tools</span><h2>Every tool I’ve shipped with.</h2>
-      <p>The trace is what I built; this is what I built it with. The phone holds all 58, each linked to where I used it.</p>
+      <p>The trace is what I built; this is what I built it with. Tools sit near tools that do similar work.</p>
       <a class="btn-rule" href="/skills/redis/">Inspect Redis and Lua</a>
     </div>
-    <div class="device-float" data-tilt data-tilt-max="7">
-      {% include "phone.html" %}
-    </div>
+    {% include "tool-map.html" %}
+    <div id="skill-card">{{ panel_html|safe }}</div>
   </div>
 </section>
 

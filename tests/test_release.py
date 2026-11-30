@@ -17,7 +17,7 @@ class PiRelease(unittest.TestCase):
             self.assertIn('Served from my Raspberry Pi.', (public/'index.html').read_text())
             sidecars = sorted(public.rglob('*.gz'))
             self.assertIn(public/'index.html.gz', sidecars)
-            self.assertIn(public/'assets/phone-panels.js.gz', sidecars)
+            self.assertIn(public/'assets/skill-panels.js.gz', sidecars)
             self.assertNotIn(public/'assets/sans.woff2.gz', sidecars)
             for sidecar in sidecars:
                 source = sidecar.with_suffix('')

@@ -180,10 +180,9 @@
    * 1. THREE.JS 3D 61-KEY ANSI MECHANICAL KEYBOARD (#kbd-3d-canvas)
    * ================================================================== */
   // Leave the printed plate visible until its live counterpart has rendered.
-  function nearViewport(canvas, start) {
+  function onMount(canvas, start) {
     if (!canvas) return;
-    const target = canvas.parentElement;
-    function mount() {
+    canvas.addEventListener('hardware:mount', () => {
       let renderer;
       try {
         renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
@@ -191,18 +190,11 @@
         return;
       }
       start(renderer);
-    }
-    if (!window.IntersectionObserver) { mount(); return; }
-    const observer = new IntersectionObserver(entries => {
-      if (!entries.some(entry => entry.isIntersecting)) return;
-      observer.disconnect();
-      mount();
-    }, { rootMargin: '240px' });
-    observer.observe(target);
+    }, { once: true });
   }
 
   const kbdCanvas = document.getElementById('kbd-3d-canvas');
-  nearViewport(kbdCanvas, renderer => {
+  onMount(kbdCanvas, renderer => {
     const section = kbdCanvas.closest('section');
     let contextLost = false;
     kbdCanvas.addEventListener('webglcontextlost', e => {
@@ -755,12 +747,13 @@
     renderer.render(scene, camera);
     section.dataset.kbdReady = '';
     resizeKbd();
-    const observer = new IntersectionObserver(entries => {
+    if (window.IntersectionObserver) new IntersectionObserver(entries => {
       kbdVisible = entries[0].isIntersecting;
       if (kbdVisible && !frame) frame = requestAnimationFrame(loopKbd);
-    });
-    observer.observe(kbdCanvas.parentElement);
+    }).observe(kbdCanvas.parentElement);
+    else kbdVisible = true;
     let frame = 0;
+    if (kbdVisible) frame = requestAnimationFrame(loopKbd);
     function loopKbd() {
       frame = 0;
       if (!kbdVisible) return;
@@ -835,7 +828,7 @@
   const packetBtn = document.querySelector('[data-pi-packet]');
   const camButtons = document.querySelectorAll('[data-pi-cam]');
 
-  nearViewport(piCanvas, renderer => {
+  onMount(piCanvas, renderer => {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
     const scene = new THREE.Scene();
@@ -1116,7 +1109,7 @@
     const inspectables = [soc, rj45, usb3, usb2, rfShield, gpioBase, ram, usbc, ...hdmiPorts];
     const ray = new THREE.Raycaster();
     const ptr = new THREE.Vector2();
-    piCanvas.addEventListener('pointerdown', e => {
+    function inspect(e) {
       const r = piCanvas.getBoundingClientRect();
       ptr.x = ((e.clientX - r.left) / r.width) * 2 - 1;
       ptr.y = -((e.clientY - r.top) / r.height) * 2 + 1;
@@ -1130,7 +1123,9 @@
           window.dispatchEvent(new CustomEvent('atelier:pi-inspect'));
         }
       }
-    });
+    }
+    piCanvas.addEventListener('pointerdown', inspect);
+    piCanvas.addEventListener('hardware:inspect', inspect);
 
     function resizePi() {
       const r = piCanvas.parentElement.getBoundingClientRect();
@@ -1143,10 +1138,11 @@
     }
     window.addEventListener('resize', resizePi);
     resizePi();
+    renderer.render(scene, camera);
 
     const clock = new THREE.Clock();
     let piFrame = null;
-    new IntersectionObserver(entries => {
+    if (window.IntersectionObserver) new IntersectionObserver(entries => {
       if (entries[entries.length - 1].isIntersecting) {
         if (piFrame === null) piFrame = requestAnimationFrame(loopPi);
       } else if (piFrame !== null) {
@@ -1154,6 +1150,7 @@
         piFrame = null;
       }
     }, { threshold: 0.02 }).observe(piCanvas);
+    else piFrame = requestAnimationFrame(loopPi);
 
     function loopPi() {
       piFrame = requestAnimationFrame(loopPi);

@@ -1,0 +1,760 @@
+{
+ "model": "BAAI/bge-small-en-v1.5",
+ "projection": "t-SNE",
+ "tools": {
+  "python": {
+   "x": 44.44,
+   "y": 43.82,
+   "side": "left",
+   "near": [
+    "spacy",
+    "sql",
+    "nlp",
+    "langchain",
+    "automatic-speech-recognition"
+   ],
+   "text_sha": "a31bcf0541512d00f45ebe1f7ba2e29dbd1be386"
+  },
+  "sql": {
+   "x": 59.16,
+   "y": 67.59,
+   "side": "right",
+   "near": [
+    "rds",
+    "postgresql",
+    "python",
+    "mongodb",
+    "langchain"
+   ],
+   "text_sha": "0e8b7b4005628b791ab29a9c2e8fbe03f6cc3000"
+  },
+  "lua": {
+   "x": 61.53,
+   "y": 44.8,
+   "side": "right",
+   "near": [
+    "redis",
+    "python",
+    "lambda",
+    "langchain",
+    "redis-streams"
+   ],
+   "text_sha": "36228faba9c48873ae79615ba2836867917925c5"
+  },
+  "typescript": {
+   "x": 50.31,
+   "y": 9.13,
+   "side": "left",
+   "near": [
+    "node-js",
+    "fastapi",
+    "python",
+    "bedrock",
+    "lambda"
+   ],
+   "text_sha": "7b555bb9b6786a02e8ba699948b367d2a45f068c"
+  },
+  "node-js": {
+   "x": 54.5,
+   "y": 13.0,
+   "side": "right",
+   "near": [
+    "ecs",
+    "bedrock",
+    "asyncio",
+    "typescript",
+    "opentelemetry"
+   ],
+   "text_sha": "2b803055ed6b68d91a593293602751972fe429a9"
+  },
+  "fastapi": {
+   "x": 44.67,
+   "y": 30.02,
+   "side": "left",
+   "near": [
+    "python",
+    "asyncio",
+    "bedrock",
+    "langfuse",
+    "opentelemetry"
+   ],
+   "text_sha": "dd7e63ffb2feb0a88560821263074445c8179e94"
+  },
+  "pydantic": {
+   "x": 43.73,
+   "y": 51.47,
+   "side": "right",
+   "near": [
+    "python",
+    "sql",
+    "asyncio",
+    "fastapi",
+    "langchain"
+   ],
+   "text_sha": "6e079caaa64479ff9b57a975143541840deea2aa"
+  },
+  "asyncio": {
+   "x": 48.53,
+   "y": 34.05,
+   "side": "left",
+   "near": [
+    "python",
+    "node-js",
+    "fastapi",
+    "opentelemetry",
+    "redis-streams"
+   ],
+   "text_sha": "dfe02e6715fa2c280dac9af1912cabc90baf5452"
+  },
+  "bullmq": {
+   "x": 86.0,
+   "y": 45.09,
+   "side": "right",
+   "near": [
+    "opentelemetry",
+    "sqs",
+    "dead-letter-queues",
+    "sql",
+    "ecs"
+   ],
+   "text_sha": "61123c8afb2aedbbc768577d0cb8341e28a901d1"
+  },
+  "server-sent-events": {
+   "x": 55.53,
+   "y": 27.71,
+   "side": "right",
+   "near": [
+    "redis-streams",
+    "lambda",
+    "node-js",
+    "fastapi",
+    "asyncio"
+   ],
+   "text_sha": "53d75dd60010ea1f2075c870f982894b43cfb724"
+  },
+  "postgresql": {
+   "x": 62.43,
+   "y": 75.04,
+   "side": "right",
+   "near": [
+    "sql",
+    "rds",
+    "mongodb",
+    "redis",
+    "etl"
+   ],
+   "text_sha": "68b7b7e1cab0636877577e1006ceab10a9296383"
+  },
+  "mongodb": {
+   "x": 55.17,
+   "y": 77.45,
+   "side": "left",
+   "near": [
+    "sql",
+    "elasticsearch",
+    "rds",
+    "postgresql",
+    "aws"
+   ],
+   "text_sha": "f49466b688a537acfd9654c96190cf94710aa217"
+  },
+  "redis": {
+   "x": 57.46,
+   "y": 52.42,
+   "side": "right",
+   "near": [
+    "rds",
+    "redis-streams",
+    "aws",
+    "lua",
+    "sql"
+   ],
+   "text_sha": "da2f06e85ab07b9618e1e85ebf7d17fe42b44ded"
+  },
+  "redis-streams": {
+   "x": 55.0,
+   "y": 40.67,
+   "side": "right",
+   "near": [
+    "redis",
+    "asyncio",
+    "server-sent-events",
+    "python",
+    "fastapi"
+   ],
+   "text_sha": "1dcbe56deb2d146218a52bb2a33b4552d669610c"
+  },
+  "elasticsearch": {
+   "x": 52.43,
+   "y": 85.98,
+   "side": "right",
+   "near": [
+    "mongodb",
+    "aws",
+    "named-entity-recognition",
+    "openai",
+    "perplexity"
+   ],
+   "text_sha": "cbb81d5804d8fb2b8780d03e8ebfe3ab2cdff43d"
+  },
+  "etl": {
+   "x": 67.24,
+   "y": 80.42,
+   "side": "right",
+   "near": [
+    "sql",
+    "ec2",
+    "postgresql",
+    "python",
+    "ecs"
+   ],
+   "text_sha": "bb39271d9953a65c31ec9098375184f072f3c4bd"
+  },
+  "generative-ai": {
+   "x": 8.54,
+   "y": 46.11,
+   "side": "right",
+   "near": [
+    "openai",
+    "ai-agents",
+    "llms",
+    "bert",
+    "multimodal-models"
+   ],
+   "text_sha": "52abab72be89499fc1a6219ea84a76053efd12b1"
+  },
+  "llms": {
+   "x": 19.32,
+   "y": 31.56,
+   "side": "right",
+   "near": [
+    "llmops",
+    "nlp",
+    "llm-evaluation",
+    "roberta",
+    "bert"
+   ],
+   "text_sha": "61a40d9f11bf27e88d10719ae13ee10c3b5e5993"
+  },
+  "anthropic-claude": {
+   "x": 19.02,
+   "y": 51.26,
+   "side": "right",
+   "near": [
+    "nlp",
+    "ai-agents",
+    "llmops",
+    "generative-ai",
+    "python"
+   ],
+   "text_sha": "cd43c5760eff5b7d1828b6ed34a03a26b9439083"
+  },
+  "google-gemini": {
+   "x": 4.0,
+   "y": 27.89,
+   "side": "right",
+   "near": [
+    "openai",
+    "multimodal-models",
+    "ai-agents",
+    "generative-ai",
+    "transformers"
+   ],
+   "text_sha": "fa4852543564ecf0d2761254990a1746acc4afd0"
+  },
+  "openai": {
+   "x": 6.03,
+   "y": 41.74,
+   "side": "right",
+   "near": [
+    "generative-ai",
+    "python",
+    "nlp",
+    "ai-agents",
+    "bert"
+   ],
+   "text_sha": "02ce4fcf2c7d82813b541312bd022d7cc9a1deea"
+  },
+  "tool-calling": {
+   "x": 71.01,
+   "y": 33.26,
+   "side": "right",
+   "near": [
+    "langfuse",
+    "lambda",
+    "ai-agents",
+    "rag",
+    "openai"
+   ],
+   "text_sha": "f47fb3d4c8f0c98e254c5d4521f39415f866d20f"
+  },
+  "perplexity": {
+   "x": 14.87,
+   "y": 8.6,
+   "side": "right",
+   "near": [
+    "rag",
+    "openai",
+    "sql",
+    "spacy",
+    "nlp"
+   ],
+   "text_sha": "2c06ee690d9aba87ed8b55ae6b02835895be8f47"
+  },
+  "langchain": {
+   "x": 71.78,
+   "y": 52.53,
+   "side": "right",
+   "near": [
+    "langfuse",
+    "sql",
+    "python",
+    "spacy",
+    "nlp"
+   ],
+   "text_sha": "c19b1eaf0ccfb1db95acad51625297760e2724be"
+  },
+  "rag": {
+   "x": 17.71,
+   "y": 12.4,
+   "side": "right",
+   "near": [
+    "perplexity",
+    "llms",
+    "langfuse",
+    "roberta",
+    "bert"
+   ],
+   "text_sha": "6e85bd9506d8042db2f2c0a51567557c578f0c7f"
+  },
+  "ai-agents": {
+   "x": 5.13,
+   "y": 55.01,
+   "side": "right",
+   "near": [
+    "generative-ai",
+    "openai",
+    "transformers",
+    "perplexity",
+    "multimodal-models"
+   ],
+   "text_sha": "884055fec9bf97bf0b2e869f75a4c7ed511b44a4"
+  },
+  "multimodal-models": {
+   "x": 10.16,
+   "y": 35.36,
+   "side": "right",
+   "near": [
+    "generative-ai",
+    "llmops",
+    "openai",
+    "llms",
+    "ai-agents"
+   ],
+   "text_sha": "474b1b825c481e5822cf734888cfce666e74a8db"
+  },
+  "llm-evaluation": {
+   "x": 22.52,
+   "y": 24.26,
+   "side": "right",
+   "near": [
+    "llms",
+    "llmops",
+    "langfuse",
+    "rag",
+    "nlp"
+   ],
+   "text_sha": "85086efd9fb9903467a5a3bcdc1bafd4910f4317"
+  },
+  "assemblyai": {
+   "x": 18.86,
+   "y": 95.06,
+   "side": "left",
+   "near": [
+    "whisperx",
+    "automatic-speech-recognition",
+    "pyannote",
+    "openai",
+    "langfuse"
+   ],
+   "text_sha": "5bc116826b795c6b6feabb315877c8c5319ca514"
+  },
+  "automatic-speech-recognition": {
+   "x": 22.79,
+   "y": 82.18,
+   "side": "right",
+   "near": [
+    "pyannote",
+    "assemblyai",
+    "nlp",
+    "whisperx",
+    "bert"
+   ],
+   "text_sha": "625727601f65d7b0ea58823f1151812a92fc9e4b"
+  },
+  "whisperx": {
+   "x": 17.99,
+   "y": 86.93,
+   "side": "right",
+   "near": [
+    "assemblyai",
+    "automatic-speech-recognition",
+    "pyannote",
+    "bert",
+    "roberta"
+   ],
+   "text_sha": "be5bc3a9819616497b9b375fbe4a3b5eaf821be8"
+  },
+  "pyannote": {
+   "x": 23.11,
+   "y": 91.47,
+   "side": "right",
+   "near": [
+    "automatic-speech-recognition",
+    "whisperx",
+    "assemblyai",
+    "spacy",
+    "nlp"
+   ],
+   "text_sha": "a4e0e4a2a1c2e24cf5c0f23a6a9c15247b257c26"
+  },
+  "speaker-diarization": {
+   "x": 27.66,
+   "y": 96.0,
+   "side": "right",
+   "near": [
+    "automatic-speech-recognition",
+    "pyannote",
+    "assemblyai",
+    "nlp",
+    "whisperx"
+   ],
+   "text_sha": "d8808a470d9afd98fa574b5a13ff5555bf16a66e"
+  },
+  "cuda": {
+   "x": 79.49,
+   "y": 18.08,
+   "side": "right",
+   "near": [
+    "docker",
+    "python",
+    "bullmq",
+    "whisperx",
+    "ecs"
+   ],
+   "text_sha": "174d326f6bc77b60374c599dfd24987112c7fd9e"
+  },
+  "ocr": {
+   "x": 31.31,
+   "y": 54.91,
+   "side": "right",
+   "near": [
+    "pytesseract",
+    "automatic-speech-recognition",
+    "bert",
+    "spacy",
+    "openai"
+   ],
+   "text_sha": "94145f89629bd4fe5fc96c3c83283bb68813f4c7"
+  },
+  "pytesseract": {
+   "x": 34.11,
+   "y": 47.46,
+   "side": "right",
+   "near": [
+    "ocr",
+    "python",
+    "spacy",
+    "pyannote",
+    "bert"
+   ],
+   "text_sha": "b34636b0af7f5c72518704098aed8e1e0eec4804"
+  },
+  "nlp": {
+   "x": 22.98,
+   "y": 63.2,
+   "side": "left",
+   "near": [
+    "bert",
+    "spacy",
+    "automatic-speech-recognition",
+    "python",
+    "llms"
+   ],
+   "text_sha": "67751b2ec9337ffae26acd5cc25f3b72739b9dbd"
+  },
+  "named-entity-recognition": {
+   "x": 31.99,
+   "y": 71.39,
+   "side": "right",
+   "near": [
+    "spacy",
+    "openai",
+    "nlp",
+    "sql",
+    "elasticsearch"
+   ],
+   "text_sha": "3e6c862f54e0b20c0f0a5708b673e9dc026c957e"
+  },
+  "bert": {
+   "x": 18.71,
+   "y": 68.11,
+   "side": "right",
+   "near": [
+    "roberta",
+    "nlp",
+    "automatic-speech-recognition",
+    "spacy",
+    "whisperx"
+   ],
+   "text_sha": "aab640eac6bd4da0ab75eff99e03c833a3e48876"
+  },
+  "roberta": {
+   "x": 16.16,
+   "y": 71.91,
+   "side": "right",
+   "near": [
+    "bert",
+    "spacy",
+    "llms",
+    "nlp",
+    "whisperx"
+   ],
+   "text_sha": "1922d6a7de96755bfd7d75f6ad769c43216445fb"
+  },
+  "spacy": {
+   "x": 28.38,
+   "y": 65.6,
+   "side": "right",
+   "near": [
+    "python",
+    "nlp",
+    "bert",
+    "roberta",
+    "named-entity-recognition"
+   ],
+   "text_sha": "130d0031cc65fe0978f1ab5783d5bb7cef818f0e"
+  },
+  "transformers": {
+   "x": 9.82,
+   "y": 59.4,
+   "side": "right",
+   "near": [
+    "bert",
+    "generative-ai",
+    "ai-agents",
+    "llms",
+    "openai"
+   ],
+   "text_sha": "98beee9db67389bdb9d55cffc2b56cc0b2895976"
+  },
+  "aws": {
+   "x": 64.58,
+   "y": 21.2,
+   "side": "right",
+   "near": [
+    "rds",
+    "ecs",
+    "ec2",
+    "python",
+    "sql"
+   ],
+   "text_sha": "dcbd7ee901c0f8cf1460cad327d7960d4f987e69"
+  },
+  "sqs": {
+   "x": 88.59,
+   "y": 29.65,
+   "side": "right",
+   "near": [
+    "bullmq",
+    "dead-letter-queues",
+    "ecs",
+    "aws",
+    "rds"
+   ],
+   "text_sha": "af87b032b8e9a1d4762b7db4641e3734aa53929b"
+  },
+  "ec2": {
+   "x": 66.7,
+   "y": 12.94,
+   "side": "right",
+   "near": [
+    "ecs",
+    "aws",
+    "lambda",
+    "rds",
+    "node-js"
+   ],
+   "text_sha": "c0198944ef0e38c666140c67524547b1bef691b1"
+  },
+  "ecs": {
+   "x": 68.81,
+   "y": 17.33,
+   "side": "right",
+   "near": [
+    "ec2",
+    "aws",
+    "docker",
+    "opentelemetry",
+    "node-js"
+   ],
+   "text_sha": "7030b7f5c789b5b5ebfc84fa0ce655821e5766c6"
+  },
+  "lambda": {
+   "x": 63.58,
+   "y": 31.51,
+   "side": "left",
+   "near": [
+    "aws",
+    "ecs",
+    "python",
+    "ec2",
+    "asyncio"
+   ],
+   "text_sha": "136fb1fd0582b3ffda9e6dfbc536330dd3d4e828"
+  },
+  "bedrock": {
+   "x": 59.57,
+   "y": 9.14,
+   "side": "right",
+   "near": [
+    "aws",
+    "node-js",
+    "ecs",
+    "opentelemetry",
+    "fastapi"
+   ],
+   "text_sha": "8da200a4e62b7fd7c16941be72832d570dc4a8c8"
+  },
+  "codeartifact": {
+   "x": 76.57,
+   "y": 4.0,
+   "side": "right",
+   "near": [
+    "langchain",
+    "docker",
+    "langfuse",
+    "opentelemetry",
+    "bedrock"
+   ],
+   "text_sha": "7646ac0aadcad184f115032b97d84ed363a25819"
+  },
+  "rds": {
+   "x": 60.34,
+   "y": 61.7,
+   "side": "right",
+   "near": [
+    "sql",
+    "aws",
+    "postgresql",
+    "redis",
+    "mongodb"
+   ],
+   "text_sha": "61bf5f3a9a19f72fef23ca61a5d53b985912ee25"
+  },
+  "s3": {
+   "x": 52.64,
+   "y": 61.77,
+   "side": "right",
+   "near": [
+    "redis",
+    "mongodb",
+    "rds",
+    "sql",
+    "aws"
+   ],
+   "text_sha": "b2495e578ae0d7a0367d7068c38e0c779dd2462d"
+  },
+  "docker": {
+   "x": 74.31,
+   "y": 13.21,
+   "side": "right",
+   "near": [
+    "ecs",
+    "codeartifact",
+    "aws",
+    "python",
+    "openai"
+   ],
+   "text_sha": "e4dc2b63bda44c957644c1954bd65cc402fdee81"
+  },
+  "dead-letter-queues": {
+   "x": 91.39,
+   "y": 37.06,
+   "side": "left",
+   "near": [
+    "bullmq",
+    "sqs",
+    "langfuse",
+    "circuit-breakers",
+    "llms"
+   ],
+   "text_sha": "32dd4d45151b76047de5bd5d63763161eab6c085"
+  },
+  "opentelemetry": {
+   "x": 79.15,
+   "y": 48.89,
+   "side": "right",
+   "near": [
+    "langfuse",
+    "ecs",
+    "bullmq",
+    "langchain",
+    "asyncio"
+   ],
+   "text_sha": "834dbc3bb916bddf01d344417bab1b015f8256a5"
+  },
+  "langfuse": {
+   "x": 74.57,
+   "y": 48.44,
+   "side": "left",
+   "near": [
+    "langchain",
+    "opentelemetry",
+    "whisperx",
+    "assemblyai",
+    "rag"
+   ],
+   "text_sha": "6615c9e9d03440dd1bc8223632dfc48d237d394d"
+  },
+  "llmops": {
+   "x": 22.13,
+   "y": 39.03,
+   "side": "right",
+   "near": [
+    "llms",
+    "llm-evaluation",
+    "python",
+    "multimodal-models",
+    "langfuse"
+   ],
+   "text_sha": "20b7fec88c0da83ad2fdc80b6d50ba26de8724b9"
+  },
+  "ci-cd": {
+   "x": 83.2,
+   "y": 56.17,
+   "side": "right",
+   "near": [
+    "opentelemetry",
+    "bullmq",
+    "ecs",
+    "llmops",
+    "ai-agents"
+   ],
+   "text_sha": "c13ae0cf04430a75fc6993166a00a294492f08bc"
+  },
+  "circuit-breakers": {
+   "x": 96.0,
+   "y": 41.45,
+   "side": "left",
+   "near": [
+    "dead-letter-queues",
+    "sqs",
+    "transformers",
+    "ecs",
+    "bullmq"
+   ],
+   "text_sha": "d3e9a5dc95e56d5854d2412441ac056293ccb457"
+  }
+ }
+}
