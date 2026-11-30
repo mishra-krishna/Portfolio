@@ -119,6 +119,21 @@ def trace(root):
     return walk(root, first, last)
 
 
+def external_links(page):
+    """Off-site links open in a new tab; links to this site stay in the current one."""
+    def tag(m):
+        a = m.group(0)
+        href = re.search(r'\shref="([^"]*)"', a)
+        if not href or not re.match(r'https?://', href.group(1)) or href.group(1).startswith(SITE_URL) or ' target=' in a:
+            return a
+        return a[:-1] + ' target="_blank" rel="noopener">'
+    return re.sub(r'<a\s[^>]*>', tag, page)
+
+
+assert external_links('<a href="https://x.org/">x</a><a href="/w/">w</a><a class="b" href="https://www.krishnamisra.com/r/">r</a><a href="mailto:a@b">m</a>') == \
+    '<a href="https://x.org/" target="_blank" rel="noopener">x</a><a href="/w/">w</a><a class="b" href="https://www.krishnamisra.com/r/">r</a><a href="mailto:a@b">m</a>'
+
+
 def tool_map(groups):
     """Map positions from scripts/embed_tools.py, checked against the tool text they were computed from."""
     data = json.loads((SITE/'tool-map.json').read_text())
@@ -172,7 +187,7 @@ def build(output=ROOT/'dist', feed_url=BLOG_URL+'feed/', pi=False):
                   medal=(SITE/'assets/medal.webp').exists(),
                   tool_count=sum(len(g['entries']) for g in groups))
     def render(template, **context):
-        return env.get_template(template+'.html').render(**common, **context)
+        return external_links(env.get_template(template+'.html').render(**common, **context))
     panels = {}
     def panel(path, title, group=None, entry=None):
         panels[path] = dict(title=title, group=group, entry=entry, html=render('panel', group=group, entry=entry))
