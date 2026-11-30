@@ -8,7 +8,7 @@ visitor ──HTTPS──▶ Cloudflare edge ──tunnel──▶ cloudflared (
 
 `krishnamisra.com` (the apex) only redirects to www. The blog at `blog.krishnamisra.com` is separate and stays as it is.
 
-As of 2026-11-30, www returns Cloudflare 525 and the apex returns 520, because both still point at old records. Step 4 fixes that.
+As of 2026-12-01, www returns Cloudflare 525 and the apex still shows the registrar's parking page, because both point at old records. Step 4 fixes that.
 
 ## 1. Prepare the Pi (once)
 
@@ -35,7 +35,9 @@ server {
     server_name www.krishnamisra.com;
     root /srv/portfolio/current;      # symlink that each deploy switches atomically
     index index.html;
+    absolute_redirect off;            # /resume → /resume/ must not leak :8081 into the Location header
     error_page 404 /404.html;
+    error_page 403 =404 /404.html;    # folders without an index (/work/, /assets/) get the site's 404, not nginx's 403
 
     # build.py --pi ships .gz sidecars next to the text assets
     gzip_static on;
@@ -43,10 +45,28 @@ server {
     gzip_proxied any;
     expires -1;                       # URLs are stable, not fingerprinted, so always revalidate
 
+    # The hash is the one inline script (the theme switch in templates/base.html). Editing that line changes it:
+    # recompute with the snippet under "Verify" below. Inline style="" attributes need 'unsafe-inline' for styles.
+    set $csp "default-src 'self'; script-src 'self' 'sha256-crg9w8oAUVLdFcna0bJP6fmNl9M/kODJy4cBMe+Hlaw='; style-src 'self' 'unsafe-inline'; img-src 'self' blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'";
+    add_header Content-Security-Policy $csp always;
+    add_header X-Content-Type-Options nosniff always;
+    add_header Referrer-Policy strict-origin-when-cross-origin always;
+
     location / { try_files $uri $uri/ =404; }
 
+    # Vendor scripts change only with a deliberate upgrade: let browsers keep them for a week
+    location /assets/vendor/ {
+        expires 7d;
+        add_header Content-Security-Policy $csp always;   # add_header in a location drops the server-level ones
+        add_header X-Content-Type-Options nosniff always;
+    }
+
     # the blog's custom CSS loads these fonts from www
-    location ~* \.woff2$ { add_header Access-Control-Allow-Origin https://blog.krishnamisra.com; }
+    location ~* \.woff2$ {
+        expires 7d;
+        add_header Access-Control-Allow-Origin https://blog.krishnamisra.com;
+        add_header X-Content-Type-Options nosniff always;
+    }
 
     # Markdown copies of the work write-ups, listed in /llms.txt
     location ~ \.md$ { types { } default_type text/markdown; charset utf-8; charset_types text/markdown; }
@@ -78,6 +98,11 @@ Check it locally on the Pi before touching DNS:
 curl -sI -H 'Host: www.krishnamisra.com' http://127.0.0.1:8081/ | head -1            # 200
 curl -sI -H 'Accept-Encoding: gzip' http://127.0.0.1:8081/assets/style.css | grep -i content-encoding   # gzip
 curl -sI http://127.0.0.1:8081/nope | head -1                                        # 404
+curl -sI http://127.0.0.1:8081/resume | grep -i '^location'                          # /resume/ (no :8081)
+curl -sI http://127.0.0.1:8081/work/ | head -1                                       # 404, not 403
+curl -sI http://127.0.0.1:8081/ | grep -i content-security-policy                    # the CSP
+# CSP hash of the inline theme script, after editing templates/base.html and rebuilding:
+python3 -c "import re,hashlib,base64;s=open('dist/index.html').read();print(base64.b64encode(hashlib.sha256(re.search(r'<script>(.*?)</script>',s,re.S).group(1).encode()).digest()).decode())"
 ```
 
 ## 4. Cloudflare Tunnel and DNS
@@ -119,7 +144,7 @@ The SSL/TLS encryption mode doesn't matter for www, because tunnel traffic doesn
 UA='Mozilla/5.0'   # Cloudflare's bot protection may reject curl's default User-Agent
 curl -sI -A "$UA" https://www.krishnamisra.com/ | head -1                                    # 200
 curl -sI -A "$UA" http://www.krishnamisra.com/ | grep -i '^location'                         # https://www.krishnamisra.com/
-curl -sI -A "$UA" https://krishnamisra.com/work/ | grep -i '^location'                       # https://www.krishnamisra.com/work/
+curl -sI -A "$UA" https://krishnamisra.com/resume/ | grep -i '^location'                     # https://www.krishnamisra.com/resume/
 curl -sI -A "$UA" https://www.krishnamisra.com/work/redis-slots.md | grep -i content-type    # text/markdown; charset=utf-8
 curl -sI -A "$UA" https://www.krishnamisra.com/nope | head -1                                # 404
 curl -sI -A "$UA" -H 'Origin: https://blog.krishnamisra.com' https://www.krishnamisra.com/assets/sans.woff2 | grep -i access-control   # the blog origin

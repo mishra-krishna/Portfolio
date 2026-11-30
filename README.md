@@ -4,7 +4,7 @@ A static portfolio, with writing on a separate WriteFreely blog. Python renders 
 
 ## Connected prototype
 
-Open [the desktop and mobile review](prototype.html) from this workspace. Select the viewport and follow the links inside the frame. The offline review uses ordinary file navigation. The local HTTP preview also enables in-place phone transitions and browser history. To refresh the review after a change, run `python3 scripts/prototype.py`.
+Open [the desktop and mobile review](prototype.html) from this workspace. Select the viewport and follow the links inside the frame. The offline review uses ordinary file navigation. To refresh the review after a change, run `python3 scripts/prototype.py`.
 
 ## Local preview
 
@@ -34,7 +34,9 @@ location ~* \.woff2$ { add_header Access-Control-Allow-Origin https://blog.krish
 python3 -m unittest discover -s tests
 ```
 
-The publishing check builds from a sample RSS feed, checks post order, plain-text summaries and that only blog links are kept, builds again with the feed unreachable, and checks every internal HTML link and fragment. The release test checks activation, preservation of the prior build and read access under a restrictive umask. With jsdom 21 available on the Node module path, run `node tests/phone.cjs` after building to check all search results, rapid navigation and focus restoration, `node tests/trace.cjs` to check the work-trace figures, and `node tests/life.cjs` to check the Game of Life interlude.
+The publishing check builds from a sample RSS feed, checks post order, plain-text summaries and that only blog links are kept, builds again with the feed unreachable, and checks every internal HTML link and fragment. The release test checks activation, preservation of the prior build and read access under a restrictive umask. With jsdom 21 available on the Node module path, run these after building: `node tests/trace.cjs` (work-trace figures), `node tests/life.cjs` (Game of Life interlude), `node tests/tool-map.cjs` (tool map), `node tests/hardware.cjs` (keyboard and Pi loaders) and `node tests/audit-proof.cjs` (audit reconstruction).
+
+`site/tool-map.json` holds embedding positions for every tool in `site/skills.json`. Changing a tool's name or meaning makes the build stop until you rerun `scripts/embed_tools.py`, which needs its own venv (`pip install fastembed openTSNE contourpy`; see the script's header).
 
 The homepage work story lives in `site/trace.yaml`: each span has `YYYY-MM` dates, and a child must fall inside its parent or the build stops.
 
