@@ -24,13 +24,15 @@
 
 .map-bar { display:flex; align-items:center; gap:1rem; min-height:2rem; margin-bottom:.6rem; font:400 .8rem var(--sans); color:var(--dim); }
 .map-views { display:inline-flex; border:1px solid var(--line-strong); border-radius:999px; padding:2px; }
-.map-views button,.map-replay { font:inherit; color:var(--dim); background:none; border:0; border-radius:999px; padding:.3rem .8rem; cursor:pointer; min-height:32px; }
+.map-views button { font:inherit; color:var(--dim); background:none; border:0; border-radius:999px; padding:.3rem .8rem; cursor:pointer; min-height:32px; }
 .map-views button[aria-pressed="true"] { background:var(--ink); color:var(--bg); }
-.map-views button:hover:not([aria-pressed="true"]),.map-replay:hover { color:var(--ink); }
+.map-views button:hover:not([aria-pressed="true"]) { color:var(--ink); }
 .map-views button:focus-visible,.map-replay:focus-visible { outline:2px solid var(--orange); outline-offset:2px; }
 .map-readout { margin:0 0 0 auto; font:400 .72rem var(--mono); letter-spacing:.02em; white-space:nowrap; }
 .map-readout b { font-weight:400; color:var(--ink); font-variant-numeric:tabular-nums; }
-.map-replay { padding-inline:.4rem; }
+/* same as .trace-replay on the work timeline */
+.map-replay { min-height:44px; padding:0; font:.75rem var(--mono); color:var(--ink); background:none; border:0; cursor:pointer; text-decoration:underline; text-decoration-color:var(--line-strong); text-underline-offset:.3em; }
+.map-replay:hover { text-decoration-color:currentColor; }
 
 .map-field {
   position:relative;

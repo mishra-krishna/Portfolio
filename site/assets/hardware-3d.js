@@ -359,67 +359,6 @@
       porcelain: { caseCol: 0x111329, alphaBg: '#dad8f0', alphaFg: '#121530', modBg: '#272252', modFg: '#e3e0ff', accBg: '#5c34c4', accFg: '#ffffff', oledAccent: '#9969ff', oledShort: 'PORCELAIN', rippleHex: 0x5c34c4 },
     };
 
-    const cutawayButton = document.querySelector('[data-kbd-cutaway]');
-    let cutawayActive = false;
-    let cutaway = null;
-    const savedCamera = new THREE.Vector3();
-    const savedTarget = new THREE.Vector3();
-    if (cutawayButton) {
-      cutawayButton.addEventListener('click', async () => {
-        if (cutawayButton.disabled) return;
-        if (!cutaway) {
-          cutawayButton.disabled = true;
-          cutawayButton.setAttribute('aria-busy', 'true');
-          try {
-            const loaded = await new THREE.GLTFLoader().loadAsync('/assets/switch-assembly.glb');
-            cutaway = loaded.scene;
-            const socket = cutaway.getObjectByName('socket');
-            const mechanism = cutaway.getObjectByName('switch');
-            if (!socket || !mechanism) throw new Error('Incomplete switch assembly');
-            mechanism.position.y += .42;
-            const top = new THREE.Box3().setFromObject(mechanism).max.y;
-            const cap = new THREE.Mesh(
-              new THREE.RoundedBoxGeometry(1.12, .43, 1.12, 3, .08),
-              new THREE.MeshStandardMaterial({ color: 0x39c5bb, roughness: .48 })
-            );
-            cap.position.y = top + .54;
-            cutaway.add(cap);
-            scene.add(cutaway);
-          } catch {
-            cutaway = null;
-            if (statusEl) statusEl.textContent = 'Switch study could not load. Select Inspect switch to retry.';
-            return;
-          } finally {
-            cutawayButton.disabled = false;
-            cutawayButton.removeAttribute('aria-busy');
-          }
-        }
-        cutawayActive = !cutawayActive;
-        kbGroup.visible = !cutawayActive;
-        cutaway.visible = cutawayActive;
-        if (cutawayActive) {
-          savedCamera.copy(camera.position);
-          savedTarget.copy(controls?.target || scene.position);
-          const box = new THREE.Box3().setFromObject(cutaway);
-          const target = box.getCenter(new THREE.Vector3());
-          const radius = box.getSize(new THREE.Vector3()).length() / 2;
-          const distance = radius * 1.15 / Math.sin(camera.fov * Math.PI / 360) / Math.min(camera.aspect, 1);
-          camera.position.copy(target).addScaledVector(new THREE.Vector3(1,.35,1.7).normalize(), distance);
-          controls?.target.copy(target);
-          camera.lookAt(target);
-        } else {
-          camera.position.copy(savedCamera);
-          controls?.target.copy(savedTarget);
-          camera.lookAt(savedTarget);
-          resizeKbd();
-        }
-        controls?.update();
-        cutawayButton.setAttribute('aria-pressed', String(cutawayActive));
-        cutawayButton.textContent = cutawayActive ? 'Return to keyboard' : 'Inspect switch';
-        if (statusEl) statusEl.textContent = cutawayActive ? 'Keycap, switch and hot-swap socket' : SWITCH_SPECS[activeBoardTheme].label;
-      });
-    }
-
     const keyMeshes = [];
     const codeToKey = new Map();
     const gap = 0.08;
@@ -681,7 +620,6 @@
     const pointer = new THREE.Vector2();
     let clickedMesh = null;
     kbdCanvas.addEventListener('pointerdown', e => {
-      if (cutawayActive) return;
       kbdCanvas.focus({ preventScroll: true });
       const r = kbdCanvas.getBoundingClientRect();
       pointer.x = ((e.clientX - r.left) / r.width) * 2 - 1;
@@ -704,7 +642,7 @@
     });
     let kbdVisible = false;
     document.addEventListener('keydown', e => {
-      if (!kbdVisible || cutawayActive || e.target !== kbdCanvas || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+      if (!kbdVisible || e.target !== kbdCanvas || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
       if (e.code === 'Space' && (!kbdVisible || e.target.closest('button, a, dialog'))) return;
       if (e.code === 'Space' && kbdVisible) e.preventDefault();
       const mesh = codeToKey.get(e.code);
@@ -720,25 +658,23 @@
       const h = kbdCanvas.clientHeight || Math.max(260, Math.min(500, w * .52));
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
-      if (!cutawayActive) {
-        // Fit the board's eight box corners, as seen from the current angle, inside the frustum with a 10% margin.
-        const box = new THREE.Box3().setFromObject(kbGroup);
-        const target = box.getCenter(new THREE.Vector3());
-        const direction = camera.position.clone().sub(controls?.target || scene.position).normalize();
-        const right = new THREE.Vector3().crossVectors(direction, camera.up).negate().normalize();
-        const up = new THREE.Vector3().crossVectors(right, direction).negate();
-        const tanV = Math.tan(camera.fov * Math.PI / 360) * 0.9;
-        const tanH = tanV * camera.aspect;
-        let distance = 0;
-        for (let i = 0; i < 8; i++) {
-          const p = new THREE.Vector3(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).sub(target);
-          const depth = p.dot(direction);
-          distance = Math.max(distance, Math.abs(p.dot(right)) / tanH + depth, Math.abs(p.dot(up)) / tanV + depth);
-        }
-        controls?.target.copy(target);
-        camera.position.copy(target).addScaledVector(direction, distance);
-        camera.lookAt(target);
+      // Fit the board's eight box corners, as seen from the current angle, inside the frustum with a 10% margin.
+      const box = new THREE.Box3().setFromObject(kbGroup);
+      const target = box.getCenter(new THREE.Vector3());
+      const direction = camera.position.clone().sub(controls?.target || scene.position).normalize();
+      const right = new THREE.Vector3().crossVectors(direction, camera.up).negate().normalize();
+      const up = new THREE.Vector3().crossVectors(right, direction).negate();
+      const tanV = Math.tan(camera.fov * Math.PI / 360) * 0.9;
+      const tanH = tanV * camera.aspect;
+      let distance = 0;
+      for (let i = 0; i < 8; i++) {
+        const p = new THREE.Vector3(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).sub(target);
+        const depth = p.dot(direction);
+        distance = Math.max(distance, Math.abs(p.dot(right)) / tanH + depth, Math.abs(p.dot(up)) / tanV + depth);
       }
+      controls?.target.copy(target);
+      camera.position.copy(target).addScaledVector(direction, distance);
+      camera.lookAt(target);
       camera.updateProjectionMatrix();
     }
     window.addEventListener('resize', resizeKbd);

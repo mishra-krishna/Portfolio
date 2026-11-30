@@ -460,7 +460,7 @@
   }
 
   // The trace reads on scroll. Entries rise in once as they arrive; the axis marker sits on the month you're reading;
-  // ▶ Replay sweeps the whole axis in eight seconds, lighting each moment as it passes. Any visitor input stops it.
+  // ↻ Replay sweeps the whole axis in eight seconds, lighting each moment as it passes. Any visitor input stops it.
   function initTrace() {
     const trace = document.querySelector('.trace');
     if (!trace || !('IntersectionObserver' in window)) return;

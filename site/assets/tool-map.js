@@ -150,6 +150,19 @@
     }
   }
 
+  // Touch: a tap that misses every dot opens the nearest one within a fingertip, so the dots can stay 8px.
+  field.addEventListener('click', event => {
+    if (event.pointerType === 'mouse' || event.target.closest('.map-dot')) return;
+    const box = field.getBoundingClientRect();
+    let nearest = null, best = 22;
+    for (const dot of dots.values()) {
+      const [x, y] = at(dot);
+      const d = Math.hypot(box.left + x / 100 * box.width - event.clientX, box.top + y / 100 * box.height - event.clientY);
+      if (d < best) { best = d; nearest = dot; }
+    }
+    nearest?.click();
+  });
+
   // A soft light follows the pointer; labels within reach brighten.
   if (!reducedMotion && window.matchMedia?.('(hover: hover)').matches) {
     let lens = 0;

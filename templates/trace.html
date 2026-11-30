@@ -33,7 +33,7 @@
     </header>
     <div class="trace" role="group" aria-label="Career trace, {{ trace.start }} to {{ trace.end }}">
       <div class="trace-axis" data-reveal>
-        <p class="trace-axis-label"><span class="trace-run">{{ trace.name }}</span><button type="button" class="trace-replay" data-trace-replay hidden>▶ Replay</button><span class="trace-pos" data-trace-pos aria-hidden="true"></span></p>
+        <p class="trace-axis-label"><span class="trace-run">{{ trace.name }}</span><button type="button" class="trace-replay" data-trace-replay hidden>↻ Replay</button><span class="trace-pos" data-trace-pos aria-hidden="true"></span></p>
         <div class="trace-track" aria-hidden="true">
           <b class="trace-year">{{ trace.first }}</b>{% for year, at in trace.ticks %}<b class="trace-year" style="--start:{{ at }}">{{ year }}</b>{% endfor %}<b class="trace-year is-now">now</b>
           {% for s in trace.children if s.get('at') %}
