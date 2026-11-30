@@ -135,7 +135,7 @@
   const topBtn = document.querySelector('[data-scroll-top]');
   if (topBtn) {
     topBtn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     });
   }
 

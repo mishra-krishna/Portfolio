@@ -1107,9 +1107,10 @@
         }
       }
 
-      pwrLight.intensity = 0.9 + Math.sin(t * 3.0) * 0.3;
+      // Reduced motion: LEDs hold steady instead of pulsing and blinking
+      pwrLight.intensity = prefersReducedMotion ? 0.9 : 0.9 + Math.sin(t * 3.0) * 0.3;
       const bursting = performance.now() < actBurstUntil;
-      const blink = Math.sin(t * (bursting ? 42 : (surge ? 26 : 11))) * Math.cos(t * (bursting ? 17 : 4.7)) > (bursting ? -0.1 : 0.15);
+      const blink = prefersReducedMotion || Math.sin(t * (bursting ? 42 : (surge ? 26 : 11))) * Math.cos(t * (bursting ? 17 : 4.7)) > (bursting ? -0.1 : 0.15);
       actLight.intensity = blink ? (bursting ? 3.8 : (surge ? 3.2 : 1.8)) : 0.1;
       actMat.color.setHex(blink ? 0x4cd964 : 0x163d1e);
       if (controls) controls.update();
