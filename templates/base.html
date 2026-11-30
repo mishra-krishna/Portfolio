@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="Krishna Misra">
 <meta property="og:title" content="{{ page_title }}">
 <meta property="og:description" content="{{ page_description }}">
-<meta property="og:url" content="{{ site_url }}{{ route }}">
+{% if route != '/404.html' %}<meta property="og:url" content="{{ site_url }}{{ route }}">{% endif %}
 <meta property="og:image" content="{{ site_url }}/assets/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Krishna Misra. I build LLM systems that fail loudly instead of passing quietly.">

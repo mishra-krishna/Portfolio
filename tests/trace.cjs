@@ -30,7 +30,7 @@ const resolve = window.__resolveQuote;
 const src = 'There’s no guarantee you’ll get a refund, and our fee is 39.9% of what you recover.';
 const cases = [
   ['There’s no guarantee you’ll get a refund', true, 'exact'],
-  ["**there's no guarantee** you'll get a refund.", true, 'normalised'],
+  ["**there's no guarantee** you'll get a refund.", true, 'normalized'],
   ['there’s a guarantee you’ll get a refund', false, /Negation/],
   ['our fee is 9.39% of what you recover', false, /figure/],
   ['you might get a refund of your money', false, /below 85|Rejected/],

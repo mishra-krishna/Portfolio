@@ -169,13 +169,14 @@ def build(output=ROOT/'dist', feed_url=BLOG_URL+'feed/', pi=False):
     icons = {path.stem for path in (SITE/'assets/icons').glob('*.svg')}
     common = dict(groups=groups, tool_map=tool_map(groups), work=work, stories=stories, posts=posts, blog_url=BLOG_URL, pi=pi, icons=icons, site_url=SITE_URL,
                   trace=trace(yaml.safe_load((SITE/'trace.yaml').read_text())),
-                  medal=(SITE/'assets/medal.webp').exists())
+                  medal=(SITE/'assets/medal.webp').exists(),
+                  tool_count=sum(len(g['entries']) for g in groups))
     def render(template, **context):
         return env.get_template(template+'.html').render(**common, **context)
     panels = {}
     def panel(path, title, group=None, entry=None):
         panels[path] = dict(title=title, group=group, entry=entry, html=render('panel', group=group, entry=entry))
-    panel('/skills/', 'Skills')
+    panel('/skills/', 'Tools')
     for group in groups:
         panel('/skills/folders/'+group['slug']+'/', group['name']+' tools', group)
         for entry in group['entries']:
@@ -198,7 +199,7 @@ def build(output=ROOT/'dist', feed_url=BLOG_URL+'feed/', pi=False):
         screens = {path: {'title': data['title'], 'html': data['html']} for path, data in panels.items()}
         (stage/'assets/skill-panels.js').write_text('window.skillPanels = '+json.dumps(screens, ensure_ascii=False, separators=(',', ':'))+';\n')
         (stage/'assets/tool-map-run.js').write_text('window.toolMapRun = '+json.dumps(common['tool_map']['run'], separators=(',', ':'))+';\n')
-        page('/', 'home', 'Krishna Misra — Founding AI Engineer', panel_html=panels['/skills/']['html'])
+        page('/', 'home', 'Krishna Misra · Founding AI Engineer', panel_html=panels['/skills/']['html'])
         for route, data in panels.items():
             page(route, 'skills', data['title'], panel_html=data['html'], group=data['group'], entry=data['entry'])
         for item in work:

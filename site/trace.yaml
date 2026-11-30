@@ -117,7 +117,7 @@ children:
         figure: quote-resolver
         figure_label: "Try the quote matcher"
         body: |
-          Quotes the model cited kept failing to match the source after markdown, punctuation and smart quotes. I rebuilt the normalisation. Checked on real traces, evidence recovery went from **0/9 to 9/9 rules**.
+          Quotes the model cited kept failing to match the source after markdown, punctuation and smart quotes. I rebuilt the normalization. Checked on real traces, evidence recovery went from **0/9 to 9/9 rules**.
       - id: scoring
         name: scorer.penalty_model
         headline: "The model doesn’t set its own penalty"
@@ -161,7 +161,7 @@ children:
         readout: "384 + 109 = 493"
         note: "updates; none lost, none doubled"
         body: |
-          Syncing scores from MongoDB to Postgres, a dry run planned **493** updates. The live run stopped after 384. It resumed from its checkpoint and applied 109 more: exactly 493, nothing lost and nothing written twice.
+          Syncing scores from MongoDB to PostgreSQL, a dry run planned **493** updates. The live run stopped after 384. It resumed from its checkpoint and applied 109 more: exactly 493, nothing lost and nothing written twice.
 
   - id: handoff
     name: team.laid_off

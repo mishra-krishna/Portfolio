@@ -125,7 +125,7 @@
         "slug": "mongodb",
         "meaning": "A document database that stores nested records and indexes their fields.",
         "use": "I stored transcripts and audit results by recording ID, so processing the same recording again updated its existing record.",
-        "origin": "The database grew out of an open-source cloud platform that the company then called 10gen began building in 2007.",
+        "origin": "The database grew out of an open-source cloud platform that 10gen, as the company was then called, began building in 2007.",
         "source": "https://www.mongodb.com/company/newsroom/press-releases/10gen-announces-solutions-name-change-mongodb-inc",
         "project": "call-platform",
         "year": 2007
@@ -348,7 +348,7 @@
         "name": "Speaker diarization",
         "slug": "speaker-diarization",
         "meaning": "The task of identifying which speaker is talking at each point in a recording.",
-        "use": "Labelled turns let the call checker attribute a disclosure to the agent or the customer.",
+        "use": "Labeled turns let the call checker attribute a disclosure to the agent or the customer.",
         "origin": "NIST’s 2003 Rich Transcription evaluation included a “Who Spoke When” task on news and telephone conversations.",
         "source": "https://www.nist.gov/itl/iad/mltg/rich-transcription-evaluation",
         "project": "call-platform",

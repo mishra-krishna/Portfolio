@@ -1,13 +1,13 @@
 {% extends "base.html" %}
-{% block description %}{% if entry %}{{ entry.name }}. {{ entry.use }}{% elif group %}{{ group.name }} tools I’ve shipped with, each with where I used it: {{ group.entries|map(attribute='name')|join(', ') }}.{% else %}Browse all 58 tools behind AuditSail and my earlier builds, each with where I used it.{% endif %}{% endblock %}
+{% block description %}{% if entry %}{{ entry.name }}. {{ entry.use }}{% elif group %}{% set names = group.entries|map(attribute='name')|reject('equalto', group.name)|list %}{{ group.name }} tools I’ve shipped with: {{ names[:4]|join(', ') }}{% if names|length > 4 %} and {{ names|length - 4 }} more{% endif %}. Each with where I used it.{% else %}Browse all {{ tool_count }} tools behind AuditSail and my earlier builds, each with where I used it.{% endif %}{% endblock %}
 {% block main %}
 <section class="skills-section standalone">
   <div class="wrap skills-layout">
     <div class="skills-copy">
       <a class="back" href="/#skills">← Portfolio</a>
-      <span class="eyebrow">{% if group %}Every tool I’ve shipped with{% else %}All 58, with where I used each one{% endif %}</span>
+      <span class="eyebrow">{% if group %}Every tool I’ve shipped with{% else %}All {{ tool_count }}, with where I used each one{% endif %}</span>
       <h1 data-skill-heading data-index="Every tool I’ve shipped with.">{{ title if group else 'Every tool I’ve shipped with.' }}</h1>
-      <p>Browse all 58 tools behind AuditSail and my earlier builds. Each entry says where I used it and links a primary source for how the technology began.</p>
+      <p>Browse all {{ tool_count }} tools behind AuditSail and my earlier builds. Each entry says where I used it and links a primary source for how the technology began.</p>
       <div class="skill-chips">
         <a href="/skills/python/">Python</a>
         <a href="/skills/lua/">Lua</a>

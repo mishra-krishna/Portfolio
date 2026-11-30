@@ -504,7 +504,7 @@
   }
   initTrace();
 
-  // Quote resolver: exact → normalised → fuzzy (≥85) with negation, number and coverage guards.
+  // Quote resolver: exact → normalized → fuzzy (≥85) with negation, number and coverage guards.
   const QR = (() => {
     const NEG = new Set(['no', 'not', 'never', 'none', 'nothing', 'without', 'cannot', 'nor']);
     const norm = s => s.normalize('NFKC').toLowerCase()
@@ -534,7 +534,7 @@
       const q = words(quote), s = words(source);
       if (` ${s.join(' ')} `.includes(` ${q.join(' ')} `)) {
         steps.push('Normalised match: found once markdown, quote marks and punctuation are ignored. Kept.');
-        return { ok: true, tier: 'normalised', words: q, steps };
+        return { ok: true, tier: 'normalized', words: q, steps };
       }
       steps.push('Normalised match: not found.');
       let best = { score: -1 };
