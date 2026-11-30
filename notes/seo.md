@@ -1,12 +1,12 @@
 # SEO pass, 2026-11-30
 
-Status: implemented locally. Live delivery is **blocked** until the domain fix in the README ("Domain and search setup") is applied. `notes/` isn't published.
+Status: implemented locally. Live delivery is **blocked** until the domain fix in DEPLOY.md (step 4) is applied. `notes/` isn't published.
 
 ## Findings (evidence: curl, 2026-11-30)
 
 | # | Finding | Severity | State |
 |---|---------|----------|-------|
-| 1 | `https://www.krishnamisra.com` (`SITE_URL`, every canonical and the sitemap) returns Cloudflare 525. Apex and `http://www` serve the registrar parking page: a JS redirect to `/lander`, with its own robots.txt (`LLM-Policy: /llms.txt`) and sitemap (`/lander`). | Critical | Runbook in README. You apply it. |
+| 1 | `https://www.krishnamisra.com` (`SITE_URL`, every canonical and the sitemap) returns Cloudflare 525. Apex and `http://www` serve the registrar parking page: a JS redirect to `/lander`, with its own robots.txt (`LLM-Policy: /llms.txt`) and sitemap (`/lander`). | Critical | Runbook in DEPLOY.md. You apply it. |
 | 2 | 65 of 72 sitemap URLs are `/skills/` pages, all with the same H1 and the homepage description. The "Generative AI" entry and its folder also had the same `<title>`. | Important | Fixed. Each page now has its own description and H1; folder pages are titled "… tools"; the phone keeps the H1 in sync. |
 | 3 | No structured data. The name is spelled "Misra" while the handles say `mishra-krishna`. | Important | Fixed: a Person JSON-LD on home with `sameAs` for GitHub, LinkedIn, Mastodon and the blog. |
 | 4 | The résumé used the default description. | Minor | Fixed. |
@@ -27,7 +27,7 @@ Favicon: `mark.svg` is square and Google accepts SVG favicons. No change.
 
 ## Coverage screen (27 skills)
 
-Done: seo (router), seo-technical, seo-sitemap, seo-schema, seo-page, seo-content (descriptions only, no copy rewrites), seo-architecture (65 skill pages linked from the phone index), seo-research (query families above, no SERP data), optimise-seo (local implementation), seo-action-plan (this note and the README runbook).
+Done: seo (router), seo-technical, seo-sitemap, seo-schema, seo-page, seo-content (descriptions only, no copy rewrites), seo-architecture (65 skill pages linked from the phone index), seo-research (query families above, no SERP data), optimise-seo (local implementation), seo-action-plan (this note and the DEPLOY.md runbook).
 
 Blocked until live, and until Search Console exists: seo-performance, ai-visibility-monitor, ai-search-research (no engine observations), seo-aeo and seo-geo formal audits (need a Research Pack), seo-authority (no backlink data).
 
@@ -35,5 +35,5 @@ Not applicable: seo-commerce, seo-local (no storefront), seo-video, seo-news-dis
 
 ## Next
 
-1. Apply the README runbook, then run its curl checks and record the results here.
+1. Apply the DEPLOY.md runbook, then run its step 5 curl checks and record the results here.
 2. Submit the sitemap in Search Console. After about four weeks, record a baseline for name-query impressions and clicks.
