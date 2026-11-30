@@ -8,6 +8,10 @@
   rail.setAttribute('aria-label', 'Chapters');
   rail.innerHTML = chapters.map(c => `<a href="#${c.id}" data-for="${c.id}"><b>${c.dataset.chapter}</b><span>${c.dataset.chapterName}</span></a>`).join('');
   document.body.appendChild(rail);
+  // Small screens get no rail, so a single "next chapter" pointer stands in for it.
+  const next = document.createElement('a');
+  next.className = 'chapter-next';
+  document.body.appendChild(next);
   let active;
   const setActive = id => {
     if (id === active) return;
@@ -15,10 +19,15 @@
     rail.querySelectorAll('a').forEach(a => a.toggleAttribute('aria-current', a.dataset.for === id));
     nav.forEach(a => { if (a.hash === '#' + id) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
     rail.classList.toggle('is-visible', !!id);
+    const n = chapters.find(c => c.getBoundingClientRect().top > innerHeight / 2);
+    if (!n) next.removeAttribute('href');
+    else { next.href = '#' + n.id; next.innerHTML = `<span>Next section</span><b>${n.dataset.chapter}</b> ${n.dataset.chapterName} <i aria-hidden="true">↓</i>`; }
+    next.classList.toggle('is-visible', !!n);
   };
   // A zero-height band at mid-screen: whichever chapter overlaps it is current.
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); else if (e.target.id === active) setActive(null); });
   }, { rootMargin: '-50% 0px -50% 0px' });
   chapters.forEach(c => io.observe(c));
+  setActive(null);
 })();
