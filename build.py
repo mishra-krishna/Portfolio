@@ -52,10 +52,14 @@ def feed(url):
         link = item.findtext('link', '').strip()
         if not link.startswith(BLOG_URL):  # the feed is fetched over the network; only link to the blog itself
             continue
+        try:
+            published = parsedate_to_datetime(item.findtext('pubDate', '')).date()
+        except ValueError:  # a post with a missing or broken date is dropped, not the release
+            continue
         text = ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', item.findtext('description', ''))).split())
         summary = text if len(text) <= 200 else text[:200].rsplit(' ', 1)[0]+'…'
         posts.append(dict(title=item.findtext('title', '').strip() or summary, link=link, summary=summary,
-                          date=parsedate_to_datetime(item.findtext('pubDate')).date()))
+                          date=published))
     return sorted(posts, key=lambda post: post['date'], reverse=True)
 
 

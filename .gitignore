@@ -3,3 +3,4 @@ __pycache__/
 .DS_Store
 /AUDITSAIL_CONTRIBUTIONS_CONTEXT.md
 /preview/
+/.claude/

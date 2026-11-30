@@ -42,6 +42,17 @@ class Portfolio(unittest.TestCase):
         with self.assertRaises(ValueError):
             card_lines(dict(item, title='Something else'))
 
+    def test_feed_skips_posts_with_bad_dates(self):
+        from build import feed
+        with TemporaryDirectory() as tmp:
+            blog = 'https://blog.krishnamisra.com/'
+            path = Path(tmp)/'feed.xml'
+            url = rss(path, [('Good', blog+'good', '<p>ok</p>', 1)])
+            path.write_text(path.read_text().replace('</channel>',
+                f'<item><title>Undated</title><link>{blog}undated</link></item>'
+                f'<item><title>Broken</title><link>{blog}broken</link><pubDate>soon</pubDate></item></channel>'))
+            self.assertEqual([post['title'] for post in feed(url)], ['Good'])
+
     def test_public_journeys_and_publication(self):
         from build import build
         with TemporaryDirectory() as tmp:
