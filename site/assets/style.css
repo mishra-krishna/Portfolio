@@ -339,6 +339,10 @@ h1 em, h2 em, h3 em { font-family:var(--serif); font-style:italic; font-weight:4
   .trace-year { font-size:0; padding:0; }
   .trace-moment,.trace-job-head { grid-template-areas:"time" "head" "num" "body" "more"; }
   .trace-time { flex-direction:row; flex-wrap:wrap; gap:0 .7rem; margin-bottom:.5rem; }
+  /* Every job head reads the same: company and role, then dates on their own line. */
+  .trace-short > .trace-time { gap:0 .7rem; }
+  .trace-short > .trace-time > *::before { content:none; }
+  .trace-company ~ .trace-when { flex-basis:100%; }
   .trace-moment > .trace-readout,.trace-job-head > .trace-readout { margin:0 0 .8rem; }
   .trace-prologue { grid-template-columns:minmax(0,1fr); }
   .trace-short + .trace-short { margin-top:2rem; padding:2rem 0 0; border-left:0; border-top:1px solid var(--line); }

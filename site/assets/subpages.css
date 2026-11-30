@@ -77,6 +77,7 @@
   --proof-rule: var(--line-strong);
   color: var(--proof-ink);
   background: var(--surface);
+  border: 1px solid var(--line-strong);
   padding: clamp(1rem, 4vw, 3rem);
   margin: 0;
   min-width: 0;
@@ -479,9 +480,10 @@
 
 /* Subpages speak in the homepage's voice: serif titles, plain labels, ink instead of blue. */
 .article-head h1 { font-family:var(--serif); font-weight:400; letter-spacing:-.045em; font-size:clamp(2.8rem,6vw,5.6rem); line-height:.98; }
-.article-head > .eyebrow,.back { color:var(--dim); font-family:var(--sans); font-size:.875rem; letter-spacing:0; text-transform:none; }
+.article-head > .eyebrow,.back,.back + .eyebrow { color:var(--dim); font-family:var(--sans); font-size:.875rem; letter-spacing:0; text-transform:none; }
 .back:hover { color:var(--ink); }
-.back { display:inline-block; padding-block:.8rem; margin-block:-.8rem; }
+.back { display:block; width:fit-content; padding-block:.8rem; margin-block:-.8rem; }
+.skills-copy > .back + .eyebrow { display:block; margin:1.75rem 0 .85rem; }
 .cv-meta { color:var(--dim); }
 /* Work pages read down one column: summary, figure and prose share a left edge. */
 .article.has-card :is(.article-head,.diagram,.audit-proof,.prose) { max-width:44rem; margin-inline:auto; }

@@ -47,6 +47,9 @@
 @media (max-width:700px) {
   .tc-title { font-size:10vw; }
 }
+@media (max-width:590px) {
+  .tc { --gutter:4vw; } /* match .wrap at 92% */
+}
 
 @media (prefers-reduced-motion:no-preference) {
   .tc-line,.tc-meta { animation:tc-cut 1ms steps(1,end) both; animation-delay:calc(120ms + var(--i,0) * 60ms); }
