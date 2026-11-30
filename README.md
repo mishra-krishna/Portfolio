@@ -38,6 +38,8 @@ The publishing check builds from a sample RSS feed, checks post order, plain-tex
 
 `site/tool-map.json` holds embedding positions for every tool in `site/skills.json`. Changing a tool's name or meaning makes the build stop until you rerun `scripts/embed_tools.py`, which needs its own venv (`pip install fastembed openTSNE contourpy`; see the script's header).
 
+The downloadable résumé is built by `python3 scripts/resume_pdf.py` (ReportLab) into `site/assets/krishna-misra-resume.pdf`. It is the long-form version of `/resume/`: when a title, date or count changes on the site, change it there too and rerun.
+
 The homepage work story lives in `site/trace.yaml`: each span has `YYYY-MM` dates, and a child must fall inside its parent or the build stops.
 
 ## Deploy
