@@ -346,7 +346,7 @@
     knobGroup.add(knobMarker);
 
     const ROWS = [
-      [['Escape',1,'acc','ESC','ぬ'],['Digit1',1,'','1','ぬ'],['Digit2',1,'','2','ふ'],['Digit3',1,'','3','あ'],['Digit4',1,'','4','う'],['Digit5',1,'','5','え'],['Digit6',1,'','6','お'],['Digit7',1,'','7','や'],['Digit8',1,'','8','ゆ'],['Digit9',1,'','9','よ'],['Digit0',1,'','0','わ'],['Minus',1,'','-','ほ'],['Equal',1,'','=','へ'],['Backspace',2,'mod','BKSP','⌫']],
+      [['Escape',1,'acc','ESC','⎋'],['Digit1',1,'','1','ぬ'],['Digit2',1,'','2','ふ'],['Digit3',1,'','3','あ'],['Digit4',1,'','4','う'],['Digit5',1,'','5','え'],['Digit6',1,'','6','お'],['Digit7',1,'','7','や'],['Digit8',1,'','8','ゆ'],['Digit9',1,'','9','よ'],['Digit0',1,'','0','わ'],['Minus',1,'','-','ほ'],['Equal',1,'','=','へ'],['Backspace',2,'mod','BKSP','⌫']],
       [['Tab',1.5,'mod','TAB','⇥'],['KeyQ',1,'','Q','た'],['KeyW',1,'','W','て'],['KeyE',1,'','E','い'],['KeyR',1,'','R','す'],['KeyT',1,'','T','か'],['KeyY',1,'','Y','ん'],['KeyU',1,'','U','な'],['KeyI',1,'','I','に'],['KeyO',1,'','O','ら'],['KeyP',1,'','P','せ'],['BracketLeft',1,'','[','゛'],['BracketRight',1,'',']','゜'],['Backslash',1.5,'mod','\\','む']],
       [['CapsLock',1.75,'mod','CAPS','英'],['KeyA',1,'','A','ち'],['KeyS',1,'','S','と'],['KeyD',1,'','D','し'],['KeyF',1,'','F','は'],['KeyG',1,'','G','き'],['KeyH',1,'','H','く'],['KeyJ',1,'','J','ま'],['KeyK',1,'','K','の'],['KeyL',1,'','L','り'],['Semicolon',1,'',';','れ'],['Quote',1,'','\'','け'],['Enter',2.25,'acc','RET','↵']],
       [['ShiftLeft',2.25,'mod','SHF','⇧'],['KeyZ',1,'','Z','つ'],['KeyX',1,'','X','さ'],['KeyC',1,'','C','そ'],['KeyV',1,'','V','ひ'],['KeyB',1,'','B','こ'],['KeyN',1,'','N','み'],['KeyM',1,'','M','も'],['Comma',1,'',',','ね'],['Period',1,'','.','る'],['Slash',1,'','/','め'],['ShiftRight',2.75,'mod','SHIFT','⇧']],
@@ -936,7 +936,7 @@
       explodeBtn.addEventListener('click', () => {
         exploded = !exploded;
         explodeBtn.setAttribute('aria-pressed', String(exploded));
-        explodeBtn.textContent = exploded ? 'ASSEMBLE 3D PCB' : 'EXPLODE 3D HARDWARE';
+        explodeBtn.textContent = exploded ? 'Assemble layers' : 'Explode layers';
         if (window.gsap && !prefersReducedMotion) {
           gsap.to(layerChips.position, { y: exploded ? 0.95 : 0, duration: 0.75, ease: 'power3.out' });
           gsap.to(layerPorts.position, { y: exploded ? 1.85 : 0, duration: 0.85, ease: 'power3.out' });

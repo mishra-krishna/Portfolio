@@ -10,9 +10,9 @@
     { id: 'miku', label: '01 · Miku Board', glyph: '01', hint: 'Tune the keyboard to Tokyo Cyan 01.' },
     { id: 'spqr', label: 'SPQR · Porcelain', glyph: 'SPQR', hint: 'Invoke classical Rome on the keyboard.' },
     { id: 'linux', label: 'Workstation CLI', glyph: '>_', hint: 'Open the Manjaro/Pop!_OS terminal overlay.' },
-    { id: 'konami', label: 'Kyoto Konami', glyph: '↑↓', hint: 'Enter the classic directional cipher.' },
+    { id: 'konami', label: 'Konami', glyph: '↑↓', hint: '↑↑↓↓←→←→BA.' },
     { id: 'pi-inspect', label: 'BCM2711 Die', glyph: 'Pi4', hint: 'Click the SoC die on the 3D Raspberry Pi.' },
-    { id: 'grid', label: 'Proportion Grid', glyph: 'φ‖', hint: 'Reveal the 12-column tailor’s grid (G).' },
+    { id: 'grid', label: 'Proportion Grid', glyph: 'φ‖', hint: 'Press G for the 12-column grid.' },
   ];
 
   const SIGIL_IDS = new Set(SIGILS.map(s => s.id));
@@ -46,7 +46,7 @@
       }).format(date);
       return `${dateStr} · ${timeStr} IST`;
     } catch (e) {
-      return 'IST UTC+5:30';
+      return 'IST UTC+05:30';
     }
   }
 
@@ -306,7 +306,7 @@
   }
 
   /* ========================================================================
-     2. Tailor's / Fashion Proportion Grid (G key or [data-toggle-grid])
+     2. Proportion Grid (G key or [data-toggle-grid])
      ======================================================================== */
   let gridEl = null;
   let gridActive = false;
@@ -584,7 +584,7 @@
           '  os           Manjaro, Pop!_OS, CalyxOS & Raspberry Pi node',
           '  books        Reading shelf, classical Rome & Miku 01',
           '  secrets      Discovery Vault progress',
-          '  grid         Toggle the 12-column Fashion Proportion Grid',
+          '  grid         Toggle the 12-column proportion grid',
           '  clear        Clear terminal scrollback',
           '  exit         Close terminal overlay',
         ].join('\n'),
@@ -621,7 +621,7 @@
       appendCliEntry(
         trimmed,
         [
-          'Krishna Misra (23 · Bengaluru, India)',
+          'Krishna Misra · Bengaluru, India',
           'Role    : Founding AI Engineer at AuditSail',
           'Thesis  : Evidence over authority — deterministic rules for severity,',
           '          timestamp/span-grounded quotes, and loud undetermined guards.',
@@ -661,7 +661,7 @@
           '  Privacy Suite   : Proton Mail / Drive / VPN · 0 trackers · 0 third-party scripts',
           '  Home Node       : Raspberry Pi 4B (BCM2711) serving static HTML +',
           '                    standalone WriteFreely blog (Go + Markdown + ActivityPub)',
-          '  Keyboards       : 3 mechanical keyboards (Sapphire, Tokyo Cyan 01, Porcelain)',
+          '  Keyboards       : 3 mechanical keyboards (Sapphire & Violet, Tokyo Cyan 01, Porcelain Indigo)',
         ].join('\n')
       );
       return;
@@ -671,12 +671,10 @@
       appendCliEntry(
         trimmed,
         [
-          'Library, Antiquity & Visual Culture:',
-          '  Shelf     : Animal Farm (Orwell) · Meditations (Marcus Aurelius) ·',
-          '              The Metamorphosis (Franz Kafka)',
-          '  Relics    : Giovanni del Cavino’s 16th-c. Marcus Aurelius bronze (Met 2023.569.58)',
-          '  Aesthetic : Fashion silhouette & restraint · Japanese craft · 2 Miku figurines (01)',
-          '  Worldview : Explicit atheist · left-leaning empiricist · anti-dogma',
+          'Shelf:',
+          '  Animal Farm · 1984 (Orwell) · Meditations (Marcus Aurelius)',
+          '  The Metamorphosis (Kafka) · The Prince (Machiavelli)',
+          '  Medal : Giovanni del Cavino’s Marcus Aurelius, 16th c. (Met 2023.569.58)',
         ].join('\n')
       );
       return;
@@ -1055,7 +1053,7 @@
         konamiIdx++;
         if (konamiIdx === KONAMI_SEQ.length) {
           konamiIdx = 0;
-          emitUnlock('konami', 'Kyoto Konami');
+          emitUnlock('konami', 'Konami');
         }
       } else {
         konamiIdx = e.code === 'ArrowUp' ? 1 : 0;
@@ -1070,7 +1068,7 @@
         return;
       }
 
-      // G key toggles Fashion Proportion Grid
+      // G key toggles the proportion grid
       if (!e.ctrlKey && !e.metaKey && !e.altKey && (e.code === 'KeyG' || e.key.toLowerCase() === 'g')) {
         e.preventDefault();
         toggleGrid();

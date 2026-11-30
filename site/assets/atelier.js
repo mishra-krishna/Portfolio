@@ -66,7 +66,7 @@
       if (kIdx === konami.length) {
         kIdx = 0;
         playChime([523.25, 659.25, 783.99, 1046.5, 1318.5]);
-        showToast('Kyoto Nocturne', 'Switchboards tuned & nocturne gallery engaged.');
+        showToast('Konami code', '30 lives. Use them well.');
       }
     } else {
       kIdx = e.code === 'ArrowUp' ? 1 : 0;
@@ -238,9 +238,10 @@
       btn.addEventListener('click', () => {
         const act = btn.dataset.redisAct;
         if (act === 'burst') busyCells = Math.min(50, busyCells + 8);
+        const before = busyCells;
         if (act === 'crash') busyCells = Math.max(4, busyCells - 6);
         if (act === 'outage') outage = !outage;
-        renderGrid(act === 'crash' ? `A worker died · its 60 slots expired and returned (${busyCells * 10} of 500 leased)` : null);
+        renderGrid(act === 'crash' ? `A worker died · its ${(before - busyCells) * 10} slots expired and returned (${busyCells * 10} of 500 leased)` : null);
       });
     });
   }
