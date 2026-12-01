@@ -172,7 +172,6 @@ class Portfolio(unittest.TestCase):
             build(dest, (Path(tmp)/'unreachable.xml').as_uri())  # a blog outage still builds the portfolio
             pages = {p: p.read_text() for p in dest.rglob('*.html')}
             self.assertNotIn('id="writing"', pages[dest/'index.html'])
-            self.assertIn('class="follow-trace"', pages[dest/'index.html'], 'the Blog half never goes empty')
             self.assertIn(f'href="{BLOG_URL}"', pages[dest/'index.html'])
             for p, text in pages.items():
                 self.assertIn(f'<meta property="og:image" content="{SITE_URL}/assets/og.png">', text, p)

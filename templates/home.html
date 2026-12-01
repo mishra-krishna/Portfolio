@@ -80,15 +80,6 @@
     </div>
     <div class="blog-side">
       {% if posts %}<div id="writing">{% with items=posts[:3] %}{% include "postlist.html" %}{% endwith %}</div>{% endif %}
-      {# What a follower's server actually does; endpoints checked against the live blog. Bars show order, not time. #}
-      <ol class="follow-trace" aria-label="What happens when you follow @zimer@blog.krishnamisra.com">
-        <li class="follow-head"><code>follow.run</code><span>@zimer@blog.krishnamisra.com</span></li>
-        <li style="--i:0;--at:0%"><code>webfinger</code><span><a href="{{ blog_url }}.well-known/webfinger?resource=acct:zimer@blog.krishnamisra.com">GET /.well-known/webfinger</a> → /api/collections/zimer</span><i class="follow-bar" aria-hidden="true"></i></li>
-        <li style="--i:1;--at:18%"><code>actor</code><span>GET /api/collections/zimer → Person · inbox · outbox</span><i class="follow-bar" aria-hidden="true"></i></li>
-        <li style="--i:2;--at:36%"><code>Follow</code><span>POST /api/collections/zimer/inbox · your server asks</span><i class="follow-bar" aria-hidden="true"></i></li>
-        <li style="--i:3;--at:54%"><code>Accept</code><span>POST → your inbox · the Pi answers</span><i class="follow-bar" aria-hidden="true"></i></li>
-        <li class="is-running" style="--i:4;--at:72%"><code>Create · Article</code><span>each new post → your inbox <b><i class="trace-live" aria-hidden="true"></i>running</b></span><i class="follow-bar" aria-hidden="true"></i></li>
-      </ol>
     </div>
   </div>
 </section>

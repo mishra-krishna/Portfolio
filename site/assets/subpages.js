@@ -583,17 +583,6 @@
   }
   initQuoteResolver();
 
-  // Blog follow trace: the bars draw once, in order, when it first scrolls in.
-  const follow = document.querySelector('.follow-trace');
-  if (follow && !REDUCED_MOTION && 'IntersectionObserver' in window) {
-    const r = follow.getBoundingClientRect();
-    if (!(r.top < innerHeight && r.bottom > 0)) {
-      follow.classList.add('has-reveal');
-      const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { follow.classList.add('is-in'); io.disconnect(); } }, { rootMargin: '0px 0px -8% 0px' });
-      io.observe(follow);
-    }
-  }
-
   initTraceFigures();
   initCallAudio();
   initAuditStream();
