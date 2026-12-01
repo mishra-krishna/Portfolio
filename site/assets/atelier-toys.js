@@ -737,11 +737,11 @@
             <div class="atelier-cli-spec-row"><span class="atelier-cli-spec-key">OBJECTS</span><span class="atelier-cli-spec-val">3 Mechanical Keyboards · 2 Miku (01)</span></div>
             <div class="atelier-cli-spec-row"><span class="atelier-cli-spec-key">THESIS</span><span class="atelier-cli-spec-val">Evidence over authority</span></div>
             <div class="atelier-cli-swatches" aria-hidden="true">
-              <span style="background:#03040a"></span>
-              <span style="background:#4a7cff"></span>
-              <span style="background:#9969ff"></span>
-              <span style="background:#39c5bb"></span>
-              <span style="background:#e9e7f6"></span>
+              <span style="background:var(--bg)"></span>
+              <span style="background:var(--orange)"></span>
+              <span style="background:var(--bronze)"></span>
+              <span style="background:var(--miku)"></span>
+              <span style="background:var(--ink)"></span>
             </div>
           </div>
         </div>

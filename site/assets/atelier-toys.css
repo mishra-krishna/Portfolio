@@ -182,7 +182,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   2. Glassmorphic Linux Terminal Overlay (Ctrl+` / neofetch / [data-open-cli])
+   2. Linux Terminal Overlay — themed from the site tokens (Ctrl+` / neofetch / [data-open-cli])
    -------------------------------------------------------------------------- */
 .atelier-cli-dialog {
   width: min(760px, calc(100vw - 24px));
@@ -190,15 +190,11 @@
   max-height: min(82vh, 660px);
   margin: auto;
   padding: 0;
-  border: 1px solid rgba(132, 122, 255, 0.38);
-  border-radius: 12px;
-  background: rgba(6, 8, 19, 0.91);
-  color: #e9e7f6;
-  box-shadow:
-    0 32px 80px rgba(0, 0, 0, 0.65),
-    0 0 0 1px rgba(74, 124, 255, 0.14),
-    inset 0 1px 0 rgba(233, 231, 246, 0.08);
-  backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.5);
   overflow: hidden;
   display: none;
   flex-direction: column;
@@ -211,12 +207,12 @@
 }
 
 .atelier-cli-dialog::backdrop {
-  background: rgba(3, 4, 10, 0.72);
+  background: rgba(8, 10, 11, 0.7);
   backdrop-filter: blur(6px);
 }
 
 :root[data-theme="porcelain"] .atelier-cli-dialog::backdrop {
-  background: rgba(17, 18, 41, 0.44);
+  background: rgba(27, 32, 30, 0.36);
 }
 
 @keyframes atelier-cli-in {
@@ -236,8 +232,8 @@
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.65rem 0.95rem;
-  background: rgba(10, 13, 29, 0.92);
-  border-bottom: 1px solid rgba(132, 122, 255, 0.22);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
   flex-shrink: 0;
 }
 
@@ -253,24 +249,24 @@
   border-radius: 50%;
 }
 
-.atelier-cli-dot--sapphire { background: #4a7cff; }
-.atelier-cli-dot--violet { background: #9969ff; }
-.atelier-cli-dot--cyan { background: #39c5bb; }
+.atelier-cli-dot--sapphire { background: var(--orange); }
+.atelier-cli-dot--violet { background: var(--bronze); }
+.atelier-cli-dot--cyan { background: var(--miku); }
 
 .atelier-cli-title {
   font-size: 0.72rem;
   letter-spacing: 0.08em;
-  color: #b7b8dc;
+  color: var(--dim);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .atelier-cli-close {
-  background: rgba(16, 20, 42, 0.9);
-  border: 1px solid rgba(132, 122, 255, 0.3);
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
   border-radius: 6px;
-  color: #e9e7f6;
+  color: var(--ink);
   font-family: var(--mono);
   font-size: 0.72rem;
   padding: 0.2rem 0.55rem;
@@ -280,8 +276,8 @@
 }
 
 .atelier-cli-close:hover {
-  border-color: #39c5bb;
-  color: #39c5bb;
+  border-color: var(--miku);
+  color: var(--miku);
 }
 
 .atelier-cli-body {
@@ -292,7 +288,7 @@
   font-size: 0.78rem;
   line-height: 1.56;
   scrollbar-width: thin;
-  scrollbar-color: rgba(74, 124, 255, 0.45) transparent;
+  scrollbar-color: var(--line-strong) transparent;
 }
 
 .atelier-neofetch {
@@ -302,7 +298,7 @@
   align-items: start;
   padding-bottom: 0.95rem;
   margin-bottom: 0.9rem;
-  border-bottom: 1px dashed rgba(132, 122, 255, 0.24);
+  border-bottom: 1px dashed var(--line);
 }
 
 .atelier-cli-ascii {
@@ -310,8 +306,7 @@
   font-family: var(--mono);
   font-size: 0.68rem;
   line-height: 1.24;
-  color: #4a7cff;
-  text-shadow: 0 0 18px rgba(74, 124, 255, 0.35);
+  color: var(--orange);
   user-select: none;
 }
 
@@ -322,7 +317,7 @@
 }
 
 .atelier-cli-spec-head {
-  color: #39c5bb;
+  color: var(--miku);
   font-weight: 600;
   letter-spacing: 0.04em;
   margin-bottom: 0.2rem;
@@ -335,11 +330,11 @@
 }
 
 .atelier-cli-spec-key {
-  color: #9969ff;
+  color: var(--bronze);
 }
 
 .atelier-cli-spec-val {
-  color: #e9e7f6;
+  color: var(--ink);
 }
 
 .atelier-cli-swatches {
@@ -352,7 +347,7 @@
   width: 18px;
   height: 8px;
   border-radius: 2px;
-  border: 1px solid rgba(233, 231, 246, 0.16);
+  border: 1px solid var(--line);
 }
 
 .atelier-cli-log {
@@ -366,11 +361,11 @@
 }
 
 .atelier-cli-cmd-line {
-  color: #8e90b8;
+  color: var(--dim);
 }
 
 .atelier-cli-cmd-line strong {
-  color: #39c5bb;
+  color: var(--miku);
   font-weight: 600;
 }
 
@@ -380,17 +375,17 @@
   margin: 0;
   white-space: pre-wrap;
   word-break: break-word;
-  color: #e9e7f6;
+  color: var(--ink);
   font-family: var(--mono);
   font-size: 0.76rem;
 }
 
 .atelier-cli-out--accent {
-  color: #9bb7ff;
+  color: var(--orange);
 }
 
 .atelier-cli-out--warn {
-  color: #ff8aa3;
+  color: var(--danger);
 }
 
 .atelier-cli-chips {
@@ -398,15 +393,15 @@
   flex-wrap: wrap;
   gap: 0.38rem;
   padding: 0.5rem 1.1rem;
-  border-top: 1px solid rgba(132, 122, 255, 0.14);
-  background: rgba(10, 13, 29, 0.55);
+  border-top: 1px solid var(--line);
+  background: var(--bg-alt);
 }
 
 .atelier-cli-chip {
-  background: rgba(16, 20, 42, 0.85);
-  border: 1px solid rgba(132, 122, 255, 0.25);
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 4px;
-  color: #b7b8dc;
+  color: var(--dim);
   font-family: var(--mono);
   font-size: 0.66rem;
   padding: 0.18rem 0.48rem;
@@ -415,8 +410,8 @@
 }
 
 .atelier-cli-chip:hover {
-  border-color: #4a7cff;
-  color: #e9e7f6;
+  border-color: var(--orange);
+  color: var(--ink);
 }
 
 .atelier-cli-form {
@@ -424,13 +419,13 @@
   align-items: center;
   gap: 0.55rem;
   padding: 0.7rem 1.1rem;
-  background: rgba(3, 4, 10, 0.72);
-  border-top: 1px solid rgba(132, 122, 255, 0.24);
+  background: var(--bg-alt);
+  border-top: 1px solid var(--line);
   flex-shrink: 0;
 }
 
 .atelier-cli-prompt {
-  color: #39c5bb;
+  color: var(--miku);
   font-size: 0.76rem;
   white-space: nowrap;
   user-select: none;
@@ -441,7 +436,7 @@
   min-width: 0;
   background: transparent;
   border: 0;
-  color: #e9e7f6;
+  color: var(--ink);
   font-family: var(--mono);
   font-size: 0.8rem;
   outline: none;
@@ -452,7 +447,7 @@
 }
 
 .atelier-cli-form:focus-within {
-  box-shadow: inset 0 1px 0 rgba(74, 124, 255, 0.6);
+  box-shadow: inset 0 1px 0 var(--orange);
 }
 
 @media (max-width: 600px) {

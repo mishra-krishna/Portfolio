@@ -73,6 +73,8 @@
   white-space:nowrap;
   pointer-events:none;
 }
+.map-regions span.is-covered,.map-dot.is-hushed:not(:hover,:focus-visible) span { opacity:0; }
+.map-dot.is-hushed span { pointer-events:none; }
 
 .map-time { position:absolute; inset:0; opacity:0; pointer-events:none; }
 .map-lane { position:absolute; left:0; right:0; top:calc(var(--y) - 7.5%); border-top:1px solid color-mix(in srgb, var(--line) 70%, transparent); padding-top:.15rem; color:var(--g); font:400 .66rem var(--sans); letter-spacing:.04em; text-transform:uppercase; }
@@ -92,8 +94,8 @@
   white-space:nowrap;
   z-index:1;
 }
-/* is-flip: tool-map.js flips a right-side label that would be clipped */
-.map-dot.is-left,.map-dot.is-flip { flex-direction:row-reverse; transform:translate(calc(-100% + 4px), -50%); }
+/* is-flip: tool-map.js moves a label to its other side when it would be clipped or collide */
+.map-dot.is-left:not(.is-flip),.map-dot.is-flip:not(.is-left) { flex-direction:row-reverse; transform:translate(calc(-100% + 4px), -50%); }
 .map-dot::before {
   content:'';
   flex:none;

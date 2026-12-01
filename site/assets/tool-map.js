@@ -18,20 +18,42 @@
   const raf = window.requestAnimationFrame?.bind(window) || (fn => setTimeout(() => fn(performance.now()), 16));
   const caf = window.cancelAnimationFrame?.bind(window) || clearTimeout;
 
-  // Label sides are chosen at build time for a wide map; on a phone a shown label (plus its similarity) can run off the right edge.
-  function fit() {
-    const edge = map.getBoundingClientRect().right;
-    for (const dot of dots.values()) {
-      if (dot.classList.contains('is-left')) continue;
-      dot.classList.remove('is-flip');
-      if (dot.firstElementChild.getBoundingClientRect().right > edge) dot.classList.add('is-flip');
+  // Label sides are chosen at build time for a wide map. On a phone a shown label (plus its similarity) can run off
+  // either edge or into another shown label, so each takes the clearer side: the hovered or open tool first, then its
+  // neighbours, most similar first. A neighbour that collides on both sides keeps its dot and line but hides its name
+  // (the card lists it). A folder name under a shown label fades. All reads come before the writes: one layout.
+  const names = map.querySelectorAll('.map-regions span');
+  function fit(lead) {
+    const box = field.getBoundingClientRect();
+    const hit = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+    const taken = [], sides = new Map();
+    const rank = dot => dot === lead ? 3 : dot.hasAttribute('aria-current') ? 2 : Number(dot.firstElementChild.dataset.sim || 0);
+    for (const dot of [...dots.values()].sort((a, b) => rank(b) - rank(a))) {
+      const r = dot.firstElementChild.getBoundingClientRect();
+      if (!r.width) continue; // label hidden
+      // The dot sits at the same point on either side, so the other side is the mirror image around it.
+      const cx = box.left + at(dot)[0] / 100 * box.width;
+      const mirror = { left: 2 * cx - r.right, right: 2 * cx - r.left, top: r.top, bottom: r.bottom };
+      const [built, other] = dot.classList.contains('is-flip') ? [mirror, r] : [r, mirror];
+      const shown = rank(dot) > 1 || dot.matches('.is-near, [data-in-group]');
+      const cost = s => (s.left < box.left - 4 || s.right > box.right + 4 ? 100 : 0) +(shown ? taken.filter(t => hit(s, t)).length : 0);
+      const flip = cost(other) < cost(built);
+      const hush = shown && rank(dot) < 2 && cost(flip ? other : built) > 0;
+      sides.set(dot, [flip, hush]);
+      if (shown && !hush) taken.push(flip ? other : built);
     }
+    const covered = [...names].map(name => taken.some(t => hit(name.getBoundingClientRect(), t)));
+    for (const [dot, [flip, hush]] of sides) {
+      dot.classList.toggle('is-flip', flip);
+      dot.classList.toggle('is-hushed', hush);
+    }
+    names.forEach((name, i) => name.classList.toggle('is-covered', covered[i]));
   }
-  window.addEventListener('resize', fit);
+  window.addEventListener('resize', () => fit());
 
   // Draws a dot's five nearest, with similarity; null clears. Used for the open tool and for hover/focus previews.
   function link(dot) {
-    queueMicrotask(fit); // after the near labels and their similarities are shown
+    queueMicrotask(() => fit(dot)); // after the near labels and their similarities are shown
     for (const other of dots.values()) {
       other.classList.remove('is-near');
       other.firstElementChild.removeAttribute('data-sim');
@@ -162,9 +184,11 @@
     }
   }
 
-  // Touch: a tap that misses every dot opens the nearest one within a fingertip, so the dots can stay 8px.
+  // Touch: a tap opens the nearest dot within a fingertip, so the dots can stay 8px and a neighbour's label lying
+  // over a dot can't take its tap. A tap on a label away from every dot opens that label's tool.
   field.addEventListener('click', event => {
-    if (event.pointerType === 'mouse' || event.target.closest('.map-dot')) return;
+    if (event.pointerType === 'mouse' || !event.detail) return; // detail 0: keyboard or script, not a tap
+    const tapped = event.target.closest('.map-dot');
     const box = field.getBoundingClientRect();
     let nearest = null, best = 22;
     for (const dot of dots.values()) {
@@ -172,7 +196,9 @@
       const d = Math.hypot(box.left + x / 100 * box.width - event.clientX, box.top + y / 100 * box.height - event.clientY);
       if (d < best) { best = d; nearest = dot; }
     }
-    nearest?.click();
+    if (!nearest || nearest === tapped) return;
+    event.preventDefault();
+    nearest.click();
   });
 
   // A soft light follows the pointer; labels within reach brighten.

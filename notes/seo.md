@@ -37,3 +37,14 @@ Not applicable: seo-commerce, seo-local (no storefront), seo-video, seo-news-dis
 
 1. Apply the DEPLOY.md runbook, then run its step 5 curl checks and record the results here.
 2. Submit the sitemap in Search Console. After about four weeks, record a baseline for name-query impressions and clicks.
+
+## Live re-check, 2026-12-01 (curl, browser User-Agent)
+
+| Check | Result | State |
+|-------|--------|-------|
+| `https://www` home, robots.txt, sitemap.xml (71 URLs), llms.txt, `/work/*.md` (`text/markdown; charset=utf-8`), a skill page, 404 | All as built. Home title and canonical are correct. | Fixed (finding 1, www half). |
+| Apex `https://` and `http://` | Still the parking page (JS redirect to `/lander`); `http://` apex returns 520. | Open: DEPLOY.md step 4.3. |
+| `http://www` | 200, no redirect to HTTPS. The canonical still points to https. | Open: DEPLOY.md step 4.4 (Always Use HTTPS). |
+| Cloudflare Email Obfuscation | Rewrote `@zimer@blog.krishnamisra.com` and `@Krishnamishra@mastodon.social` to "[email protected]" in the raw HTML that crawlers and no-JS readers get. | Fixed in templates with `<!--email_off-->`. Mailto links stay obfuscated on purpose. Needs a deploy. |
+| Blog meta description | Still empty. | Open: finding 5. |
+| `/favicon.ico` | 404. The page declares `/assets/mark.svg` as the icon, which is what Google reads. | No change. |

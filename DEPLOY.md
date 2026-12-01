@@ -8,7 +8,7 @@ visitor ──HTTPS──▶ Cloudflare edge ──tunnel──▶ cloudflared (
 
 `krishnamisra.com` (the apex) only redirects to www. The blog at `blog.krishnamisra.com` is separate and stays as it is.
 
-As of 2026-12-01, www returns Cloudflare 525 and the apex still shows the registrar's parking page, because both point at old records. Step 4 fixes that.
+As of 2026-12-01 (evening), www is live over HTTPS, but the apex still shows the registrar's parking page (`http://` apex returns 520) and `http://www` serves 200 instead of redirecting. Steps 4.3 and 4.4 fix those.
 
 ## 1. Prepare the Pi (once)
 
