@@ -34,9 +34,7 @@
 .map-replay { min-height:44px; padding:0; font:.75rem var(--mono); color:var(--ink); background:none; border:0; cursor:pointer; text-decoration:underline; text-decoration-color:var(--line-strong); text-underline-offset:.3em; }
 .map-replay:hover { text-decoration-color:currentColor; }
 
-.map-field {
-  position:relative;
-  aspect-ratio:1;
+.map-frame {
   /* Crop marks instead of a frame. */
   background:
     linear-gradient(var(--line-strong), var(--line-strong)) top left / 14px 1px,
@@ -49,6 +47,7 @@
     linear-gradient(var(--line-strong), var(--line-strong)) bottom right / 1px 14px;
   background-repeat:no-repeat;
 }
+.map-field { position:relative; aspect-ratio:1; }
 /* The lens: a soft light under the pointer (position set by tool-map.js). */
 .map-field::before {
   content:'';
@@ -177,15 +176,24 @@
 
 @media (max-width:920px) {
   .skills-layout { grid-template-columns:minmax(0, 1fr); grid-template-areas:"copy" "map" "card"; grid-template-rows:auto; }
+  .standalone .skills-layout { grid-template-areas:"copy" "card" "map"; }
   #skill-card { min-height:0; }
+}
+@media (pointer:coarse), (max-width:760px) {
+  #skill-card .source { display:inline-flex; align-items:center; min-height:44px; }
+}
+@media (max-width:760px) {
+  .map-lane,.map-tick { font-size:.75rem; }
 }
 /* Small screens: only the open tool, its neighbours and its folder keep labels. */
 @media (max-width:600px) {
+  .map-frame { padding:8px; }
   .map-dot span { display:none; }
   .map-dot[aria-current] span,.map-dot.is-near span,.map-dot[data-in-group] span,.map-dot:focus-visible span { display:inline; }
+  .map-dot span[data-sim]::after { content:none; }
   .map-regions span { font-size:.95rem; }
   .map-readout { display:none; }
-  .map-dot { font-size:.68rem; }
+  .map-dot { gap:.15rem; font-size:.68rem; }
 }
 @media (prefers-reduced-motion:reduce) {
   .map-dot::before,.map-dot span,.map-terrain,.map-regions,.map-lines,.map-time { transition:none; }

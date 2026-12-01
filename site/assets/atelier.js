@@ -113,22 +113,29 @@
     }).observe(istEl);
   }
 
-  // Narrow screens: the two-row header steps aside while reading down and returns on any scroll up.
+  // The masthead and chapter link step aside while reading down.
   const mast = document.querySelector('.mast');
-  const narrow = window.matchMedia('(max-width:760px)');
+  const compact = window.matchMedia('(max-width:920px), (max-height:500px)');
   if (mast) {
     let lastY = scrollY;
     const onScroll = () => {
       const y = scrollY;
       if (Math.abs(y - lastY) < 6) return;
-      mast.classList.toggle('is-tucked', y > lastY && y > 160 && !mast.contains(document.activeElement));
+      const down = y > lastY;
+      root.classList.toggle('is-scrolling-down', down);
+      mast.classList.toggle('is-tucked', down && y > 160);
       lastY = y;
     };
     const bind = () => {
-      if (narrow.matches) addEventListener('scroll', onScroll, { passive: true });
-      else { removeEventListener('scroll', onScroll); mast.classList.remove('is-tucked'); }
+      lastY = scrollY;
+      if (compact.matches) addEventListener('scroll', onScroll, { passive: true });
+      else {
+        removeEventListener('scroll', onScroll);
+        root.classList.remove('is-scrolling-down');
+        mast.classList.remove('is-tucked');
+      }
     };
-    narrow.addEventListener('change', bind);
+    compact.addEventListener('change', bind);
     bind();
     // Sticky bars (the trace axis) sit under the header while it is showing
     new ResizeObserver(() => document.documentElement.style.setProperty('--mast-h', mast.offsetHeight + 'px')).observe(mast);

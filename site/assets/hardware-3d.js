@@ -410,6 +410,7 @@
     const statusEl = document.querySelector('[data-kbd-status]');
     const countEl = document.querySelector('[data-kbd-count]');
     const lcdEl = document.querySelector('[data-kbd-buffer]');
+    const lcdHint = lcdEl?.textContent;
     const soundBtn = document.querySelector('[data-kbd-sound]');
     const synthBtn = document.querySelector('[data-kbd-synth]');
     const voiceBtn = document.querySelector('[data-kbd-voice]');
@@ -595,7 +596,7 @@
           if (lcdEl && keyChar && !opts.fromArpeggio) {
             if (keyChar === 'Backspace') lcdText = lcdText.slice(0, -1);
             else if (keyChar.length === 1) lcdText = (lcdText + keyChar).slice(-24);
-            lcdEl.textContent = lcdText || 'Type or click any key';
+            lcdEl.textContent = lcdText || lcdHint;
           }
           const audioIdx = typeof opts.noteIdx === 'number' ? opts.noteIdx : mesh.userData.idx;
           playKeyAudio('down', mesh.userData.isBig, audioIdx, Boolean(opts.forceSynth));

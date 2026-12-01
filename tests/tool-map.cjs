@@ -122,8 +122,16 @@ async function checkStandaloneHeading() {
   assert.equal(heading.textContent, 'Redis');
   assert.equal(document.querySelector('.map-dot[aria-current]').pathname, '/skills/redis/');
   await new Promise(resolve => dom.window.addEventListener('load', resolve, { once: true }));
-  document.getElementById('skill-card').querySelector('[data-up]').click();
+  const card = document.getElementById('skill-card');
+  card.querySelector('[data-up]').click();
   assert.equal(heading.textContent, 'Data & storage tools');
+  // On a stacked standalone page, a tap on the map can open a card above the viewport.
+  card.getBoundingClientRect = () => ({ top: -300 });
+  let scrolled = false;
+  card.scrollIntoView = () => { scrolled = true; };
+  document.querySelector('.map-dot[href="/skills/redis/"]').click();
+  assert.equal(document.activeElement, card.querySelector('h2'));
+  assert.ok(scrolled, 'Opening a tool scrolls back to the card above the map');
   dom.window.close();
 }
 

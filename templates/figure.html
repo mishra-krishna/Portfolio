@@ -1,6 +1,6 @@
 {% if item.slug == 'call-platform' %}
 <figure class="diagram interactive-diagram" data-sim="call-platform">
-  <figcaption>Interactive pipeline · click a stage or violation to scrub the transcript</figcaption>
+  <figcaption>Interactive pipeline · select a stage or violation to scrub the transcript</figcaption>
   <ol class="flow">
     <li><button type="button" class="flow-step is-active" data-call-stage="queue"><span>01 · Queue</span><strong>SQS + S3</strong><small>Recording reference queued; dual-mono check runs first.</small></button></li>
     <li><button type="button" class="flow-step" data-call-stage="diarize"><span>02 · Transcription</span><strong>Speaker turns</strong><small>AssemblyAI diarizes turns; Gemini labels Agent vs Customer.</small></button></li>

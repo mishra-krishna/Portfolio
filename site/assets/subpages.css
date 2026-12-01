@@ -421,7 +421,7 @@
 /* Work pages read down one column: summary, figure and prose share a left edge. */
 .article.has-card :is(.article-head,.diagram,.audit-proof,.prose) { max-width:44rem; margin-inline:auto; }
 .article.has-card .article-head { padding-top:clamp(1.5rem,3vw,2.5rem); }
-.sliders input { accent-color:var(--ink); }
+.sliders input { grid-column:1 / -1; width:100%; min-width:0; margin-inline:0; accent-color:var(--ink); }
 /* The call pipeline is an instrument too: monochrome, with red kept for the flagged turn. */
 .interactive-diagram { --orange:var(--ink); --bronze:var(--dim); }
 .diagram figcaption { font:400 .875rem var(--sans); letter-spacing:0; text-transform:none; color:var(--dim); }
@@ -439,16 +439,16 @@
   .ad-sample { flex-direction:column; }
   .sliders { min-width:0; }
   .sliders label { grid-template-columns:8.5rem minmax(0,1fr); }
-  .sliders input { width:100%; min-width:0; }
+  .ad-fan-pill,.slot-ttl-meta,.sim-audio-status { font-size:.75rem; }
 }
 
-@media (max-width:760px) {
+@media (max-width:760px), (max-height:500px) {
   .mast { transition:transform .2s ease-out; }
-  .mast.is-tucked { transform:translateY(-100%); }
-  .trace-axis { transition:top .2s ease-out; }
-  body:has(.mast:not(.is-tucked)) .trace-axis { top:var(--mast-h, 0); }
+  .mast.is-tucked:not(:has(:focus-visible)) { transform:translateY(-100%); }
+  .trace-axis { top:0; transition:top .2s ease-out; }
+  body:has(.mast:not(.is-tucked), .mast :focus-visible) .trace-axis { top:var(--mast-h, 0); }
 }
-@media (max-width:760px) and (prefers-reduced-motion:reduce) { .mast,.trace-axis { transition:none; } }
+@media (prefers-reduced-motion:reduce) { .mast,.trace-axis { transition:none; } }
 
 /* Live quote resolver */
 .qr-label { display:block; margin:.4rem 0 .35rem; font:.875rem var(--sans); color:var(--dim); }

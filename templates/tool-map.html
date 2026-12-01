@@ -10,21 +10,23 @@
     <p class="map-readout" aria-hidden="true">t-SNE · iter <b data-iter>{{ run.iters[-1] }}</b> · KL <b data-kl>{{ '%.2f'|format(run.kl[-1]) }}</b></p>
     <button type="button" class="map-replay" data-replay hidden>↻ Replay</button>
   </div>
-  <div class="map-field">
-    <svg class="map-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-      <g class="map-terrain">{% for d in tool_map.contours %}<path d="{{ d }}"/>{% endfor %}</g>
-      <g class="map-lines">{% for slug in near %}<line x1="{{ tool_map.tools[active].x }}" y1="{{ tool_map.tools[active].y }}" x2="{{ tool_map.tools[slug].x }}" y2="{{ tool_map.tools[slug].y }}"/>{% endfor %}</g>
-    </svg>
-    <div class="map-regions" aria-hidden="true">{% for r in tool_map.regions %}{% for g in groups if g.slug == r.group %}<span data-group="{{ g.slug }}" style="--x:{{ r.x }}%;--y:{{ r.y }}%">{{ g.short }}</span>{% endfor %}{% endfor %}</div>
-    <div class="map-time" aria-hidden="true">
-      {% for name, y in tool_map.time.lanes %}<span class="map-lane" data-group="{{ groups[loop.index0].slug }}" style="--y:{{ y }}%">{{ name }}</span>{% endfor %}
-      {% for year, x in tool_map.time.ticks %}<span class="map-tick" style="--x:{{ x }}%">{{ year }}</span>{% endfor %}
+  <div class="map-frame">
+    <div class="map-field">
+      <svg class="map-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <g class="map-terrain">{% for d in tool_map.contours %}<path d="{{ d }}"/>{% endfor %}</g>
+        <g class="map-lines">{% for slug in near %}<line x1="{{ tool_map.tools[active].x }}" y1="{{ tool_map.tools[active].y }}" x2="{{ tool_map.tools[slug].x }}" y2="{{ tool_map.tools[slug].y }}"/>{% endfor %}</g>
+      </svg>
+      <div class="map-regions" aria-hidden="true">{% for r in tool_map.regions %}{% for g in groups if g.slug == r.group %}<span data-group="{{ g.slug }}" style="--x:{{ r.x }}%;--y:{{ r.y }}%">{{ g.short }}</span>{% endfor %}{% endfor %}</div>
+      <div class="map-time" aria-hidden="true">
+        {% for name, y in tool_map.time.lanes %}<span class="map-lane" data-group="{{ groups[loop.index0].slug }}" style="--y:{{ y }}%">{{ name }}</span>{% endfor %}
+        {% for year, x in tool_map.time.ticks %}<span class="map-tick" style="--x:{{ x }}%">{{ year }}</span>{% endfor %}
+      </div>
+      <nav aria-label="All {{ tool_map.tools|length }} tools, placed by meaning">
+        {% for g in groups %}{% for e in g.entries %}{% set t = tool_map.tools[e.slug] %}
+        <a aria-label="{{ e.name }}" class="map-dot{% if t.side == 'left' %} is-left{% endif %}{% if e.slug in near %} is-near{% endif %}" href="/skills/{{ e.slug }}/" data-group="{{ g.slug }}" data-near="{{ t.near|join(' ') }}" data-sims="{{ t.sims|join(' ') }}" data-x="{{ t.x }}" data-y="{{ t.y }}" data-tx="{{ t.tx }}" data-ty="{{ t.ty }}" data-year="{{ e.year }}" style="--x:{{ t.x }}%;--y:{{ t.y }}%;--i:{{ loop.index0 }}"{% if e.slug == active %} aria-current="page"{% endif %}{% if g.slug == open_group %} data-in-group{% endif %}><span{% if e.slug in near %} data-sim="{{ "%.2f"|format(tool_map.tools[active].sims[near.index(e.slug)]) }}"{% endif %}>{{ e.name }}</span></a>
+        {% endfor %}{% endfor %}
+      </nav>
     </div>
-    <nav aria-label="All {{ tool_map.tools|length }} tools, placed by meaning">
-      {% for g in groups %}{% for e in g.entries %}{% set t = tool_map.tools[e.slug] %}
-      <a aria-label="{{ e.name }}" class="map-dot{% if t.side == 'left' %} is-left{% endif %}{% if e.slug in near %} is-near{% endif %}" href="/skills/{{ e.slug }}/" data-group="{{ g.slug }}" data-near="{{ t.near|join(' ') }}" data-sims="{{ t.sims|join(' ') }}" data-x="{{ t.x }}" data-y="{{ t.y }}" data-tx="{{ t.tx }}" data-ty="{{ t.ty }}" data-year="{{ e.year }}" style="--x:{{ t.x }}%;--y:{{ t.y }}%;--i:{{ loop.index0 }}"{% if e.slug == active %} aria-current="page"{% endif %}{% if g.slug == open_group %} data-in-group{% endif %}><span{% if e.slug in near %} data-sim="{{ "%.2f"|format(tool_map.tools[active].sims[near.index(e.slug)]) }}"{% endif %}>{{ e.name }}</span></a>
-      {% endfor %}{% endfor %}
-    </nav>
   </div>
   <figcaption>Meaning: {{ tool_map.model.split('/')[-1] }} embeddings of each description, {{ tool_map.projection }} to 2D; lines join the five nearest (cosine similarity). Time: the year each began, per its source.</figcaption>
 </figure>

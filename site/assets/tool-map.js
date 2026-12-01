@@ -25,18 +25,31 @@
   const names = map.querySelectorAll('.map-regions span');
   function fit(lead) {
     const box = field.getBoundingClientRect();
+    const compact = innerWidth <= 600;
+    const bounds = compact ? field.parentElement.getBoundingClientRect() : box;
     const hit = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
     const taken = [], sides = new Map();
     const rank = dot => dot === lead ? 3 : dot.hasAttribute('aria-current') ? 2 : Number(dot.firstElementChild.dataset.sim || 0);
-    for (const dot of [...dots.values()].sort((a, b) => rank(b) - rank(a))) {
+    const points = [...dots.values()].map(dot => {
+      const [x, y] = at(dot);
+      const cx = box.left + x / 100 * box.width;
+      const cy = box.top + y / 100 * box.height;
+      return { dot, cx, marker: { left: cx - 4, right: cx + 4, top: cy - 4, bottom: cy + 4 } };
+    });
+    for (const { dot, cx } of points.sort((a, b) => rank(b.dot) - rank(a.dot))) {
       const r = dot.firstElementChild.getBoundingClientRect();
       if (!r.width) continue; // label hidden
       // The dot sits at the same point on either side, so the other side is the mirror image around it.
-      const cx = box.left + at(dot)[0] / 100 * box.width;
       const mirror = { left: 2 * cx - r.right, right: 2 * cx - r.left, top: r.top, bottom: r.bottom };
       const [built, other] = dot.classList.contains('is-flip') ? [mirror, r] : [r, mirror];
       const shown = rank(dot) > 1 || dot.matches('.is-near, [data-in-group]');
-      const cost = s => (s.left < box.left - 4 || s.right > box.right + 4 ? 100 : 0) +(shown ? taken.filter(t => hit(s, t)).length : 0);
+      const cost = span => {
+        if (span.left < bounds.left - 4 || span.right > bounds.right + 4) return 100;
+        if (!shown) return 0;
+        const labels = taken.filter(label => hit(span, label)).length;
+        const markers = compact ? points.filter(p => p.dot !== dot && hit(span, p.marker)).length : 0;
+        return labels + markers;
+      };
       const flip = cost(other) < cost(built);
       const hush = shown && rank(dot) < 2 && cost(flip ? other : built) > 0;
       sides.set(dot, [flip, hush]);
@@ -248,10 +261,12 @@
     }
     if (moveFocus) {
       const priorLink = [...card.querySelectorAll('a')].find(a => a.pathname === state.focus) || dots.get(state.focus);
-      (priorLink || card.querySelector('h2')).focus({ preventScroll: true });
-      // Stacked layout: the card sits under the map, so bring it into view.
-      if (card.getBoundingClientRect().top > innerHeight * .7) {
-        card.scrollIntoView({ block: 'start', behavior: reducedMotion ? 'auto' : 'smooth' });
+      const target = priorLink || card.querySelector('h2');
+      target.focus({ preventScroll: true });
+      const panel = card.contains(target) ? card : target;
+      const top = panel.getBoundingClientRect().top;
+      if (top < 0 || top > innerHeight * .7) {
+        panel.scrollIntoView({ block: panel === card ? 'start' : 'center', behavior: reducedMotion ? 'auto' : 'smooth' });
       }
     }
     document.title = location.pathname === '/' ? homeTitle : screen.title + ' · Krishna Misra';

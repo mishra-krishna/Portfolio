@@ -381,6 +381,7 @@ h1 em, h2 em, h3 em { font-family:var(--serif); font-style:italic; font-weight:4
 .kbd-tabs button { background:transparent; border:0; border-radius:999px; color:var(--dim); padding:.34rem .88rem; font-size:.76rem; cursor:pointer; transition:color .18s ease, background-color .18s ease; }
 .kbd-tabs button[aria-pressed="true"] { background:var(--ink); color:var(--bg); font-weight:500; }
 .kbd-sub-triggers { display:flex; justify-content:flex-end; align-items:center; gap:.55rem; flex-wrap:wrap; font-family:var(--mono); font-size:.75rem; color:var(--dim); }
+.inline-item { display:inline-flex; align-items:center; gap:inherit; white-space:nowrap; }
 .kbd-inline-btn { background:transparent; border:0; border-bottom:1px solid transparent; padding:.15rem 0; color:var(--dim); cursor:pointer; transition:color .16s ease, border-color .16s ease; }
 .kbd-inline-btn:hover,.kbd-inline-btn[aria-pressed="true"] { color:var(--ink); border-color:var(--orange); }
 .kbd-inline-btn.is-miku { color:var(--miku); }
@@ -728,6 +729,7 @@ h1 em, h2 em, h3 em { font-family:var(--serif); font-style:italic; font-weight:4
 .blog-grid .postlist { margin-top:.35rem; }
 .postlist li { display:flex; align-items:baseline; gap:2rem; padding:1.35rem 0; border-top:1px solid var(--line); }
 .postlist time { flex:none; font-family:var(--mono); font-size:.75rem; color:var(--dim); }
+.postlist h3 { line-height:1.25; }
 .blog-side { display:grid; gap:2.5rem; align-content:start; }
 
 @media(prefers-reduced-motion:reduce) {
@@ -749,6 +751,9 @@ h1 em, h2 em, h3 em { font-family:var(--serif); font-style:italic; font-weight:4
   .spec-table>div { grid-template-columns:1fr; gap:.25rem; }
   .flow,.compare,.repair { flex-direction:column; }
   .atelier-toast { left:12px; right:12px; max-width:none; }
+}
+@media (max-width:360px) {
+  .mast nav { gap:0 .7rem; font-size:.85rem; }
 }
 @media print {
   .mast,.foot,.skip,.atelier-toast { display:none; }
@@ -772,10 +777,13 @@ h1 em, h2 em, h3 em { font-family:var(--serif); font-style:italic; font-weight:4
 strong { font-weight:600; }
 /* Touch screens get 44px targets; desktop keeps the tighter editorial rhythm. */
 @media (pointer:coarse), (max-width:760px) {
-  .mast nav a,.pi-cam-link,.cover-object figcaption a,.trace-link { display:inline-flex; align-items:center; min-height:44px; }
+  .mast nav a,.mast-right a,.mast-right button,.pi-cam-link,.cover-object figcaption a,.trace-link,
+  .kbd-inline-btn,.kbd-tabs button,.entry-pager a { display:inline-flex; align-items:center; min-height:44px; }
+  .pi-cam-link { min-width:44px; justify-content:center; }
   .sliders input { min-height:44px; }
   .trace-finish a,.node-spec a,.foot-inline-link,.foot-block a,.card-up { display:inline-block; padding-block:.7rem; margin-block:-.7rem; } /* 44px tap target without breaking the sentence */
 }
+@media (max-width:760px) { .fig-calls .is-lost { font-size:.75rem; } }
 h1,h2,h3,h4 { font-weight:600; }
 
 /* Labels are information, not decoration: sentence case, body face, no tracking. */

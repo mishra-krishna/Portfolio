@@ -11,7 +11,7 @@
     { id: 'spqr', label: 'SPQR · Porcelain', glyph: 'SPQR', hint: 'Invoke classical Rome on the keyboard.' },
     { id: 'linux', label: 'Workstation CLI', glyph: '>_', hint: 'Open the Manjaro/Pop!_OS terminal overlay.' },
     { id: 'konami', label: 'Konami', glyph: '↑↓', hint: '↑↑↓↓←→←→BA.' },
-    { id: 'pi-inspect', label: 'BCM2711 Die', glyph: 'Pi4', hint: 'Click the SoC die on the 3D Raspberry Pi.' },
+    { id: 'pi-inspect', label: 'BCM2711 Die', glyph: 'Pi4', hint: 'Pick the SoC die on the 3D Raspberry Pi.' },
     { id: 'grid', label: 'Proportion Grid', glyph: 'φ‖', hint: 'Press G for the 12-column grid.' },
   ];
 
