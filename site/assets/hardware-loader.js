@@ -3,6 +3,13 @@
   const files = ['vendor/three.min.js', 'vendor/OrbitControls.js', 'vendor/gsap.min.js',
     'vendor/RoomEnvironment.js', 'vendor/RoundedBoxGeometry.js', 'hardware-3d.js'];
   const sections = new Map();
+  // No WebGL: skip the ~200 KB of 3D code and let style.css fold the controls that would do nothing.
+  const gl = (() => { try { return document.createElement('canvas').getContext('webgl'); } catch { return null; } })();
+  if (!gl) {
+    for (const section of document.querySelectorAll('#keyboard, #node')) section.dataset.no3d = '';
+    return;
+  }
+  gl.getExtension('WEBGL_lose_context')?.loseContext(); // the probe's context is not needed
   let download;
   function preload() {
     if (!download) download = window.loadPortfolioScripts(base, files)
@@ -13,6 +20,7 @@
 
   for (const section of document.querySelectorAll('#keyboard, #node')) {
     const canvas = section.querySelector('canvas');
+    section.dataset.kbdLoading = ''; // style.css holds the canvas's space until it renders
     const listeners = new AbortController();
     const options = { capture: true, signal: listeners.signal };
     let loading;

@@ -4,7 +4,7 @@
   <ol class="flow">
     <li><button type="button" class="flow-step is-active" data-call-stage="queue"><span>01 · Queue</span><strong>SQS + S3</strong><small>Recording reference queued; dual-mono check runs first.</small></button></li>
     <li><button type="button" class="flow-step" data-call-stage="diarize"><span>02 · Transcription</span><strong>Speaker turns</strong><small>AssemblyAI diarizes turns; Gemini labels Agent vs Customer.</small></button></li>
-    <li><button type="button" class="flow-step" data-call-stage="audit"><span>03 · Audit</span><strong>Evidence @ 02:14</strong><small>Fuzzy matcher preserves numbers &amp; negations across turns.</small></button></li>
+    <li><button type="button" class="flow-step" data-call-stage="audit"><span>03 · Audit</span><strong>Evidence @ 02:14</strong><small>Quote resolver checks negations, word boundaries and coverage.</small></button></li>
   </ol>
   <div class="sim-stage" data-call-view>
     <div class="wave-bar" aria-hidden="true">
@@ -16,7 +16,7 @@
       <span class="sim-audio-status" data-call-audio-status aria-live="polite">Customer at 01:58, flagged agent at 02:14</span>
     </div>
     <div class="transcript-lines">
-      <p data-turn="queue"><strong>[00:00] SYSTEM:</strong> SQS job claimed via Redis/Lua slot #142/500 · ffmpeg astats confirmed mono-safe audio.</p>
+      <p data-turn="queue"><strong>[00:00] SYSTEM:</strong> SQS job admitted by the Redis/Lua limiter (142 of 500 slots in use) · ffmpeg astats confirmed mono-safe audio.</p>
       <p data-turn="diarize"><strong>[01:58] CUSTOMER:</strong> “So is this refund guaranteed before next month?”</p>
       <p data-turn="audit" class="is-flagged"><strong>[02:14] AGENT (FLAGGED · HIGH −10):</strong> “Yes, the payout is guaranteed once you sign today.” <em>→ Anchored to FCA rule #R-04</em></p>
     </div>
@@ -45,8 +45,8 @@
     </div>
     <div>
       <small>Decomposed checker</small>
-      <strong data-dec-calls>10 calls (3.0× fewer)</strong>
-      <div class="bar-track"><span class="bar-dec" style="width:33%"></span></div>
+      <strong data-dec-calls>12 calls (2.5× fewer)</strong>
+      <div class="bar-track"><span class="bar-dec" style="width:40%"></span></div>
       <span data-dec-cost>Extracts facts once per asset, composes in code</span>
     </div>
   </div>
@@ -58,10 +58,10 @@
     <button type="button" class="lab-btn" data-redis-act="burst">Add 80 jobs</button>
     <button type="button" class="lab-btn" data-redis-act="crash">Crash a worker</button>
     <button type="button" class="lab-btn" data-redis-act="outage">Take Redis down</button>
-    <button type="button" class="lab-btn" data-redis-ttl aria-pressed="false">Pause expiry</button>
+    <button type="button" class="lab-btn" data-redis-ttl>Pause expiry</button>
   </div>
-  <div class="slot-grid" data-slot-grid aria-label="500 slot semaphore matrix"></div>
+  <div role="img" class="slot-grid" data-slot-grid aria-label="500 slot semaphore matrix"></div>
   <p class="slot-status" data-slot-status>220 of 500 slots leased · Redis healthy</p>
-  <p class="slot-ttl-meta" data-redis-ttl-meta>Leases expire on their own and return to the pool</p>
+  <p class="slot-ttl-meta" data-redis-ttl-meta>Finished jobs release their slots; the TTL reclaims any a dead worker held</p>
 </figure>
 {% endif %}

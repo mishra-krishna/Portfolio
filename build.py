@@ -56,7 +56,9 @@ def feed(url):
             published = parsedate_to_datetime(item.findtext('pubDate', '')).date()
         except ValueError:  # a post with a missing or broken date is dropped, not the release
             continue
-        text = ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', item.findtext('description', ''))).split())
+        # WriteFreely escapes its CDATA wrapper; left in, the tag regex below would eat the whole description.
+        description = re.sub(r'^\s*<!\[CDATA\[|\]\]>\s*$', '', item.findtext('description', ''))
+        text = ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', description)).split())
         summary = text if len(text) <= 200 else text[:200].rsplit(' ', 1)[0]+'…'
         posts.append(dict(title=item.findtext('title', '').strip() or summary, link=link, summary=summary,
                           date=published))
@@ -126,12 +128,14 @@ def external_links(page):
         href = re.search(r'\shref="([^"]*)"', a)
         if not href or not re.match(r'https?://', href.group(1)) or href.group(1).startswith(SITE_URL) or ' target=' in a:
             return a
+        if ' rel="' in a:  # merge, never repeat the attribute: parsers keep only the first one
+            return a.replace(' rel="', ' target="_blank" rel="noopener ', 1)
         return a[:-1] + ' target="_blank" rel="noopener">'
     return re.sub(r'<a\s[^>]*>', tag, page)
 
 
-assert external_links('<a href="https://x.org/">x</a><a href="/w/">w</a><a class="b" href="https://www.krishnamisra.com/r/">r</a><a href="mailto:a@b">m</a>') == \
-    '<a href="https://x.org/" target="_blank" rel="noopener">x</a><a href="/w/">w</a><a class="b" href="https://www.krishnamisra.com/r/">r</a><a href="mailto:a@b">m</a>'
+assert external_links('<a href="https://x.org/">x</a><a href="/w/">w</a><a class="b" href="https://www.krishnamisra.com/r/">r</a><a href="mailto:a@b">m</a><a href="https://m.s/@k" rel="me">k</a>') == \
+    '<a href="https://x.org/" target="_blank" rel="noopener">x</a><a href="/w/">w</a><a class="b" href="https://www.krishnamisra.com/r/">r</a><a href="mailto:a@b">m</a><a href="https://m.s/@k" target="_blank" rel="noopener me">k</a>'
 
 
 def tool_map(groups):

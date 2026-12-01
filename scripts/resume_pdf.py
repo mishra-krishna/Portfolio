@@ -1,4 +1,4 @@
-"""Build site/assets/krishna-misra-resume.pdf. Run: python3 scripts/resume_pdf.py
+"""Build krishna-misra-resume.pdf (repo root, gitignored, not published). Run: python3 scripts/resume_pdf.py
 
 The PDF is the long-form résumé; /resume/ is the short web version. Keep facts (titles, dates,
 counts) in step with templates/resume.html and site/trace.yaml when either changes.
@@ -13,7 +13,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.platypus import KeepTogether, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
-OUT = Path(__file__).resolve().parent.parent/'site/assets/krishna-misra-resume.pdf'
+OUT = Path(__file__).resolve().parent.parent/'krishna-misra-resume.pdf'  # private copy: kept out of site/ so it is never published
 INK, DIM, RULE = HexColor('#111111'), HexColor('#555555'), HexColor('#bbbbbb')
 
 name = ParagraphStyle('name', fontName='Helvetica-Bold', fontSize=20, leading=24, textColor=INK)
@@ -51,7 +51,7 @@ JOBS = [
         ('Data Engineering &amp; AWS Storage', 'Built Python ETL pipelines scaling an Amazon RDS PostgreSQL database from 1M to 4.5M influencer records in 2 months; migrated media assets to AWS S3 while preserving relational references, improving query performance by 80%.'),
     ]),
     ('Business Analyst Intern', 'Remote', 'MedWander', 'August 2024 – November 2024', [
-        ('OCR, NLP &amp; LangChain Pipelines', 'Built a CUDA OCR/NER pipeline (PyTesseract, BERT, RoBERTa, spaCy) lifting speed 30% (1,500+ leads), classified 20k+ keywords with transformers (30% lower vendor cost) and shipped a FastAPI/LangChain chatbot.'),
+        ('OCR, NLP &amp; LangChain Pipelines', 'Built an OCR/NER pipeline (PyTesseract OCR; GPU-accelerated BERT, RoBERTa; spaCy) lifting speed 30% (1,500+ leads), classified 20k+ keywords with transformers (30% lower vendor cost) and shipped a FastAPI/LangChain chatbot.'),
     ]),
 ]
 
@@ -87,9 +87,10 @@ def build(out=OUT):
         head = [pair(title, place, role, role_r, w), pair(company, dates, meta, meta_r, w), Spacer(0, 3)]
         items = [Paragraph(f'<b>{lead}:</b> {text}', bullet, bulletText='•') for lead, text in points]
         story += [KeepTogether(head + items[:1]), *items[1:], Spacer(0, 5)]
-    story += [Paragraph('Technical Skills', section), rule(w), Spacer(0, 5)]
-    story += [Paragraph(f'<b>{k}:</b> {v}', bullet, bulletText='•') for k, v in SKILLS]
-    story += [KeepTogether([Paragraph('Education', section), rule(w), Spacer(0, 5),
+    # Skills and Education move as one block: page 1 must not end on a lone heading.
+    story += [KeepTogether([Paragraph('Technical Skills', section), rule(w), Spacer(0, 5),
+                            *[Paragraph(f'<b>{k}:</b> {v}', bullet, bulletText='•') for k, v in SKILLS],
+                            Paragraph('Education', section), rule(w), Spacer(0, 5),
                             pair('Galgotias University', 'Greater Noida, India', role, role_r, w),
                             pair('B.Tech in Artificial Intelligence &amp; Machine Learning', 'October 2021 – June 2025', meta, meta_r, w)])]
     doc.build(story)

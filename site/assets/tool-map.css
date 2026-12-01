@@ -92,7 +92,8 @@
   white-space:nowrap;
   z-index:1;
 }
-.map-dot.is-left { flex-direction:row-reverse; transform:translate(calc(-100% + 4px), -50%); }
+/* is-flip: tool-map.js flips a right-side label that would be clipped */
+.map-dot.is-left,.map-dot.is-flip { flex-direction:row-reverse; transform:translate(calc(-100% + 4px), -50%); }
 .map-dot::before {
   content:'';
   flex:none;
@@ -104,7 +105,7 @@
   transition:transform .15s ease, background-color .15s ease;
 }
 .map-dot::after { content:''; position:absolute; inset:-8px; } /* bigger tap target than the dot */
-.map-dot span { opacity:.62; padding:0 .2rem; border-radius:2px; }
+.map-dot span { opacity:.9; padding:0 .2rem; border-radius:2px; }
 .map-dot span[data-sim]::after { content:attr(data-sim); margin-left:.4em; color:var(--orange); font:400 .62rem var(--mono); }
 
 .map-dot.is-near,.map-dot[data-in-group],.map-dot.is-lit,.map-dot:hover,.map-dot:focus-visible { color:var(--ink); z-index:2; }

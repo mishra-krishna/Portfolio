@@ -19,7 +19,7 @@ for (const reduced of [true, false]) {
   const replay = doc.querySelector('[data-audit-stream]');
   assert.ok(replay.hidden, 'static proof must hide its replay button until enhanced');
   const original = doc.querySelector('[data-audit-code]').textContent;
-  assert.match(original, /"stat$/);
+  assert.match(original, /"viol$/);
   window.eval(script);
   assert.ok(!replay.hidden);
   replay.click();

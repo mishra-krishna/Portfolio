@@ -14,6 +14,7 @@ async function check() {
     attempts++;
     return new Promise(resolve => { release = resolve; });
   };
+  window.HTMLCanvasElement.prototype.getContext = () => ({ getExtension: () => null });
   const observers = [];
   window.IntersectionObserver = class {
     constructor(callback) { observers.push(callback); }
@@ -43,4 +44,16 @@ async function check() {
   assert.equal(clicks, 2);
   dom.window.close();
 }
-check().catch(error => { console.error(error); process.exitCode = 1; });
+async function noWebgl() {
+  const dom = new JSDOM('<section id="node"><canvas></canvas></section>', { url: 'https://portfolio.test/', runScripts: 'dangerously' });
+  let attempts = 0;
+  dom.window.loadPortfolioScripts = () => { attempts++; return new Promise(() => {}); };
+  dom.window.HTMLCanvasElement.prototype.getContext = () => null;
+  const loader = dom.window.document.createElement('script');
+  loader.textContent = fs.readFileSync('site/assets/hardware-loader.js', 'utf8');
+  dom.window.document.head.append(loader);
+  assert.equal(attempts, 0, 'no 3D download without WebGL');
+  assert.ok('no3d' in dom.window.document.querySelector('#node').dataset);
+  dom.window.close();
+}
+noWebgl().then(check).then(() => console.log('hardware ok')).catch(error => { console.error(error); process.exitCode = 1; });

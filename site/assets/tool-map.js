@@ -18,8 +18,20 @@
   const raf = window.requestAnimationFrame?.bind(window) || (fn => setTimeout(() => fn(performance.now()), 16));
   const caf = window.cancelAnimationFrame?.bind(window) || clearTimeout;
 
+  // Label sides are chosen at build time for a wide map; on a phone a shown label (plus its similarity) can run off the right edge.
+  function fit() {
+    const edge = map.getBoundingClientRect().right;
+    for (const dot of dots.values()) {
+      if (dot.classList.contains('is-left')) continue;
+      dot.classList.remove('is-flip');
+      if (dot.firstElementChild.getBoundingClientRect().right > edge) dot.classList.add('is-flip');
+    }
+  }
+  window.addEventListener('resize', fit);
+
   // Draws a dot's five nearest, with similarity; null clears. Used for the open tool and for hover/focus previews.
   function link(dot) {
+    queueMicrotask(fit); // after the near labels and their similarities are shown
     for (const other of dots.values()) {
       other.classList.remove('is-near');
       other.firstElementChild.removeAttribute('data-sim');

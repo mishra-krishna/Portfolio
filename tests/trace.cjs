@@ -24,7 +24,7 @@ for (const fig of figs) {
   const shown = [...fig.querySelectorAll('[data-show]')].filter(el => !el.hidden);
   assert.deepEqual(shown.map(el => el.dataset.show), [last.dataset.state], 'exactly the chosen state is visible');
 }
-assert.equal(window.document.querySelectorAll('[data-dots] i').length, 1250);
+assert.equal(window.document.querySelectorAll('[data-dots] i').length, 250);
 // The quote resolver is real logic: check each rung of the ladder and each guard.
 const resolve = window.__resolveQuote;
 const src = 'There’s no guarantee you’ll get a refund, and our fee is 39.9% of what you recover.';

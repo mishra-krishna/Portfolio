@@ -53,7 +53,7 @@
     <div class="skills-copy">
       <span class="chapter-no" aria-hidden="true"><b>II</b>Tools</span><h2>Every tool I’ve shipped with.</h2>
       <p>The trace is what I built; this is what I built it with. Tools sit near tools that do similar work.</p>
-      <a class="btn-rule" href="/skills/redis/">Inspect Redis and Lua</a>
+      <a class="trace-link" href="/skills/redis/">Start with Redis →</a>
     </div>
     {% include "tool-map.html" %}
     <div id="skill-card">{{ panel_html|safe }}</div>
@@ -92,10 +92,10 @@
       <p class="kbd-lede">In rotation. Pick a board and type.</p>
     </div>
     <div class="kbd-controls-open">
-      <div class="kbd-tabs" role="tablist" aria-label="Three mechanical keyboard builds">
-        <button type="button" role="tab" aria-selected="true" data-board="sapphire">Sapphire</button>
-        <button type="button" role="tab" aria-selected="false" data-board="miku">Tokyo 01</button>
-        <button type="button" role="tab" aria-selected="false" data-board="porcelain">Porcelain</button>
+      <div class="kbd-tabs" role="group" aria-label="Three mechanical keyboard builds">
+        <button type="button" aria-pressed="true" data-board="sapphire">Sapphire</button>
+        <button type="button" aria-pressed="false" data-board="miku">Tokyo 01</button>
+        <button type="button" aria-pressed="false" data-board="porcelain">Porcelain</button>
       </div>
       <div class="kbd-sub-triggers">
         <button type="button" class="kbd-inline-btn" data-kbd-synth aria-pressed="false">Synth: Switches</button>
@@ -152,7 +152,7 @@
           <div class="spines" role="group" aria-label="Reading shelf">
             {# Passes two and three are visual copies so the drift loops seamlessly. #}
             {% for copy in [false, true, true] %}{% for id, author, title, num, h, bg, ink in shelf %}
-            <button type="button" class="spine-btn{% if loop.first %} is-active{% endif %}" data-book="{{ id }}" style="--spine-h:{{ h }};--spine-bg:{{ bg }};--spine-ink:{{ ink }}"{% if copy %} data-shelf-copy aria-hidden="true" tabindex="-1"{% endif %}>
+            <button type="button" class="spine-btn{% if loop.first %} is-active{% endif %}" aria-pressed="{{ 'true' if loop.first else 'false' }}" data-book="{{ id }}" style="--spine-h:{{ h }};--spine-bg:{{ bg }};--spine-ink:{{ ink }}"{% if copy %} data-shelf-copy aria-hidden="true" tabindex="-1"{% endif %}>
               <span class="spine-author">{{ author }}</span>
               <strong>{{ title }}</strong>
               <span class="spine-num">{{ num }}</span>
@@ -173,7 +173,7 @@
         <div class="specimen-open" data-tilt data-tilt-max="7">
           {% if medal %}
           <button type="button" class="medal-flip-btn" data-medal-flip aria-pressed="false" aria-label="Flip Giovanni del Cavino bronze medal">
-            <span class="medal-face medal-front"><img src="/assets/medal.webp" alt="Giovanni del Cavino’s bronze medal depicting Marcus Aurelius" width="96" height="96"></span>
+            <span class="medal-face medal-front"><img src="/assets/medal.webp" loading="lazy" alt="Giovanni del Cavino’s bronze medal depicting Marcus Aurelius" width="96" height="96"></span>
             <span class="medal-face medal-back" aria-hidden="true"><span>MARCUS<br>AURELIUS<br>MET<br>2023.569.58</span></span>
           </button>
           {% endif %}
@@ -206,13 +206,13 @@
           </div>
           <div class="pi-cam-row" role="group" aria-label="Raspberry Pi camera angles">
             <span class="pi-cam-label">Angle</span>
-            <button type="button" class="pi-cam-link" data-pi-cam="top">Top</button>
+            <button type="button" class="pi-cam-link" aria-pressed="false" data-pi-cam="top">Top</button>
             <span aria-hidden="true">/</span>
-            <button type="button" class="pi-cam-link" data-pi-cam="soc">Silicon</button>
+            <button type="button" class="pi-cam-link" aria-pressed="false" data-pi-cam="soc">Silicon</button>
             <span aria-hidden="true">/</span>
-            <button type="button" class="pi-cam-link" data-pi-cam="ports">Ports</button>
+            <button type="button" class="pi-cam-link" aria-pressed="false" data-pi-cam="ports">Ports</button>
             <span aria-hidden="true">/</span>
-            <button type="button" class="pi-cam-link is-active" data-pi-cam="reset">Orbit</button>
+            <button type="button" class="pi-cam-link is-active" aria-pressed="true" data-pi-cam="reset">Orbit</button>
           </div>
         </div>
         <canvas id="pi-3d-canvas" role="img" aria-label="Interactive 3D Raspberry Pi 4 Model B — drag to orbit or click components"></canvas>

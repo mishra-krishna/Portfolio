@@ -366,6 +366,9 @@
     margin-top: 1.25rem;
     gap: 1.5rem;
   }
+  .cv-item[hidden] {
+    display: block !important; /* a filter left on must not print a partial résumé */
+  }
   .cv-item {
     break-inside: avoid;
     page-break-inside: avoid;

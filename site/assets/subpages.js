@@ -188,6 +188,7 @@
 
       const deck = document.createElement('div');
       deck.className = 'ad-fan-cards';
+      deck.setAttribute('role', 'img');
       deck.setAttribute('aria-label', `${cards} carousel cards`);
       const spread = cards > 1 ? Math.min(26, 60 / (cards - 1)) : 0;
       const offsetX = cards > 1 ? Math.min(11, 78 / (cards - 1)) : 0;
@@ -219,8 +220,8 @@
       const summary = document.createElement('div');
       summary.className = 'ad-fan-summary';
       summary.innerHTML =
-        `<span>Exhaustive: ${cards} × ${heads} × ${texts} = ${exhaustive} full renders</span>` +
-        `<span>Decomposed: ${cards} + ${heads} + ${texts} + 2 combination checks = ${decomposed} passes</span>`;
+        `<span>Exhaustive: ${cards} × ${heads} × ${texts} = ${exhaustive} model calls</span>` +
+        `<span>Decomposed: ${cards} + ${heads} + ${texts} + 2 combination checks = ${decomposed} model calls</span>`;
 
       fan.append(grid, summary);
     }
@@ -244,14 +245,13 @@
     function syncButton() {
       toggleBtn.textContent = running ? 'Pause expiry' : 'Resume expiry';
       toggleBtn.classList.toggle('is-active', running);
-      toggleBtn.setAttribute('aria-pressed', String(running));
       if (meta) {
         const hasOutage = Boolean(grid.querySelector('.slot-cell.is-warn'));
         if (hasOutage) {
           meta.textContent = 'Redis is down · leases stay put until it recovers';
         } else {
           meta.textContent = running
-            ? 'Leases expire on their own and return to the pool'
+            ? 'Finished jobs release their slots; the TTL reclaims any a dead worker held'
             : 'Expiry paused · leased slots stay held';
         }
       }
@@ -503,6 +503,14 @@
     if (!REDUCED_MOTION) btn.hidden = false;
   }
   initTrace();
+
+  // A link back from a write-up (/#span-…) lands on a moment; open its story if it is folded.
+  const unfold = () => {
+    const fold = location.hash && document.getElementById(location.hash.slice(1))?.querySelector(':scope > .trace-fold');
+    if (fold) fold.open = true;
+  };
+  unfold();
+  addEventListener('hashchange', unfold);
 
   // Quote resolver: exact → normalized → fuzzy (≥85) with negation, number and coverage guards.
   const QR = (() => {

@@ -30,4 +30,11 @@
   }, { rootMargin: '-50% 0px -50% 0px' });
   chapters.forEach(c => io.observe(c));
   setActive(null);
+  // The pill floats over the bottom of the screen; step aside while something tappable is there, or it eats the tap.
+  const under = new Set();
+  const tuck = new IntersectionObserver(entries => {
+    entries.forEach(e => e.isIntersecting ? under.add(e.target) : under.delete(e.target));
+    next.classList.toggle('is-tucked', under.size > 0);
+  }, { rootMargin: '-80% 0px 0px 0px' });
+  document.querySelectorAll('.tool-map, #kbd-3d-canvas, .kbd-meta-open, .pi-3d-open').forEach(el => tuck.observe(el));
 })();

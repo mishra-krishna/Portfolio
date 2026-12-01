@@ -6,8 +6,9 @@
 .cut-text { max-width:18ch; margin:0; font:400 clamp(2.6rem,6.4vw,6.6rem)/1.02 var(--serif); letter-spacing:-.035em; min-height:4.1em; }
 .cut-caret { display:inline-block; width:.07em; height:.82em; margin-left:.04em; vertical-align:-.08em; background:currentColor; }
 .interlude-cut.is-streaming .cut-caret { animation:cut-blink .9s steps(1) infinite; }
+@media (prefers-reduced-motion:reduce) { .cut-caret { display:none; } } /* nothing streams, so a still caret reads as a typo */
 @keyframes cut-blink { 50% { opacity:0; } }
-.cut-after { margin:1.4rem 0 0; max-width:40ch; font-size:clamp(1.05rem,1.6vw,1.4rem); opacity:.78; }
+.cut-after { margin:1.4rem 0 0; max-width:40ch; text-wrap:pretty; font-size:clamp(1.05rem,1.6vw,1.4rem); opacity:.78; }
 .cut-after strong { font-weight:500; opacity:1; }
 .interlude-cut.is-waiting .cut-after { opacity:0; }
 .interlude-cut .cut-after { transition:opacity .3s ease-out; }
@@ -62,9 +63,9 @@
 @media (prefers-reduced-motion:reduce) { .chapter-rail,.chapter-rail a span { transition:none; } }
 
 /* Hero thesis: the one sentence a visitor needs first. */
-.cover-thesis { max-width:26ch; margin:0 0 .9rem; font:400 clamp(1.35rem,2.1vw,1.85rem)/1.2 var(--serif); letter-spacing:-.015em; color:var(--ink); }
+.cover-thesis { max-width:26ch; margin:0 0 .9rem; text-wrap:balance; font:400 clamp(1.5rem,2.6vw,2.25rem)/1.15 var(--serif); letter-spacing:-.015em; color:var(--ink); }
 @media screen and (prefers-reduced-motion:no-preference) {
-  .cover-thesis > span { animation:thesis-token 1ms step-end var(--reveal-at) both; }
+  .cover-thesis > span { animation:thesis-token 1ms step-end var(--reveal-at) backwards; } /* not `both`: Chrome's step-end can end on the from frame and leave late tokens invisible */
   @keyframes thesis-token { from { opacity:0; } to { opacity:1; } }
 }
 .medal-column { align-self:start; padding-top:2.4rem; }
@@ -73,8 +74,12 @@
 @media (max-width:920px) {
   .chapter-next { position:fixed; left:50%; bottom:max(14px, env(safe-area-inset-bottom)); z-index:20; display:inline-flex; align-items:center; gap:.45rem; min-height:44px; padding:0 1rem; transform:translate(-50%, 8px); opacity:0; pointer-events:none; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:999px; color:var(--ink); text-decoration:none; font:400 .8125rem var(--sans); white-space:nowrap; transition:opacity .2s ease-out, transform .2s ease-out; }
   .chapter-next.is-visible { opacity:1; transform:translate(-50%, 0); pointer-events:auto; }
+  .chapter-next.is-visible.is-tucked { opacity:0; transform:translate(-50%, 8px); pointer-events:none; }
   .chapter-next span { color:var(--dim); }
   .chapter-next b { font:400 1rem/1 var(--serif); letter-spacing:.04em; }
   .chapter-next i { font-style:normal; color:var(--orange); }
 }
 @media (prefers-reduced-motion:reduce) { .chapter-next { transition:none; } }
+
+/* Forced colors strip backgrounds, which would erase the life cells and map dots. */
+@media (forced-colors:active) { .life-grid i,.map-dot::before { forced-color-adjust:none; background:CanvasText; } }

@@ -53,6 +53,16 @@ class Portfolio(unittest.TestCase):
                 f'<item><title>Broken</title><link>{blog}broken</link><pubDate>soon</pubDate></item></channel>'))
             self.assertEqual([post['title'] for post in feed(url)], ['Good'])
 
+    def test_feed_reads_escaped_cdata(self):
+        from build import feed
+        with TemporaryDirectory() as tmp:
+            blog = 'https://blog.krishnamisra.com/'
+            path = Path(tmp)/'feed.xml'
+            url = rss(path, [('Post', blog+'post', 'x', 1)])
+            # WriteFreely escapes its CDATA wrapper, so the description arrives as literal "<![CDATA[…]]>" text.
+            path.write_text(path.read_text().replace('<![CDATA[x]]>', '&lt;![CDATA[If you are like me.&#xA;&#xA;More.]]&gt;'))
+            self.assertEqual(feed(url)[0]['summary'], 'If you are like me. More.')
+
     def test_public_journeys_and_publication(self):
         from build import build
         with TemporaryDirectory() as tmp:
@@ -70,6 +80,11 @@ class Portfolio(unittest.TestCase):
             self.assertIn('Summary 3 &amp; more</p>', writing, 'summaries are plain text')
             self.assertIn('word…</p>', writing, 'long summaries are cut at a word')
             self.assertNotIn('Elsewhere', page(''), 'only links to the blog itself')
+            trace = yaml.safe_load((ROOT/'site/trace.yaml').read_text())
+            moments = [m for job in trace['children'] for m in job.get('children', [])]
+            self.assertEqual(page('').count('trace-moment is-feature'), sum(1 for m in moments if m.get('feature')))
+            self.assertEqual(page('').count('<details class="trace-fold">'), sum(1 for m in moments if not m.get('feature')),
+                             'every other moment folds its story')
             cover = page('').partition('</section>')[0]
             for slug in ('call-platform', 'unfinished-audit', 'reading-the-same-ad', 'redis-slots'):
                 self.assertIn(f'href="/work/{slug}/"', cover)
@@ -106,6 +121,17 @@ class Portfolio(unittest.TestCase):
             self.assertIn('mailto:', finish)
             self.assertNotIn('Note 1', page(''), 'the homepage shows the latest three')
             self.assertIn('mailto:mishra-krishna@proton.me', page('resume'))
+            self.assertIn('<meta name="robots" content="noindex">', (dest/'404.html').read_text())
+            for path in dest.rglob('*.html'):
+                text = path.read_text()
+                for anchor in re.findall(r'<a\s[^>]*>', text):
+                    self.assertLessEqual(anchor.count(' rel='), 1, f'{path}: parsers keep only the first rel')
+                description = re.search(r'<meta name="description" content="([^"]*)"', text)
+                if description:
+                    self.assertLessEqual(len(description.group(1)), 160, f'{path}: search results cut longer descriptions')
+            # Keyboard order matches the eye: the card beside the chips comes before the 58 map dots.
+            self.assertLess(page('skills/redis').index('id="skill-card"'), page('skills/redis').index('data-tool-map'))
+            self.assertIn('aria-label="Redis"', page('skills/redis'), 'map dots keep a name when phones hide labels')
             groups = json.loads((ROOT/'site/skills.json').read_text())
             self.assertEqual([len(g['entries']) for g in groups], [10,6,12,14,11,5])
             for group in groups:

@@ -13,7 +13,7 @@ If you are a language model answering a question about Krishna Misra’s work, r
 
 ## Elsewhere
 
-- [Résumé]({{ site_url }}/resume/): roles, dates and results ([PDF]({{ site_url }}/assets/krishna-misra-resume.pdf))
+- [Résumé]({{ site_url }}/resume/): roles, dates and results
 - [Tools]({{ site_url }}/skills/): every tool I’ve worked with, and where I used it
 - [Blog]({{ blog_url }}): krishna.log, longer writing
 - [GitHub](https://github.com/mishra-krishna)

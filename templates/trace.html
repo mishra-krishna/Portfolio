@@ -1,12 +1,18 @@
 {% macro readout(s, cls='') %}{% if s.get('readout') %}{% set a, arrow, b = s.readout.partition(' → ') %}<p class="trace-readout{{ cls }}"><span class="trace-num">{% if b %}<span class="is-from">{{ a }}</span><span class="is-arrow"> → </span><span class="is-to">{{ b }}</span>{% else %}<span class="is-to">{{ a }}</span>{% endif %}</span>{% if s.get('note') %}<span class="trace-note">{{ s.note }}</span>{% endif %}</p>{% endif %}{% endmacro %}
 {% macro body(s) %}<div class="trace-body">{{ s.body }}{% if s.get('link') %}<a class="trace-link" href="{{ s.link }}">Read the write-up →</a>{% endif %}</div>
 {% if s.get('figure') %}<details class="trace-more"><summary>{{ s.figure_label }}</summary>{% if s.figure == 'unfinished-audit' %}{% include "audit-proof.html" %}{% else %}{% include "trace-figures/" ~ s.figure ~ ".html" %}{% endif %}</details>{% endif %}{% endmacro %}
+{# Featured moments carry the proof and stay open; the rest show headline and number, with the story a click away. #}
 {% macro moment(s, job) %}
-<article class="trace-moment" id="span-{{ s.id }}" data-status="{{ s.status }}" data-reveal{% if s.get('at') %} data-at="{{ s.at }}" data-when="{{ s.began }}" data-job="{{ job.id }}"{% endif %}>
+<article class="trace-moment {{ 'is-feature' if s.get('feature') else 'is-minor' }}" id="span-{{ s.id }}" data-status="{{ s.status }}" data-reveal{% if s.get('at') %} data-at="{{ s.at }}" data-when="{{ s.began }}" data-job="{{ job.id }}"{% endif %}>
   <p class="trace-time">{% if s.get('when') %}<span class="trace-when">{{ s.when }}</span>{% endif %}<code class="trace-name">{{ s.name }}</code>{% if s.status == 'error' %}<span class="trace-status is-error">✕ {{ s.reason }}</span>{% elif s.status == 'running' %}<span class="trace-status is-running"><i class="trace-live" aria-hidden="true"></i>running</span>{% endif %}</p>
+  {% if s.get('feature') %}
   <h4 class="trace-headline">{{ s.headline }}</h4>
   {{ readout(s) }}
   {{ body(s) }}
+  {% else %}
+  <details class="trace-fold"><summary><h4 class="trace-headline">{{ s.headline }}</h4></summary>{{ body(s) }}</details>
+  {{ readout(s) }}
+  {% endif %}
 </article>
 {% endmacro %}
 {% macro job(s, short=false) %}
@@ -29,7 +35,7 @@
   <div class="wrap">
     <header class="proof-intro">
       <div><span class="chapter-no" aria-hidden="true"><b>I</b>Work</span><h2 id="trace-heading">How the work ran.</h2></div>
-      <p>Two years, four companies: from OCR models as an intern to running a live AI platform alone.</p>
+      <p>Two years, four companies: from OCR models as an intern to running an AI platform alone.</p>
     </header>
     <div class="trace" role="group" aria-label="Career trace, {{ trace.start }} to {{ trace.end }}">
       <div class="trace-axis" data-reveal>

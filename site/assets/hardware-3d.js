@@ -187,6 +187,9 @@
       try {
         renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
       } catch {
+        const section = canvas.closest('section');
+        delete section.dataset.kbdLoading;
+        section.dataset.no3d = ''; // the probe passed but the renderer failed: same fallback as no WebGL
         return;
       }
       start(renderer);
@@ -490,7 +493,7 @@
         m.material[2].map = makeLabelTexture(bg, fg, m.userData.lbl, m.userData.sub, m.userData.u);
         m.material[2].needsUpdate = true;
       });
-      document.querySelectorAll('[data-board]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.board === name)));
+      document.querySelectorAll('[data-board]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.board === name)));
       if (statusEl) statusEl.textContent = SWITCH_SPECS[name].label;
       drawOled();
 

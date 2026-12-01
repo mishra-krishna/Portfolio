@@ -14,7 +14,7 @@ children:
     end: 2024-11
     status: ok
     body: |
-      First contact with models in production-shaped work. CUDA-assisted OCR and entity extraction with PyTesseract, BERT, RoBERTa and spaCy, plus a LangChain and FastAPI chatbot.
+      First contact with models in production-shaped work. OCR with PyTesseract, then GPU-accelerated entity extraction with BERT, RoBERTa and spaCy, plus a LangChain and FastAPI chatbot.
 
   - id: anagram
     name: anagram.etl
@@ -110,6 +110,7 @@ children:
           The SDK silently re-encoded every image to PNG: **0.9–3.4 s** of CPU per asset, blocking the event loop. After the fix it takes **~0.1 ms**, with byte-identical regression tests.
       - id: evidence-recovery
         name: evidence.recovery
+        feature: true
         headline: "Cited quotes that couldn’t be found: 0/9 to 9/9"
         status: ok
         readout: "0/9 → 9/9"
@@ -130,6 +131,7 @@ children:
           I designed the scoring used across calls, images, video and text. Severity comes from the client’s rule, never from the model. When several violations share one piece of evidence, each extra one counts for less. In June 2026 I took the model’s confidence out of the score.
       - id: false-pass
         name: scorer.false_pass
+        feature: true
         headline: "A model ran out of words, and the audit passed"
         start: 2026-07
         end: 2026-07
@@ -144,6 +146,7 @@ children:
         link: /work/unfinished-audit/
       - id: dashboard-average
         name: dashboard.average
+        feature: true
         headline: "A dashboard average that was quietly wrong"
         start: 2026-08
         end: 2026-08
@@ -172,7 +175,7 @@ children:
   - id: auditsail
     name: auditsail.ai
     company: AuditSail
-    headline: "Running a live AI platform alone"
+    headline: "Running an AI platform alone"
     role: Founding AI Engineer · solo
     start: 2026-09
     end: 2026-11
@@ -184,14 +187,15 @@ children:
     children:
       - id: library
         name: lib.adoption
-        headline: "A shared library nobody used, until it did"
+        feature: true
+        headline: "One shared library under nine services"
         start: 2026-09
         end: 2026-11
         status: ok
         readout: "9 services"
         note: "on one library, 19 releases"
         body: |
-          My first shared library was a broad SDK with 315 tests, and nobody adopted it. I narrowed it to the contract around the model call: *the library owns the contract, the service owns its dependencies*. **19 releases** later, **9 services** run on it, and one release corrected a ~2× cost over-estimate everywhere at once.
+          I prototyped a broad SDK first, with 315 tests, to find where the boundary belonged. What shipped is narrower: the contract around the model call. *The library owns the contract, the service owns its dependencies*. **19 releases** later, **9 services** run on it, the pilot service alone dropped **627 lines** of its own error contract, and one release corrected a ~2× cost over-estimate everywhere at once.
       - id: guideline-agent
         name: agent.guidelines
         headline: "An agent that writes the rules the audits run on"
@@ -216,14 +220,15 @@ children:
           Onboarding reads a company’s own website and prefills its UK registration numbers: FCA, SRA, Companies House, ICO. A number the model reports is kept only if it appears word for word on a page it scraped.
       - id: bundle
         name: bundle.decompose
-        headline: "1,250 model calls, down to 22"
+        feature: true
+        headline: "250 model calls, down to 22"
         start: 2026-11
         end: 2026-11
         status: ok
-        readout: "1,250 → 22"
-        note: "model calls; $1.27 → $0.17"
+        readout: "250 → 22"
+        note: "model calls"
         figure: calls-collapse
-        figure_label: "Show 1,250 calls become 22"
+        figure_label: "Show 250 calls become 22"
         body: |
-          A full social ad bundle has 1,250 combinations to check. Reading each piece once and combining facts in code needs **22 model calls**. On a real fixture it cost **$0.17 instead of $1.27**, with 10/10 agreement on rule status. A model that stops early now splits the batch and retries; anything still undecided is marked undetermined, not compliant.
+          A full social ad bundle has 250 combinations to check. Reading each piece once and combining facts in code needs **22 model calls**. On a real fixture it cost **$0.17 instead of $1.27**, with 10/10 agreement on rule status. A model that stops early now splits the batch and retries; anything still undecided is marked undetermined, not compliant.
         link: /work/reading-the-same-ad/

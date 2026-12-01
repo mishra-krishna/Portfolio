@@ -74,7 +74,7 @@
 
     if (e.key.length === 1 && /[a-z0-9]/i.test(e.key)) {
       buffer = (buffer + e.key.toLowerCase()).slice(-14);
-      if (buffer.endsWith('miku') || buffer.endsWith('01')) {
+      if (buffer.endsWith('miku')) { // not '01': typing 2001 switched boards
         buffer = '';
         window.dispatchEvent(new CustomEvent('atelier:board', { detail: { board: 'miku' } }));
         playChime([659.25, 783.99, 987.77, 1318.51, 1567.98]);
@@ -181,7 +181,7 @@
   }
   document.querySelectorAll('[data-book]').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('[data-book]').forEach(b => b.classList.toggle('is-active', b.dataset.book === btn.dataset.book));
+      document.querySelectorAll('[data-book]').forEach(b => { const on = b.dataset.book === btn.dataset.book; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on)); });
       const info = BOOKS[btn.dataset.book];
       if (shelfNote && info) shelfNote.innerHTML = `<cite>${info.title}</cite><p>${info.note}</p>${info.diff || ''}`;
       playDiff();
@@ -211,8 +211,9 @@
       bundleSim.querySelector('[data-val-cards]').textContent = vals.cards;
       bundleSim.querySelector('[data-val-heads]').textContent = vals.heads;
       bundleSim.querySelector('[data-val-texts]').textContent = vals.texts;
-      bundleSim.querySelector('[data-ex-calls]').textContent = `${exhaustive} model calls`;
-      bundleSim.querySelector('[data-dec-calls]').textContent = `${decomposed} calls (${ratio}× fewer)`;
+      bundleSim.querySelector('[data-ex-calls]').textContent = `${exhaustive} model call${exhaustive === 1 ? '' : 's'}`;
+      // A tiny ad has nothing to decompose; don't claim a 0.2× "saving".
+      bundleSim.querySelector('[data-dec-calls]').textContent = `${decomposed} calls` + (exhaustive > decomposed ? ` (${ratio}× fewer)` : ' (no saving at this size)');
       bundleSim.querySelector('.bar-dec').style.width = `${Math.max(8, Math.min(100, (decomposed / exhaustive) * 100))}%`;
     };
     bundleSim.querySelectorAll('[data-slider]').forEach(sl => {
@@ -239,6 +240,7 @@
     redisSim.querySelectorAll('[data-redis-act]').forEach(btn => {
       btn.addEventListener('click', () => {
         const act = btn.dataset.redisAct;
+        busyCells = grid.querySelectorAll('.is-busy,.is-warn').length; // subpages.js expires leases in the DOM
         if (act === 'burst') busyCells = Math.min(50, busyCells + 8);
         const before = busyCells;
         if (act === 'crash') busyCells = Math.max(4, busyCells - 6);

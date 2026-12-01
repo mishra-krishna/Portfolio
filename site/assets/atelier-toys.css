@@ -374,6 +374,8 @@
   font-weight: 600;
 }
 
+.atelier-cli-cmd-line { overflow-wrap: anywhere; }
+
 .atelier-cli-out {
   margin: 0;
   white-space: pre-wrap;

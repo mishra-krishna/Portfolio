@@ -510,6 +510,7 @@
   let cliInputEl = null;
   let cliBodyEl = null;
   let lastFocusBeforeCli = null;
+  let cliOpenedAt = 0;
   let cliUnlockedOnce = false;
   const cliHistory = [];
   let cliHistoryIdx = -1;
@@ -640,7 +641,7 @@
           '  Models / Audio : Gemini 2.5 Flash · WhisperX · pyannote · AssemblyAI',
           '  Contracts      : Python · FastAPI · Pydantic · auditsail_ai (9 services)',
           '  Concurrency    : Redis/Lua semaphore (500 concurrent jobs, SQS TTL sync)',
-          '  Data / Storage : PostgreSQL on RDS (1M -> 4.5M ETL) · S3 · CUDA OCR',
+          '  Data / Storage : PostgreSQL on RDS (1M -> 4.5M ETL) · S3 · OCR + GPU NER',
           '  Results:',
           '    - Call platform : 40+ call centers · 2.5M+ recordings ingested',
           '    - Ad bundle POC : $1.27 exhaustive -> $0.17 decomposed (10/10 rule agreement)',
@@ -773,7 +774,7 @@
 
     cliDialog.querySelector('.atelier-cli-close').addEventListener('click', closeCli);
     cliDialog.addEventListener('click', e => {
-      if (e.target === cliDialog) closeCli();
+      if (e.target === cliDialog && performance.now() - cliOpenedAt > 300) closeCli(); // the 2nd click of a double-click lands on the backdrop
     });
     cliDialog.addEventListener('close', () => {
       if (lastFocusBeforeCli && typeof lastFocusBeforeCli.focus === 'function') {
@@ -836,6 +837,7 @@
     lastFocusBeforeCli = document.activeElement;
     if (typeof cliDialog.showModal === 'function') {
       cliDialog.showModal();
+      cliOpenedAt = performance.now();
     } else {
       cliDialog.setAttribute('open', '');
     }
@@ -1060,6 +1062,7 @@
       }
 
       if (hasOpenModalDialog()) return;
+      if (e.target.id === 'kbd-3d-canvas') return; // typing on the 3D keyboard must not toggle the grid or HUD
 
       // Shift+P toggles Client Telemetry HUD
       if (e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey && (e.code === 'KeyP' || e.key === 'P')) {
