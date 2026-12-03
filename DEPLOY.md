@@ -47,7 +47,9 @@ server {
 
     # The hash is the one inline script (the theme switch in templates/base.html). Editing that line changes it:
     # recompute with the snippet under "Verify" below. Inline style="" attributes need 'unsafe-inline' for styles.
-    set $csp "default-src 'self'; script-src 'self' 'sha256-crg9w8oAUVLdFcna0bJP6fmNl9M/kODJy4cBMe+Hlaw='; style-src 'self' 'unsafe-inline'; img-src 'self' blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'";
+    # The per-request nonce is for Cloudflare: its bot-detection script is inline and differs on every response, so no hash
+    # can cover it, but Cloudflare copies a header nonce onto the scripts it injects. The site's own scripts don't use it.
+    set $csp "default-src 'self'; script-src 'self' 'sha256-crg9w8oAUVLdFcna0bJP6fmNl9M/kODJy4cBMe+Hlaw=' 'nonce-$request_id'; style-src 'self' 'unsafe-inline'; img-src 'self' blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'";
     add_header Content-Security-Policy $csp always;
     add_header X-Content-Type-Options nosniff always;
     add_header Referrer-Policy strict-origin-when-cross-origin always;
