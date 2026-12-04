@@ -427,17 +427,13 @@
     });
   }
 
-  // The trace reads on scroll. Entries rise in once as they arrive; the axis marker sits on the month you're reading;
-  // ↻ Replay sweeps the whole axis in eight seconds, lighting each moment as it passes. Any visitor input stops it.
+  // The trace reads on scroll. Entries rise in once as they arrive; the axis marker sits on the month you're reading.
   function initTrace() {
     const trace = document.querySelector('.trace');
     if (!trace || !('IntersectionObserver' in window)) return;
     const axis = trace.querySelector('.trace-axis');
     const pos = axis.querySelector('[data-trace-pos]');
-    const btn = axis.querySelector('[data-trace-replay]');
-    const label = btn.textContent;
     const marks = [...axis.querySelectorAll('[data-at]')].sort((a, b) => a.dataset.at - b.dataset.at);
-    let reading = null, sweeping = false, raf = 0, timer = 0;
 
     const show = el => {
       axis.classList.toggle('has-pos', !!el);
@@ -448,9 +444,7 @@
     };
     // A zero-height band a third of the way down the screen: whichever entry crosses it is the one being read.
     const band = new IntersectionObserver(entries => entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      reading = e.target;
-      if (!sweeping) show(reading);
+      if (e.isIntersecting) show(e.target);
     }), { rootMargin: '-35% 0px -65% 0px' });
     trace.querySelectorAll(':is(article, header)[data-at]').forEach(el => band.observe(el));
 
@@ -465,49 +459,17 @@
       });
       trace.classList.add('has-reveal');
     }
-
-    const stop = () => {
-      sweeping = false;
-      cancelAnimationFrame(raf);
-      clearTimeout(timer);
-      axis.classList.remove('is-sweeping');
-      marks.forEach(m => m.classList.remove('is-lit'));
-      btn.textContent = label;
-      btn.setAttribute('aria-pressed', 'false');
-      ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(t => removeEventListener(t, onUser, true));
-      show(reading);
-    };
-    const onUser = e => { if (e.type === 'wheel' || e.target !== btn) stop(); };
-    btn.addEventListener('click', () => {
-      if (sweeping) { stop(); return; }
-      sweeping = true;
-      btn.textContent = '■ Stop';
-      btn.setAttribute('aria-pressed', 'true');
-      axis.classList.add('is-sweeping', 'has-pos');
-      marks.forEach(m => m.classList.remove('is-current'));
-      ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, onUser, { capture: true, passive: true }));
-      let i = 0;
-      const t0 = performance.now();
-      const frame = now => {
-        const at = Math.min(1, (now - t0) / 8000) * 100;
-        axis.style.setProperty('--at', at);
-        for (; i < marks.length && +marks[i].dataset.at <= at; i++) {
-          marks[i].classList.add('is-lit');
-          pos.textContent = marks[i].dataset.label;
-        }
-        if (at < 100) raf = requestAnimationFrame(frame);
-        else timer = setTimeout(stop, 1600);
-      };
-      raf = requestAnimationFrame(frame);
-    });
-    if (!REDUCED_MOTION) btn.hidden = false;
   }
   initTrace();
 
-  // A link back from a write-up (/#span-…) lands on a moment; open its story if it is folded.
+  // A link back from a write-up (/#span-…) lands on a moment; open its story, and its job's "more" fold if it sits in one.
   const unfold = () => {
-    const fold = location.hash && document.getElementById(location.hash.slice(1))?.querySelector(':scope > .trace-fold');
-    if (fold) fold.open = true;
+    const el = document.getElementById(location.hash.slice(1));
+    const fold = el?.querySelector(':scope > .trace-fold');
+    if (!fold) return;
+    fold.open = true;
+    const rest = el.closest('.trace-rest');
+    if (rest && !rest.open) { rest.open = true; el.scrollIntoView(); }
   };
   unfold();
   addEventListener('hashchange', unfold);

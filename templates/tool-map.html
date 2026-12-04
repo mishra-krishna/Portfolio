@@ -23,7 +23,7 @@
       </div>
       <nav aria-label="All {{ tool_map.tools|length }} tools, placed by meaning">
         {% for g in groups %}{% for e in g.entries %}{% set t = tool_map.tools[e.slug] %}
-        <a aria-label="{{ e.name }}" class="map-dot{% if t.side == 'left' %} is-left{% endif %}{% if e.slug in near %} is-near{% endif %}" href="/skills/{{ e.slug }}/" data-group="{{ g.slug }}" data-near="{{ t.near|join(' ') }}" data-sims="{{ t.sims|join(' ') }}" data-x="{{ t.x }}" data-y="{{ t.y }}" data-tx="{{ t.tx }}" data-ty="{{ t.ty }}" data-year="{{ e.year }}" style="--x:{{ t.x }}%;--y:{{ t.y }}%;--i:{{ loop.index0 }}"{% if e.slug == active %} aria-current="page"{% endif %}{% if g.slug == open_group %} data-in-group{% endif %}><span{% if e.slug in near %} data-sim="{{ "%.2f"|format(tool_map.tools[active].sims[near.index(e.slug)]) }}"{% endif %}>{{ e.name }}</span></a>
+        <a aria-label="{{ e.name }}" class="map-dot{% if t.side == 'left' %} is-left{% endif %}{% if e.slug in near %} is-near{% endif %}" href="/skills/{{ e.slug }}/" data-group="{{ g.slug }}" data-near="{{ t.near|join(' ') }}" data-sims="{{ t.sims|join(' ') }}" data-x="{{ t.x }}" data-y="{{ t.y }}" data-tx="{{ t.tx }}" data-ty="{{ t.ty }}" data-year="{{ e.year }}" style="--x:{{ t.x }};--y:{{ t.y }};--i:{{ loop.index0 }}"{% if e.slug == active %} aria-current="page"{% endif %}{% if g.slug == open_group %} data-in-group{% endif %}><span{% if e.slug in near %} data-sim="{{ "%.2f"|format(tool_map.tools[active].sims[near.index(e.slug)]) }}"{% endif %}>{{ e.name }}</span></a>
         {% endfor %}{% endfor %}
       </nav>
     </div>

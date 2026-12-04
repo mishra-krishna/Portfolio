@@ -583,7 +583,7 @@
           '  whoami       Identity, thesis & public contact',
           '  stack        AI engineering stack & verified benchmarks',
           '  os           Manjaro, Pop!_OS, CalyxOS & Raspberry Pi node',
-          '  books        Reading shelf, classical Rome & Miku 01',
+          '  books        Reading shelf & the Cavino medal',
           '  secrets      Discovery Vault progress',
           '  grid         Toggle the 12-column proportion grid',
           '  clear        Clear terminal scrollback',

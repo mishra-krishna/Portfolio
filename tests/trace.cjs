@@ -46,3 +46,14 @@ const fig = window.document.querySelector('[data-quote-resolver]');
 fig.querySelector('[data-q*="9.39"]').click();
 assert.equal(fig.dataset.verdict, 'rejected');
 console.log('trace figures ok');
+// A write-up's back link (/#span-build-then-buy) opens the job's "more" fold and the moment's own fold.
+{
+  const d = new JSDOM(html, { runScripts: 'outside-only', url: 'https://example.test/#span-build-then-buy' });
+  d.window.matchMedia = () => ({ matches: true });
+  d.window.HTMLElement.prototype.scrollIntoView = () => {};
+  d.window.eval(script);
+  const m = d.window.document.getElementById('span-build-then-buy');
+  assert.ok(m.closest('.trace-rest').open, 'job fold opened');
+  assert.ok(m.querySelector(':scope > .trace-fold').open, 'moment fold opened');
+  console.log('trace deep link ok');
+}

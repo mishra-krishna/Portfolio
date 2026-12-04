@@ -10,7 +10,7 @@
   const svg = map.querySelector('.map-lines');
   const dots = new Map([...map.querySelectorAll('.map-dot')].map(dot => [dot.pathname, dot]));
   const at = dot => ['--x', '--y'].map(name => parseFloat(dot.style.getPropertyValue(name)));
-  const place = (dot, x, y) => { dot.style.setProperty('--x', x + '%'); dot.style.setProperty('--y', y + '%'); };
+  const place = (dot, x, y) => { dot.style.setProperty('--x', x); dot.style.setProperty('--y', y); };
   const home = dot => map.classList.contains('is-time') ? [dot.dataset.tx, dot.dataset.ty] : [dot.dataset.x, dot.dataset.y];
   let activePath = '';
   let tween = 0;

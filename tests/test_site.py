@@ -83,8 +83,13 @@ class Portfolio(unittest.TestCase):
             trace = yaml.safe_load((ROOT/'site/trace.yaml').read_text())
             moments = [m for job in trace['children'] for m in job.get('children', [])]
             self.assertEqual(page('').count('trace-moment is-feature'), sum(1 for m in moments if m.get('feature')))
-            self.assertEqual(page('').count('<details class="trace-fold">'), sum(1 for m in moments if not m.get('feature')),
-                             'every other moment folds its story')
+            shorts = [j for j in trace['children'] if not j.get('children') and not j.get('event')]
+            self.assertEqual(page('').count('<details class="trace-fold">'), len(moments) + len(shorts),
+                             'every moment and short job folds its story')
+            for job in trace['children']:
+                rest = [m for m in job.get('children', []) if not m.get('feature')]
+                if rest:
+                    self.assertIn(f'<details class="trace-rest"><summary>{len(rest)} more at {job["company"]}</summary>', page(''))
             cover = page('').partition('</section>')[0]
             for slug in ('call-platform', 'unfinished-audit', 'reading-the-same-ad', 'redis-slots'):
                 self.assertIn(f'href="/work/{slug}/"', cover)

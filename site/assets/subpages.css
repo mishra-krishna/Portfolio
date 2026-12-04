@@ -426,10 +426,6 @@
 .interactive-diagram { --orange:var(--ink); --bronze:var(--dim); }
 .diagram figcaption { font:400 .875rem var(--sans); letter-spacing:0; text-transform:none; color:var(--dim); }
 
-/* Trace replay */
-.trace-replay { min-height:44px; padding:0; font:.75rem var(--mono); color:var(--ink); background:none; border:0; cursor:pointer; text-decoration:underline; text-decoration-color:var(--line-strong); text-underline-offset:.3em; }
-.trace-replay:hover { text-decoration-color:currentColor; }
-.trace-replay[aria-pressed="true"] { text-decoration-color:currentColor; }
 
 /* The guarded verdict lands like a ledger stamp. */
 [data-proof-verdict].is-stamped { display:inline-block; padding:.02em .22em; border:3px double currentColor; transform:rotate(-3deg); animation:stamp .32s cubic-bezier(.2,.9,.3,1.2) both; }
@@ -481,7 +477,7 @@ html { overflow-x:clip; }
   .trace-more::details-content { block-size:0; opacity:0; overflow-y:clip; transition:block-size .3s var(--ease), opacity .3s ease-out, content-visibility .3s allow-discrete; }
   .trace-more[open]::details-content { block-size:auto; opacity:1; }
 }
-@media (prefers-reduced-motion:reduce) { .trace-marker { transition:none; } .trace-tick.is-lit { animation:none; } }
+@media (prefers-reduced-motion:reduce) { .trace-marker { transition:none; } }
 
 /* 404: its own stop reason, on the page ground so it doesn't merge with the graphite footer. */
 .notfound { padding-block:clamp(5rem,12vw,10rem); }

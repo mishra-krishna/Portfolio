@@ -96,11 +96,11 @@ async function checkMap() {
   time.click();
   assert.equal(time.getAttribute('aria-pressed'), 'true');
   assert.ok(document.querySelector('.tool-map').classList.contains('is-time'));
-  assert.equal(redis.style.getPropertyValue('--x'), redis.dataset.tx + '%');
-  assert.equal(redis.style.getPropertyValue('--y'), redis.dataset.ty + '%');
+  assert.equal(redis.style.getPropertyValue('--x'), redis.dataset.tx);
+  assert.equal(redis.style.getPropertyValue('--y'), redis.dataset.ty);
   document.querySelector('[data-view="meaning"]').click();
   assert.equal(time.getAttribute('aria-pressed'), 'false');
-  assert.equal(redis.style.getPropertyValue('--x'), redis.dataset.x + '%');
+  assert.equal(redis.style.getPropertyValue('--x'), redis.dataset.x);
 
   dom.window.close();
 }
