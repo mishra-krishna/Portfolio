@@ -48,3 +48,7 @@ Not applicable: seo-commerce, seo-local (no storefront), seo-video, seo-news-dis
 | Cloudflare Email Obfuscation | Rewrote `@zimer@blog.krishnamisra.com` and `@Krishnamishra@mastodon.social` to "[email protected]" in the raw HTML that crawlers and no-JS readers get. | Fixed in templates with `<!--email_off-->`. Mailto links stay obfuscated on purpose. Needs a deploy. |
 | Blog meta description | Still empty. | Open: finding 5. |
 | `/favicon.ico` | 404. The page declares `/assets/mark.svg` as the icon, which is what Google reads. | No change. |
+
+## Follow-up
+
+2026-12-05 re-audit: [seo-audit-2026-12-05/index.md](seo-audit-2026-12-05/index.md).

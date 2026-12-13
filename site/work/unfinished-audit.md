@@ -4,7 +4,7 @@ title: When an unfinished audit got a pass
 order: 2
 index: An unfinished audit that passed
 category: Model reliability
-summary: A missing verdict could quietly clear a compliance check. Here’s how I found it.
+summary: When a model stopped mid-answer, the missing verdict could let an asset pass a compliance check.
 next: reading-the-same-ad
 skills: [llm-evaluation, pydantic]
 card:
@@ -19,7 +19,7 @@ In July 2026, while at QwikGig, I reviewed how six scoring services handled mode
 
 Reconstructed with three rules: two returned answers can be perfectly well formed while the third rule still has no verdict. Counting violations cannot tell you whether a check finished.
 
-## Make completeness an explicit decision
+## The finish-reason guard
 
 I established a finish-reason guard. In the later ad-bundle service at AuditSail, a token-limit stop splits the batch and retries smaller groups. The service asks again about omitted rules and routes safety-filter stops to a second model. Any rule that is still unresolved is marked **undetermined**.
 

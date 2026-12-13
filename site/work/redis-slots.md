@@ -13,7 +13,7 @@ card:
   - big: '500'
   - concurrent jobs
 ---
-## One account, many workers
+## AssemblyAI’s account-wide limit
 
 AssemblyAI’s 500-job limit applied to the whole account. Adding an EC2 worker increased the number of processes that could submit audio, without increasing the allowance. A counter local to each process could never see the total.
 

@@ -14,7 +14,7 @@ children:
     end: 2024-11
     status: ok
     body: |
-      First contact with models in production-shaped work. OCR with PyTesseract, then GPU-accelerated entity extraction with BERT, RoBERTa and spaCy, plus a LangChain and FastAPI chatbot.
+      OCR with PyTesseract, then GPU-accelerated entity extraction with BERT, RoBERTa and spaCy, plus a LangChain and FastAPI chatbot.
 
   - id: anagram
     name: anagram.etl
@@ -27,7 +27,7 @@ children:
     readout: "1M → 4.5M"
     note: "records into PostgreSQL"
     body: |
-      Plumbing before intelligence. Python ETL into PostgreSQL on RDS, from 1M to 4.5M records, and a media migration to S3.
+      Python ETL into PostgreSQL on RDS, from 1M to 4.5M records, and a media migration to S3.
 
   - id: qwikgig
     name: qwikgig.platform
@@ -79,7 +79,7 @@ children:
         note: "to swap the GPU stack for AssemblyAI"
         link: /work/redis-slots/
         body: |
-          I built a self-hosted WhisperX and pyannote stack on a GPU instance, then replaced it with AssemblyAI inside the same queue design within about **2.5 weeks**. Owning the model was not the product.
+          I built a self-hosted WhisperX and pyannote stack on a GPU instance, then replaced it with AssemblyAI inside the same queue design within about **2.5 weeks**.
       - id: model-choice
         name: eval.model_choice
         headline: "Picking the model that didn’t hedge"
@@ -89,7 +89,7 @@ children:
         readout: "14 vs 9"
         note: "violations flagged; 4 vs 16 inconclusive"
         body: |
-          Gemini 2.5 Flash against 3.1 Flash-Lite on the same calls: **14 vs 9** violations flagged, **4 vs 16** inconclusive. The lighter model hedged. I chose the decisive one.
+          Gemini 2.5 Flash against 3.1 Flash-Lite on the same calls: **14 vs 9** violations flagged, **4 vs 16** inconclusive. The lighter model hedged, so I chose 2.5 Flash.
       - id: dual-mono
         name: audio.dual_mono
         headline: "Two identical channels, so every line was transcribed twice"
@@ -107,7 +107,7 @@ children:
         readout: "~0.1 ms"
         note: "per image, was 0.9–3.4 s"
         body: |
-          The SDK silently re-encoded every image to PNG: **0.9–3.4 s** of CPU per asset, blocking the event loop. After the fix it takes **~0.1 ms**, with byte-identical regression tests.
+          The SDK re-encoded every image to PNG: **0.9–3.4 s** of CPU per asset, blocking the event loop. After the fix it takes **~0.1 ms**, with byte-identical regression tests.
       - id: evidence-recovery
         name: evidence.recovery
         feature: true
@@ -147,7 +147,7 @@ children:
       - id: dashboard-average
         name: dashboard.average
         feature: true
-        headline: "A dashboard average that was quietly wrong"
+        headline: "A dashboard average that dropped a call"
         start: 2026-08
         end: 2026-08
         status: ok
@@ -180,10 +180,10 @@ children:
     start: 2026-09
     end: 2026-11
     status: running
-    readout: "15 services"
+    readout: "~15 services"
     note: "one AI engineer"
     body: |
-      I’m the sole AI engineer on a live platform, with **15 services** to own. The work now is making one fix reach everything.
+      I’m the sole AI engineer on a live platform, with **~15 services** to own. The work now is making one fix reach every service.
     children:
       - id: library
         name: lib.adoption

@@ -24,6 +24,6 @@ At QwikGig I worked with the founders to translate a manual sampling process int
 
 During my time at QwikGig, the platform reached **40+ call centers** and ingested **2.5M+ recordings**. Those figures describe cumulative adoption through August 2026.
 
-## One platform, two chapters
+## AuditSail, from September 2026
 
-I continued with the product at AuditSail in September 2026. As its sole AI engineer, I took ownership of ~15 AI services, consolidated shared reliability and cost reporting, and extended the checker to whole ad bundles.
+I continued with the product at AuditSail in September 2026. As its sole AI engineer, I took ownership of ~15 AI services, moved their error handling, retries, cost accounting and logging into one shared library, and extended the checker to whole ad bundles.

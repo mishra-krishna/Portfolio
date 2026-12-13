@@ -33,7 +33,7 @@ LINKS = [('mailto:mishra-krishna@proton.me', 'mishra-krishna@proton.me'),
 
 JOBS = [
     ('Founding AI Engineer', 'Bengaluru, Onsite', 'AuditSail (UK RegTech SaaS, spun out of QwikGig)', 'September 2026 – Present', [
-        ('Sole Platform Ownership &amp; LLMOps', 'Sole AI engineer across ~15 Python AI services; consolidated error, retry, auth, OpenTelemetry logging and cost plumbing into a shared library (19 AWS CodeArtifact releases, 90% branch coverage), migrated 9 services onto it and corrected a fleet-wide 2× Gemini cost over-report.'),
+        ('Sole Platform Ownership &amp; LLMOps', 'Sole AI engineer across ~15 Python AI services; consolidated error, retry, auth, OpenTelemetry logging and cost plumbing into a shared library (19 AWS CodeArtifact releases, 90% branch coverage), migrated 9 services onto it and corrected a fleet-wide ~2× Gemini cost over-report.'),
         ('Multimodal Ad-Bundle Compliance', 'Decomposed Meta/TikTok ad-bundle auditing to cut LLM cost 7.3× ($1.27 to $0.17) and calls 7.9× at 10/10 rule-status agreement on a benchmark fixture, then shipped a two-model cascade with LLM evaluation and server-verified evidence (498 passing tests).'),
         ('Agentic AI Guideline Engine v2 (dev/test)', 'Architected a framework-free agent (Anthropic Claude, asyncio; worker on Bedrock AgentCore Runtime, API on ECS) merging drafting and rule extraction across 8 UK regimes with FCA Handbook RAG, citation checks and SSE; 24/25 verbatim quotes on sample guidelines, quick runs under 4 minutes for $0.38.'),
         ('False-Pass Guardrails', 'Shipped finish-reason guardrails in the bundle checker: truncated batches are split and retried, and rules still unresolved are marked undetermined instead of passing.'),
