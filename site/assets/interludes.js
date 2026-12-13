@@ -17,7 +17,7 @@
       const tick = () => {
         out.textContent += tokens[i++];
         if (i < tokens.length) return setTimeout(tick, 45 + Math.random() * 55);
-        setTimeout(() => { cut.classList.remove('is-waiting'); }, 650);
+        setTimeout(() => { cut.classList.remove('is-waiting', 'is-streaming'); }, 1800);
       };
       tick();
     }, { threshold: 0.45 });

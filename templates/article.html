@@ -4,4 +4,4 @@
 {% include "figure.html" %}
 <div class="prose">{{ item.body }}
 <div class="related-skills"><h2>Explore the tools</h2>{% for g in groups %}{% for e in g.entries if e.slug in item.skills %}<a href="/skills/{{ e.slug }}/">{{ e.name }}</a>{% endfor %}{% endfor %}</div>
-<div class="next"><span class="eyebrow">Read next</span><h2><a href="/work/{{ item.next }}/">{{ stories[item.next].title }}</a></h2><p class="article-ask">Working on something like this? <a href="mailto:mishra-krishna@proton.me?subject={{ title|urlencode }}">Write to me about it</a>.</p><a class="back" href="/#span-{{ item.span }}">← Where this happened in the trace</a></div></div></article>{% endblock %}
+<div class="next"><h2>Next: <a href="/work/{{ item.next }}/">{{ stories[item.next].title }}</a></h2><p class="article-ask">Working on something like this? <a href="mailto:mishra-krishna@proton.me?subject={{ title|urlencode }}">Write to me about it</a>.</p><a class="back" href="/#span-{{ item.span }}">← Where this happened in the trace</a></div></div></article>{% endblock %}

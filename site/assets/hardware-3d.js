@@ -343,7 +343,7 @@
       knobGroup.add(rib);
     }
 
-    const knobMarkerMat = new THREE.MeshBasicMaterial({ color: 0x4a7cff });
+    const knobMarkerMat = new THREE.MeshBasicMaterial({ color: 0xd7ff3c });
     const knobMarker = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.025, 0.14), knobMarkerMat);
     knobMarker.position.set(0, 0.23, 0.09);
     knobGroup.add(knobMarker);
@@ -411,6 +411,7 @@
     const countEl = document.querySelector('[data-kbd-count]');
     const lcdEl = document.querySelector('[data-kbd-buffer]');
     const lcdHint = lcdEl?.textContent;
+    const sendEl = document.querySelector('[data-kbd-send]');
     const soundBtn = document.querySelector('[data-kbd-sound]');
     const synthBtn = document.querySelector('[data-kbd-synth]');
     const voiceBtn = document.querySelector('[data-kbd-voice]');
@@ -442,7 +443,7 @@
       const W = oledCanvas.width;
       const H = oledCanvas.height;
 
-      oledCtx.fillStyle = '#040712';
+      oledCtx.fillStyle = '#12040a';
       oledCtx.fillRect(0, 0, W, H);
       oledCtx.strokeStyle = pal.oledAccent;
       oledCtx.lineWidth = 3;
@@ -458,16 +459,16 @@
       oledCtx.textAlign = 'left';
       oledCtx.fillText(`BOARD:${pal.oledShort}`, 14, 15);
 
-      oledCtx.fillStyle = '#e9e7f6';
+      oledCtx.fillStyle = '#f6efe6';
       oledCtx.textAlign = 'right';
       oledCtx.fillText(`WPM:${String(wpm).padStart(2, '0')}`, W - 14, 15);
 
-      oledCtx.fillStyle = synthMode ? '#39c5bb' : '#8e90b8';
+      oledCtx.fillStyle = synthMode ? '#d7ff3c' : '#c4b3ad';
       oledCtx.font = 'bold 18px monospace';
       oledCtx.textAlign = 'left';
       oledCtx.fillText(`VOICE:${SYNTH_VOICES[voiceIdx].oled}`, 14, 59);
 
-      oledCtx.fillStyle = spacePressCount > 0 ? '#9969ff' : '#e9e7f6';
+      oledCtx.fillStyle = spacePressCount > 0 ? '#ffb08a' : '#f6efe6';
       oledCtx.textAlign = 'right';
       oledCtx.fillText(`SINGULARITY ${spacePressCount}/3`, W - 14, 59);
 
@@ -597,6 +598,7 @@
             if (keyChar === 'Backspace') lcdText = lcdText.slice(0, -1);
             else if (keyChar.length === 1) lcdText = (lcdText + keyChar).slice(-24);
             lcdEl.textContent = lcdText || lcdHint;
+            if (sendEl) { sendEl.hidden = lcdText.trim().length < 12; sendEl.href = 'mailto:mishra-krishna@proton.me?subject=' + encodeURIComponent('Typed on your keyboard') + '&body=' + encodeURIComponent(lcdText); }
           }
           const audioIdx = typeof opts.noteIdx === 'number' ? opts.noteIdx : mesh.userData.idx;
           playKeyAudio('down', mesh.userData.isBig, audioIdx, Boolean(opts.forceSynth));
@@ -783,14 +785,14 @@
       controls.autoRotateSpeed = 0.75;
     }
 
-    scene.add(new THREE.AmbientLight(0xdcd8ff, 0.78));
-    const keyL = new THREE.DirectionalLight(0xf1f4ff, 1.35);
+    scene.add(new THREE.AmbientLight(0xf6efe6, 0.78));
+    const keyL = new THREE.DirectionalLight(0xfff6ec, 1.35);
     keyL.position.set(6, 9, 6);
     scene.add(keyL);
-    const portFill = new THREE.DirectionalLight(0x88adff, 1.0);
+    const portFill = new THREE.DirectionalLight(0xffb08a, 1.0);
     portFill.position.set(8, 3, 2);
     scene.add(portFill);
-    const rimL = new THREE.PointLight(0xa97dff, 1.85, 22);
+    const rimL = new THREE.PointLight(0xd7ff3c, 1.85, 22);
     rimL.position.set(-5, 3, -4);
     scene.add(rimL);
 
@@ -831,7 +833,7 @@
     ]);
     const traceMesh = new THREE.Mesh(
       new THREE.TubeGeometry(baseTraceCurve, 24, 0.024, 6, false),
-      new THREE.MeshBasicMaterial({ color: 0x4a7cff, transparent: true, opacity: 0.42 })
+      new THREE.MeshBasicMaterial({ color: 0xd7ff3c, transparent: true, opacity: 0.42 })
     );
     layerPcb.add(traceMesh);
 
@@ -893,7 +895,7 @@
     }
 
     // Chips Layer + Textured BCM2711
-    const socTex = makeLabelTexture('#22262d', '#39c5bb', 'BCM2711', 'ARM64');
+    const socTex = makeLabelTexture('#22262d', '#d7ff3c', 'BCM2711', 'ARM64');
     const socMat = new THREE.MeshStandardMaterial({ map: socTex, metalness: 0.55, roughness: 0.3 });
     const soc = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.26, 1.5), socMat);
     soc.position.set(-0.9, 0.22, -0.15);
@@ -971,9 +973,9 @@
 
       const packetGroup = new THREE.Group();
       const sphereGeo = new THREE.SphereGeometry(0.14, 16, 16);
-      const sphereMat = new THREE.MeshBasicMaterial({ color: 0x4a7cff });
+      const sphereMat = new THREE.MeshBasicMaterial({ color: 0xd7ff3c });
       const sphereMesh = new THREE.Mesh(sphereGeo, sphereMat);
-      const packetLight = new THREE.PointLight(0x4a7cff, 2.4, 3.2);
+      const packetLight = new THREE.PointLight(0xd7ff3c, 2.4, 3.2);
       packetGroup.add(sphereMesh, packetLight);
       packetGroup.position.copy(curve.getPointAt(0));
       piGroup.add(packetGroup);

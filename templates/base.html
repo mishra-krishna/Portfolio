@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="en" data-theme="porcelain"><head>
+<html lang="en" data-theme="signal"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#edefea">
+<meta name="theme-color" content="#12040a">
 <meta name="generator" content="Python · Jinja · markdown-it-py · PyYAML">
 {% set page_title %}{{ title }}{% if route != '/' %} · Krishna Misra{% endif %}{% endset %}
 {% set page_description %}{% block description %}Krishna Misra, Founding AI Engineer at AuditSail in Bengaluru. I build LLM systems that fail loudly instead of passing quietly.{% endblock %}{% endset %}
@@ -17,11 +17,10 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Krishna Misra. I build LLM systems that fail loudly instead of passing quietly.">
 <meta name="twitter:card" content="summary_large_image">
-<script>try{var t=localStorage.getItem('atelier-theme');if(t==='indigo'||t==='porcelain')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script>try{var t=localStorage.getItem('atelier-theme');if(t==='signal'||t==='bone')document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/serif-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 {% block head %}{% endblock %}
 
@@ -48,12 +47,9 @@
     <a href="/#trace">Work</a>
     <a href="/#skills">Tools</a>
     <a href="/#blog">Blog</a>
-    <a href="/#keyboard">Desk</a>
-    <a href="/#monograph">Off hours</a>
-    <a href="/#node">Server</a>
   </nav>
   <div class="mast-right">
-    <button type="button" class="edition-toggle" data-theme-toggle title="Switch color theme">Dark</button>
+    <button type="button" class="edition-toggle" data-theme-toggle title="Switch color theme">Light</button>
     <a class="resume-link" href="mailto:mishra-krishna@proton.me">Email</a>
     <a class="resume-link" href="/resume/">Résumé</a>
   </div>
@@ -65,7 +61,6 @@
   <div class="wrap">
     <div class="foot-monumental">
       <div>
-        <span class="foot-kicker">Colophon, Bengaluru</span>
         <p class="foot-display">Inference, Craft &amp; <em>Autonomy.</em></p>
       </div>
       <span class="foot-jp" lang="ja" aria-hidden="true">クリシュナ・ミスラ</span>
@@ -89,7 +84,6 @@
         <ul>
           <li>{% if pi %}Served from my Raspberry Pi.{% else %}Running on my Raspberry Pi, on my desk.{% endif %}</li>
           <li><a href="{{ blog_url }}">krishna.log, the blog ↗</a></li>
-          <li>No trackers, no third-party scripts.</li>
           <li><button type="button" class="foot-top-btn" data-scroll-top>Back to top ↑</button></li>
         </ul>
       </div>
@@ -97,7 +91,7 @@
 
     <div class="foot-atelier-line">
       <div class="foot-atelier-tools">
-        <span class="foot-atelier-kicker">Instruments &amp; Craft —</span>
+        <span class="foot-atelier-kicker">Instruments &amp; Craft:</span>
         <span class="inline-item"><button type="button" class="foot-inline-link" data-open-cli>terminal</button><span aria-hidden="true">/</span></span>
         <span class="inline-item"><button type="button" class="foot-inline-link" data-toggle-grid>proportion grid</button><span aria-hidden="true">/</span></span>
         <span class="inline-item"><button type="button" class="foot-inline-link" data-toggle-hud>telemetry</button><span aria-hidden="true">/</span></span>

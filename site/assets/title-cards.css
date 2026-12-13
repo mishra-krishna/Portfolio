@@ -56,3 +56,7 @@
   .tc-meta { --i:5; }
 }
 @keyframes tc-cut { from { visibility:hidden; } }
+
+/* Living signal: the card shouts in the display face; the blown-up line goes wide and lime. */
+.tc-title { font-weight:900; font-stretch:112%; letter-spacing:-.045em; font-size:clamp(2rem,5.2vw,5.6rem); }
+.tc-line.is-big { font-stretch:88%; color:var(--accent); font-size:min(calc((100vw - 2 * var(--gutter)) * 1.85 / max(var(--n), 3)), 36svh); }

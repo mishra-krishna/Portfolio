@@ -1,4 +1,5 @@
-/* Cover: a field of recorded calls drawn as ridgelines. One verdict is missing, and that row reads as a fail. */
+/* Cover: a field of recorded calls drawn as ridgelines. One call stops dead and its verdict is missing.
+   Click it (or the replay button) and it replays the real bug and the real fix: pass, struck, then undetermined. */
 (() => {
   const fig = document.querySelector('[data-cover-calls]');
   const canvas = fig && fig.querySelector('.cover-canvas');
@@ -7,7 +8,10 @@
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const STEP = 2.5, SPEED = 9; // css px per sample; drift in px per second
   const PASS = ['pass · evidence attached', 'pass · 4 rules checked', 'pass · disclosure read', 'pass · consent recorded', 'pass · evidence attached'];
-  const FAIL = 'fail · disclosure missing', FLAG = 'verdict missing → fail';
+  const FAIL = 'fail · disclosure missing', FLAG_IDLE = 'verdict missing → ?', FLAG_BUG = 'verdict missing → pass', FLAG_FIX = 'verdict missing → undetermined';
+  // Replay: 0 idle, 1 the old bug (counted as a pass), 2 the fix types itself in, 3 settled.
+  let phase = 0, phaseAt = 0, typed = 0;
+  const caption = document.querySelector('[data-cover-label]'), replayBtn = document.querySelector('[data-replay-failure]');
 
   function rng(seed) {
     return () => {
@@ -60,7 +64,7 @@
   function paint() {
     const css = getComputedStyle(document.documentElement), v = n => css.getPropertyValue(n);
     const line = hex(v('--line')), strong = hex(v('--line-strong')), ink = hex(v('--ink'));
-    col = { bg: v('--bg').trim(), ink: v('--ink').trim(), miku: v('--miku').trim(), danger: v('--danger').trim(), mono: v('--mono').trim() || 'monospace', head: mix(strong, hex(v('--bg')), 0.25) };
+    col = { bg: v('--bg').trim(), ink: v('--ink').trim(), miku: v('--miku').trim(), accent: v('--accent').trim(), danger: v('--danger').trim(), mono: v('--mono').trim() || 'monospace', head: mix(strong, hex(v('--bg')), 0.25) };
     // Depth by tone only: far rows sit near --line, near rows climb through --line-strong toward --ink.
     col.rows = rows.map((_, i) => {
       const t = i / Math.max(rows.length - 1, 1);
@@ -80,9 +84,9 @@
     amp = gap * 3.2;
     top = H * 0.07 + amp;
     P = Math.ceil(W / STEP) * 2 + 2; // loop is two widths long, so the repeat is never on screen twice
-    flagIdx = Math.round(N * 0.64);
+    flagIdx = Math.round(N * (W < 560 ? 0.3 : 0.44)); // above the name, so its verdict label reads in open field
     offset = (Math.floor(P * 0.62) - 0.4 * W / STEP + P) % P; // first paint: the flagged call's dead air sits under its label
-    rows = [...Array(N)].map((_, i) => ({ data: call(i * 7919 + 17, P, i === flagIdx), verdict: i === flagIdx ? FLAG : (i % 17 === 9 ? FAIL : PASS[(i * 5) % PASS.length]) }));
+    rows = [...Array(N)].map((_, i) => ({ data: call(i * 7919 + 17, P, i === flagIdx), verdict: i === flagIdx ? FLAG_IDLE : (i % 17 === 9 ? FAIL : PASS[(i * 5) % PASS.length]) }));
     lift.length = N; lift.fill(0);
     paint();
   }
@@ -103,8 +107,8 @@
     return n;
   }
 
-  function label(text, x, y, color) {
-    ctx.font = `12px ${col.mono}`;
+  function label(text, x, y, color, struck) {
+    ctx.font = `13px ${col.mono}`;
     const w = ctx.measureText(text).width;
     const lx = x + 10 + w > W - 8 ? x - 10 - w : x + 10;
     ctx.lineJoin = 'round';
@@ -113,6 +117,7 @@
     ctx.strokeText(text, lx, y);
     ctx.fillStyle = color;
     ctx.fillText(text, lx, y);
+    if (struck) { const tail = ctx.measureText('pass').width; ctx.fillRect(lx + w - tail, y - 4, tail, 1.5); }
   }
 
   function draw() {
@@ -128,9 +133,12 @@
       ctx.lineTo((n - 1) * STEP, y0 + 1); ctx.lineTo(-STEP, y0 + 1); ctx.closePath();
       ctx.fillStyle = col.bg; ctx.fill();
       ctx.beginPath(); trace(i);
-      ctx.strokeStyle = flag ? col.danger : hot ? (rows[i].verdict === FAIL ? col.danger : col.miku) : col.rows[i];
-      ctx.lineWidth = (flag || hot ? 1.6 : 1) / dpr; // hairlines: one device pixel
+      const flagCol = phase === 1 ? col.danger : col.accent;
+      ctx.strokeStyle = flag ? flagCol : hot ? (rows[i].verdict === FAIL ? col.danger : col.miku) : col.rows[i];
+      ctx.lineWidth = flag ? 2.4 : (hot ? 1.6 : 1) / dpr; // hairlines: one device pixel; the loud call is drawn loud
+      if (flag) { ctx.shadowColor = flagCol; ctx.shadowBlur = phase === 1 ? 22 : 12; }
       ctx.stroke();
+      ctx.shadowBlur = 0;
     }
     // The flagged call carries its verdict at all times.
     // It rides the cut as the field drifts; once the cut has scrolled off, it sits on whatever dead air is still on screen.
@@ -140,9 +148,11 @@
     const ex = Math.min(sx + (P - cut) * STEP, W), fx = Math.round(Math.max(sx, 24)) + 0.5, fy = base(flagIdx);
     if (fx < ex - 24) {
     ctx.beginPath(); ctx.moveTo(fx, fy - amp * 0.95); ctx.lineTo(fx, fy - 2);
-    ctx.strokeStyle = col.danger; ctx.lineWidth = 1 / dpr; ctx.stroke();
-    ctx.beginPath(); ctx.arc(fx, fy, 2.5, 0, Math.PI * 2); ctx.fillStyle = col.danger; ctx.fill();
-    label(FLAG, fx - 10, fy - amp * 0.95 - 4, col.danger);
+    const fc = phase === 1 ? col.danger : col.accent;
+    ctx.strokeStyle = fc; ctx.lineWidth = 1 / dpr; ctx.stroke();
+    ctx.beginPath(); ctx.arc(fx, fy, 3, 0, Math.PI * 2); ctx.fillStyle = fc; ctx.fill();
+    const text = phase === 0 ? FLAG_IDLE : phase === 1 ? FLAG_BUG : FLAG_FIX.slice(0, 'verdict missing → '.length + typed);
+    label(text, fx - 10, fy - amp * 0.95 - 4, fc, phase === 1);
     }
     if (pointer) {
       const x = Math.round(pointer.x) + 0.5;
@@ -162,6 +172,13 @@
     last = now;
     if (!reduced) offset = (offset + dt * SPEED / STEP) % P;
     let settling = false;
+    if (phase === 1 && now - phaseAt > 1300) { phase = 2; phaseAt = now; }
+    if (phase === 2) {
+      typed = reduced ? 99 : Math.floor((now - phaseAt) / 45);
+      if (typed >= 'undetermined'.length) { phase = 3; typed = 99; if (caption) caption.textContent = 'Old scorers counted a missing verdict as a pass. Mine marks it undetermined.'; }
+      else settling = true;
+    }
+    if (phase === 1) settling = true;
     for (let i = 0; i < lift.length; i++) {
       const goal = i === hover ? 3 : 0;
       lift[i] = reduced ? goal : lift[i] + (goal - lift[i]) * 0.2;
@@ -177,6 +194,7 @@
     const r = canvas.getBoundingClientRect();
     pointer = { x: e.clientX - r.left, y: e.clientY - r.top };
     hover = Math.max(0, Math.min(rows.length - 1, Math.round((pointer.y - top) / gap)));
+    canvas.style.cursor = Math.abs(pointer.y - base(flagIdx)) < gap * 2.5 ? 'pointer' : 'crosshair';
   }
   canvas.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { scan(e); kick(); } });
   canvas.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { pointer = null; hover = -1; kick(); } });
@@ -187,6 +205,34 @@
     scan(e);
     if (hover === was) { pointer = null; hover = -1; }
     kick();
+  });
+
+  function replay() {
+    phase = 1; phaseAt = performance.now(); typed = 0;
+    if (caption) caption.textContent = 'This is the bug: the call stopped, and the scorer counted it as a pass.';
+    fig.classList.add('was-replayed');
+    kick();
+  }
+  if (replayBtn) replayBtn.addEventListener('click', replay);
+  canvas.addEventListener('click', e => {
+    if (e.pointerType && e.pointerType !== 'mouse') return;
+    const r = canvas.getBoundingClientRect(), y = e.clientY - r.top;
+    if (Math.abs(y - base(flagIdx)) < gap * 2.5) replay();
+  });
+
+  // The name breathes with the cursor: narrow on the left, wide on the right.
+  const name = document.getElementById('name'), stage = fig.parentElement;
+  if (name && !reduced) stage.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    name.style.setProperty('--stretch', (72 + 44 * e.clientX / innerWidth).toFixed(1) + '%');
+    // Once per visit, crossing the name reads it out in katakana for a beat.
+    const word = name.firstElementChild, r = name.getBoundingClientRect();
+    if (!name.dataset.kana && word && e.clientY > r.top && e.clientY < r.bottom && e.clientX > r.left && e.clientX < r.right) {
+      name.dataset.kana = '1';
+      word.textContent = 'クリシュナ';
+      word.classList.add('is-kana');
+      setTimeout(() => { word.textContent = 'Krishna'; word.classList.remove('is-kana'); }, 900);
+    }
   });
 
   new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });

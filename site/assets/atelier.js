@@ -1,16 +1,16 @@
 (() => {
-  /* 1. Editorial Edition Switcher (Sapphire Nocturne <-> Daylight Porcelain) */
+  /* 1. Theme switcher: signal (night, default) <-> bone (day) */
   const root = document.documentElement;
   const themeBtn = document.querySelector('[data-theme-toggle]');
   function applyTheme(mode) {
     root.dataset.theme = mode;
     try { localStorage.setItem('atelier-theme', mode); } catch (e) {}
-    if (themeBtn) themeBtn.textContent = mode === 'indigo' ? 'Light' : 'Dark';
+    if (themeBtn) themeBtn.textContent = mode === 'signal' ? 'Light' : 'Dark';
   }
-  applyTheme(root.dataset.theme === 'porcelain' ? 'porcelain' : 'indigo');
+  applyTheme(root.dataset.theme === 'bone' ? 'bone' : 'signal');
   if (themeBtn) {
     themeBtn.addEventListener('click', e => {
-      const nextMode = root.dataset.theme === 'indigo' ? 'porcelain' : 'indigo';
+      const nextMode = root.dataset.theme === 'signal' ? 'bone' : 'signal';
       if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         const x = e.clientX || window.innerWidth * 0.9;
         const y = e.clientY || 32;
@@ -164,11 +164,11 @@
 
   const shelfNote = document.querySelector('[data-shelf-note]');
   const BOOKS = {
-    'animal-farm': { title: 'Animal Farm — George Orwell', note: 'The seventh commandment, before and after. Nobody announced the change.', diff: '<pre class="barn-diff"><del>- All animals are equal.</del>\n<ins>+ All animals are equal</ins>\n<ins>+ but some animals are more equal than others.</ins></pre>' },
-    'meditations': { title: 'Meditations — Marcus Aurelius', note: 'Private notes by a Roman emperor, written as reminders to himself.' },
-    'metamorphosis': { title: 'The Metamorphosis — Franz Kafka', note: 'Gregor wakes up transformed. His first worry is how he will get to work.' },
-    'nineteen-eighty-four': { title: '1984 — George Orwell', note: 'Winston’s job is rewriting old newspapers so the past agrees with today.' },
-    'the-prince': { title: 'The Prince — Niccolò Machiavelli', note: 'A handbook for rulers, written by a man out of a job who wanted one back.' },
+    'animal-farm': { title: 'Animal Farm, George Orwell', note: 'The seventh commandment, before and after. Nobody announced the change.', diff: '<pre class="barn-diff"><del>- All animals are equal.</del>\n<ins>+ All animals are equal</ins>\n<ins>+ but some animals are more equal than others.</ins></pre>' },
+    'meditations': { title: 'Meditations, Marcus Aurelius', note: 'Private notes by a Roman emperor, written as reminders to himself.' },
+    'metamorphosis': { title: 'The Metamorphosis, Franz Kafka', note: 'Gregor wakes up transformed. His first worry is how he will get to work.' },
+    'nineteen-eighty-four': { title: '1984, George Orwell', note: 'Winston’s job is rewriting old newspapers so the past agrees with today.' },
+    'the-prince': { title: 'The Prince, Niccolò Machiavelli', note: 'A handbook for rulers, written by a man out of a job who wanted one back.' },
   };
   // The barn wall edits itself: the old commandment is struck out, then the new one is written in.
   // Armed only when this script runs, so without JS (or with reduced motion) the finished diff simply shows.

@@ -6,6 +6,7 @@
 .cut-text { max-width:18ch; margin:0; font:400 clamp(2.6rem,6.4vw,6.6rem)/1.02 var(--serif); letter-spacing:-.035em; min-height:4.1em; }
 .cut-caret { display:inline-block; width:.07em; height:.82em; margin-left:.04em; vertical-align:-.08em; background:currentColor; }
 .interlude-cut.is-streaming .cut-caret { animation:cut-blink .9s steps(1) infinite; }
+.interlude-cut:not(.is-streaming) .cut-caret { visibility:hidden; } /* stops once the line has streamed */
 @media (prefers-reduced-motion:reduce) { .cut-caret { display:none; } } /* nothing streams, so a still caret reads as a typo */
 @keyframes cut-blink { 50% { opacity:0; } }
 .cut-after { margin:1.4rem 0 0; max-width:40ch; text-wrap:pretty; font-size:clamp(1.05rem,1.6vw,1.4rem); opacity:.78; }
@@ -14,7 +15,7 @@
 .interlude-cut .cut-after { transition:opacity .3s ease-out; }
 
 /* Conway's Game of Life on a 50×25 dot grid; scroll picks the generation. The section is tall; the stage is pinned. */
-.interlude-life { height:220vh; background:var(--bg); border-top:1px solid var(--line); }
+.interlude-life { height:160vh; background:var(--bg); border-top:1px solid var(--line); }
 .life-pin { position:sticky; top:0; min-height:100vh; display:grid; align-items:center; padding-block:4rem; }
 .life-inner { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:clamp(2rem,5vw,5rem); align-items:center; }
 .life-count { grid-row:span 2; margin:0; font:400 clamp(5rem,15vw,15rem)/.82 var(--serif); letter-spacing:-.06em; font-variant-numeric:tabular-nums; }
@@ -24,7 +25,7 @@
 .life-grid i.is-on { opacity:1; }
 .life-copy { margin:0; max-width:46ch; color:var(--dim); }
 @media (max-width:760px) {
-  .interlude-life { height:190vh; }
+  .interlude-life { height:140vh; }
   .life-inner { grid-template-columns:minmax(0,1fr); gap:1.5rem; }
   .life-count { grid-row:auto; font-size:clamp(6rem,30vw,9rem); }
   .life-grid { gap:1px; }
@@ -44,8 +45,6 @@
 #keyboard.act-two { border-top:1px solid var(--line); }
 
 /* Chapter numerals: the sections really are a sequence. */
-.chapter-no { display:flex; align-items:baseline; gap:.7rem; margin-bottom:1rem; padding-top:.7rem; border-top:1px solid var(--ink); max-width:14rem; font:400 .875rem var(--sans); color:var(--dim); }
-.chapter-no b { font:400 1.6rem/1 var(--serif); letter-spacing:.04em; color:var(--ink); }
 
 /* Header nav shows where you are. */
 .mast nav a[aria-current] { color:var(--ink); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.45em; }
@@ -63,7 +62,6 @@
 @media (prefers-reduced-motion:reduce) { .chapter-rail,.chapter-rail a span { transition:none; } }
 
 /* Hero thesis: the one sentence a visitor needs first. */
-.cover-thesis { max-width:26ch; margin:0 0 .9rem; text-wrap:balance; font:400 clamp(1.5rem,2.6vw,2.25rem)/1.15 var(--serif); letter-spacing:-.015em; color:var(--ink); }
 @media screen and (prefers-reduced-motion:no-preference) {
   .cover-thesis > span { animation:thesis-token 1ms step-end var(--reveal-at) backwards; } /* not `both`: Chrome's step-end can end on the from frame and leave late tokens invisible */
   @keyframes thesis-token { from { opacity:0; } to { opacity:1; } }

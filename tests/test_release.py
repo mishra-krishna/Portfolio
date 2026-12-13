@@ -18,7 +18,7 @@ class PiRelease(unittest.TestCase):
             sidecars = sorted(public.rglob('*.gz'))
             self.assertIn(public/'index.html.gz', sidecars)
             self.assertIn(public/'assets/skill-panels.js.gz', sidecars)
-            self.assertNotIn(public/'assets/sans.woff2.gz', sidecars)
+            self.assertNotIn(public/'assets/text.woff2.gz', sidecars)
             for sidecar in sidecars:
                 source = sidecar.with_suffix('')
                 self.assertLess(sidecar.stat().st_size, source.stat().st_size)

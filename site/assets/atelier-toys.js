@@ -18,7 +18,7 @@
   const SIGIL_IDS = new Set(SIGILS.map(s => s.id));
 
   function getTheme() {
-    return document.documentElement.dataset.theme === 'porcelain' ? 'porcelain' : 'indigo';
+    return document.documentElement.dataset.theme === 'bone' ? 'bone' : 'signal';
   }
 
   function isEditableTarget(target) {
@@ -176,7 +176,7 @@
     const now = new Date();
     const istStamp = formatIstStamp(now);
     const theme = getTheme();
-    const themeTitle = theme === 'porcelain' ? 'DAYLIGHT PORCELAIN (porcelain)' : 'SAPPHIRE NOCTURNE (indigo)';
+    const themeTitle = theme === 'bone' ? 'BONE (day)' : 'SIGNAL (night)';
     const unlockedCount = unlockedSigils.size;
     const serial = `KM-${now.getUTCFullYear()}${String(now.getUTCMonth() + 1).padStart(2, '0')}${String(now.getUTCDate()).padStart(2, '0')}-${String(unlockedCount).padStart(2, '0')}X`;
 
@@ -187,45 +187,45 @@
       const x = startX + idx * (sigilWidth + sigilGap);
       const y = 336;
       const active = unlockedSigils.has(sigil.id);
-      const stroke = active ? (idx % 2 === 0 ? '#39c5bb' : '#4a7cff') : '#4d5078';
+      const stroke = active ? (idx % 2 === 0 ? '#d7ff3c' : '#d7ff3c') : '#71505a';
       const dash = active ? '' : 'stroke-dasharray="3 3"';
       const opacity = active ? '1' : '0.34';
-      const fillBg = active ? '#10142a' : '#060813';
-      const glyphColor = active ? '#e9e7f6' : '#8e90b8';
+      const fillBg = active ? '#2b0c19' : '#12040a';
+      const glyphColor = active ? '#f6efe6' : '#c4b3ad';
       const badgeText = active ? 'UNLOCKED' : 'SEALED';
-      const badgeColor = active ? '#39c5bb' : '#8e90b8';
+      const badgeColor = active ? '#d7ff3c' : '#c4b3ad';
 
       return `
         <g transform="translate(${x}, ${y})" opacity="${opacity}">
           <rect width="${sigilWidth}" height="74" rx="8" fill="${fillBg}" stroke="${stroke}" stroke-width="1.2" ${dash}/>
           <circle cx="${sigilWidth / 2}" cy="24" r="14" fill="none" stroke="${stroke}" stroke-width="1" ${dash}/>
           <text x="${sigilWidth / 2}" y="27.5" text-anchor="middle" font-family="Hack, ui-monospace, monospace" font-size="9.5" font-weight="700" fill="${glyphColor}">${escapeXml(sigil.glyph)}</text>
-          <text x="${sigilWidth / 2}" y="51" text-anchor="middle" font-family="Hack, ui-monospace, monospace" font-size="7.4" fill="#e9e7f6">${escapeXml(sigil.label)}</text>
+          <text x="${sigilWidth / 2}" y="51" text-anchor="middle" font-family="Hack, ui-monospace, monospace" font-size="7.4" fill="#f6efe6">${escapeXml(sigil.label)}</text>
           <text x="${sigilWidth / 2}" y="64" text-anchor="middle" font-family="Hack, ui-monospace, monospace" font-size="6.4" letter-spacing="1.2" fill="${badgeColor}">${badgeText}</text>
         </g>`;
     }).join('');
 
     return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 460" width="820" height="460" role="img" aria-labelledby="exlibris-title">
-  <title id="exlibris-title">Ex-Libris Archive Pass — Krishna Misra</title>
+  <title id="exlibris-title">Ex-Libris Archive Pass · Krishna Misra</title>
   <defs>
     <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#03040a"/>
-      <stop offset="55%" stop-color="#080b1b"/>
-      <stop offset="100%" stop-color="#0d1026"/>
+      <stop offset="0%" stop-color="#12040a"/>
+      <stop offset="55%" stop-color="#1b0710"/>
+      <stop offset="100%" stop-color="#2b0c19"/>
     </linearGradient>
     <radialGradient id="sapphireGlow" cx="0.82" cy="0.18" r="0.62">
-      <stop offset="0%" stop-color="#4a7cff" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#4a7cff" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#d7ff3c" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#d7ff3c" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="violetGlow" cx="0.16" cy="0.72" r="0.58">
-      <stop offset="0%" stop-color="#9969ff" stop-opacity="0.24"/>
-      <stop offset="100%" stop-color="#9969ff" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#ffb08a" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#ffb08a" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="accentRule" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#4a7cff"/>
-      <stop offset="50%" stop-color="#9969ff"/>
-      <stop offset="100%" stop-color="#39c5bb"/>
+      <stop offset="0%" stop-color="#d7ff3c"/>
+      <stop offset="50%" stop-color="#ffb08a"/>
+      <stop offset="100%" stop-color="#d7ff3c"/>
     </linearGradient>
   </defs>
 
@@ -234,7 +234,7 @@
   <rect width="820" height="460" fill="url(#violetGlow)"/>
 
   <!-- Subtle architectural blueprint grid -->
-  <g stroke="#4a7cff" stroke-opacity="0.08" stroke-width="1">
+  <g stroke="#d7ff3c" stroke-opacity="0.08" stroke-width="1">
     <line x1="46" y1="0" x2="46" y2="460"/>
     <line x1="774" y1="0" x2="774" y2="460"/>
     <line x1="0" y1="68" x2="820" y2="68"/>
@@ -243,50 +243,50 @@
   </g>
 
   <!-- Double archival frame + registration ticks -->
-  <rect x="16" y="16" width="788" height="428" rx="10" fill="none" stroke="#4a7cff" stroke-opacity="0.45" stroke-width="1.2"/>
-  <rect x="24" y="24" width="772" height="412" rx="6" fill="none" stroke="#9969ff" stroke-opacity="0.24" stroke-width="1"/>
-  <path d="M16 42 H32 M788 42 H804 M16 418 H32 M788 418 H804" stroke="#39c5bb" stroke-opacity="0.7" stroke-width="1.4"/>
+  <rect x="16" y="16" width="788" height="428" rx="10" fill="none" stroke="#d7ff3c" stroke-opacity="0.45" stroke-width="1.2"/>
+  <rect x="24" y="24" width="772" height="412" rx="6" fill="none" stroke="#ffb08a" stroke-opacity="0.24" stroke-width="1"/>
+  <path d="M16 42 H32 M788 42 H804 M16 418 H32 M788 418 H804" stroke="#d7ff3c" stroke-opacity="0.7" stroke-width="1.4"/>
 
   <!-- Top header bar -->
-  <text x="46" y="52" font-family="Hack, ui-monospace, monospace" font-size="10.5" letter-spacing="2.4" fill="#39c5bb">EX LIBRIS // ARCHIVE PASS</text>
-  <text x="774" y="52" text-anchor="end" font-family="Hack, ui-monospace, monospace" font-size="10" letter-spacing="1.6" fill="#8e90b8">SERIAL ${escapeXml(serial)}</text>
+  <text x="46" y="52" font-family="Hack, ui-monospace, monospace" font-size="10.5" letter-spacing="2.4" fill="#d7ff3c">EX LIBRIS // ARCHIVE PASS</text>
+  <text x="774" y="52" text-anchor="end" font-family="Hack, ui-monospace, monospace" font-size="10" letter-spacing="1.6" fill="#c4b3ad">SERIAL ${escapeXml(serial)}</text>
 
   <!-- Left monogram & editorial identity -->
-  <text x="46" y="128" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="44" fill="#e9e7f6">Krishna Misra</text>
-  <text x="48" y="156" font-family="Hack, ui-monospace, monospace" font-size="11.5" letter-spacing="1.4" fill="#9969ff">FOUNDING AI ENGINEER · AUDITSAIL</text>
+  <text x="46" y="128" font-family="Anybody, 'Arial Black', sans-serif" font-weight="900" font-size="44" fill="#f6efe6">Krishna Misra</text>
+  <text x="48" y="156" font-family="Hack, ui-monospace, monospace" font-size="11.5" letter-spacing="1.4" fill="#ffb08a">FOUNDING AI ENGINEER · AUDITSAIL</text>
   <rect x="48" y="174" width="440" height="2" fill="url(#accentRule)"/>
-  <text x="48" y="202" font-family="Hack, ui-monospace, monospace" font-size="11" fill="#e9e7f6">THESIS // EVIDENCE OVER AUTHORITY</text>
-  <text x="48" y="222" font-family="Hack, ui-monospace, monospace" font-size="9.5" fill="#8e90b8">MANJARO · POP!_OS · CALYXOS · RASPBERRY PI 4B (BCM2711)</text>
+  <text x="48" y="202" font-family="Hack, ui-monospace, monospace" font-size="11" fill="#f6efe6">THESIS // EVIDENCE OVER AUTHORITY</text>
+  <text x="48" y="222" font-family="Hack, ui-monospace, monospace" font-size="9.5" fill="#c4b3ad">MANJARO · POP!_OS · CALYXOS · RASPBERRY PI 4B (BCM2711)</text>
 
   <!-- Stamp metadata block -->
   <g font-family="Hack, ui-monospace, monospace" font-size="9.5">
-    <text x="48" y="262" fill="#8e90b8">ISSUED (IST)</text>
-    <text x="48" y="280" fill="#e9e7f6" font-size="11">${escapeXml(istStamp)}</text>
+    <text x="48" y="262" fill="#c4b3ad">ISSUED (IST)</text>
+    <text x="48" y="280" fill="#f6efe6" font-size="11">${escapeXml(istStamp)}</text>
 
-    <text x="275" y="262" fill="#8e90b8">EDITION</text>
-    <text x="275" y="280" fill="#4a7cff" font-size="11">${escapeXml(themeTitle)}</text>
+    <text x="275" y="262" fill="#c4b3ad">EDITION</text>
+    <text x="275" y="280" fill="#d7ff3c" font-size="11">${escapeXml(themeTitle)}</text>
   </g>
 
   <!-- Right stereographic astrolabe seal -->
   <g transform="translate(652, 192)">
-    <circle r="86" fill="none" stroke="#4a7cff" stroke-opacity="0.45" stroke-width="1.2"/>
-    <circle r="72" fill="none" stroke="#9969ff" stroke-opacity="0.38" stroke-width="1" stroke-dasharray="4 4"/>
-    <circle r="50" fill="none" stroke="#39c5bb" stroke-opacity="0.55" stroke-width="1"/>
-    <circle cx="0" cy="-14" r="34" fill="none" stroke="#9969ff" stroke-opacity="0.5" stroke-width="1"/>
-    <line x1="-86" y1="0" x2="86" y2="0" stroke="#4a7cff" stroke-opacity="0.35" stroke-width="1"/>
-    <line x1="0" y1="-86" x2="0" y2="86" stroke="#4a7cff" stroke-opacity="0.35" stroke-width="1"/>
-    <polygon points="0,-78 -5,-64 5,-64" fill="#39c5bb"/>
-    <text x="0" y="-4" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="22" fill="#e9e7f6">KM</text>
-    <text x="0" y="16" text-anchor="middle" font-family="Hack, ui-monospace, monospace" font-size="9" letter-spacing="1.4" fill="#39c5bb">${unlockedCount} / ${SIGILS.length} SIGILS</text>
-    <text x="0" y="34" text-anchor="middle" font-family="Hack, ui-monospace, monospace" font-size="7.5" fill="#8e90b8">12.9716° N · 77.5946° E</text>
+    <circle r="86" fill="none" stroke="#d7ff3c" stroke-opacity="0.45" stroke-width="1.2"/>
+    <circle r="72" fill="none" stroke="#ffb08a" stroke-opacity="0.38" stroke-width="1" stroke-dasharray="4 4"/>
+    <circle r="50" fill="none" stroke="#d7ff3c" stroke-opacity="0.55" stroke-width="1"/>
+    <circle cx="0" cy="-14" r="34" fill="none" stroke="#ffb08a" stroke-opacity="0.5" stroke-width="1"/>
+    <line x1="-86" y1="0" x2="86" y2="0" stroke="#d7ff3c" stroke-opacity="0.35" stroke-width="1"/>
+    <line x1="0" y1="-86" x2="0" y2="86" stroke="#d7ff3c" stroke-opacity="0.35" stroke-width="1"/>
+    <polygon points="0,-78 -5,-64 5,-64" fill="#d7ff3c"/>
+    <text x="0" y="-4" text-anchor="middle" font-family="Anybody, 'Arial Black', sans-serif" font-weight="900" font-size="22" fill="#f6efe6">KM</text>
+    <text x="0" y="16" text-anchor="middle" font-family="Hack, ui-monospace, monospace" font-size="9" letter-spacing="1.4" fill="#d7ff3c">${unlockedCount} / ${SIGILS.length} SIGILS</text>
+    <text x="0" y="34" text-anchor="middle" font-family="Hack, ui-monospace, monospace" font-size="7.5" fill="#c4b3ad">12.9716° N · 77.5946° E</text>
   </g>
 
   <!-- Bottom sigil strip -->
-  <text x="46" y="328" font-family="Hack, ui-monospace, monospace" font-size="8.5" letter-spacing="1.8" fill="#8e90b8">SIGIL VAULT (${unlockedCount} / ${SIGILS.length} UNLOCKED)</text>
+  <text x="46" y="328" font-family="Hack, ui-monospace, monospace" font-size="8.5" letter-spacing="1.8" fill="#c4b3ad">SIGIL VAULT (${unlockedCount} / ${SIGILS.length} UNLOCKED)</text>
   ${sigilRowSvg}
 
-  <text x="46" y="428" font-family="Hack, ui-monospace, monospace" font-size="8" fill="#8e90b8">ZERO TRACKERS · ZERO THIRD-PARTY SCRIPTS · GENERATED IN YOUR BROWSER</text>
-  <text x="774" y="428" text-anchor="end" font-family="Hack, ui-monospace, monospace" font-size="8" fill="#4a7cff">mishra-krishna@proton.me</text>
+  <text x="46" y="428" font-family="Hack, ui-monospace, monospace" font-size="8" fill="#c4b3ad">ZERO TRACKERS · ZERO THIRD-PARTY SCRIPTS · GENERATED IN YOUR BROWSER</text>
+  <text x="774" y="428" text-anchor="end" font-family="Hack, ui-monospace, monospace" font-size="8" fill="#d7ff3c">mishra-krishna@proton.me</text>
 </svg>`;
   }
 
@@ -455,7 +455,7 @@
       <span class="atelier-hud-sep" aria-hidden="true">|</span>
       <span class="atelier-hud-metric"><span class="atelier-hud-label">VP</span><span class="atelier-hud-val" data-hud-vp>—</span></span>
       <span class="atelier-hud-sep" aria-hidden="true">|</span>
-      <span class="atelier-hud-metric"><span class="atelier-hud-label">THEME</span><span class="atelier-hud-val" data-hud-theme>indigo</span></span>
+      <span class="atelier-hud-metric"><span class="atelier-hud-label">THEME</span><span class="atelier-hud-val" data-hud-theme>signal</span></span>
       <span class="atelier-hud-sep" aria-hidden="true">|</span>
       <span class="atelier-hud-metric"><span class="atelier-hud-label">GL</span><span class="atelier-hud-val" data-hud-gl>0</span></span>
       <button type="button" class="atelier-hud-close" aria-label="Close telemetry HUD">×</button>
@@ -588,6 +588,8 @@
           '  grid         Toggle the 12-column proportion grid',
           '  clear        Clear terminal scrollback',
           '  exit         Close terminal overlay',
+          '',
+          'A few commands are not listed. Fans will know them.',
         ].join('\n'),
         'accent'
       );
@@ -624,7 +626,7 @@
         [
           'Krishna Misra · Bengaluru, India',
           'Role    : Founding AI Engineer at AuditSail',
-          'Thesis  : Evidence over authority — deterministic rules for severity,',
+          'Thesis  : Evidence over authority. Deterministic rules for severity,',
           '          timestamp/span-grounded quotes, and loud undetermined guards.',
           'Mail    : mishra-krishna@proton.me',
           'GitHub  : github.com/mishra-krishna',
@@ -684,7 +686,7 @@
     if (cmd === 'secrets') {
       const lines = SIGILS.map(s => {
         const open = unlockedSigils.has(s.id);
-        return `  ${open ? '[UNLOCKED]' : '[ LOCKED ]'}  ${s.glyph.padEnd(5, ' ')}  ${s.label} — ${open ? 'Discovered' : s.hint}`;
+        return `  ${open ? '[UNLOCKED]' : '[ LOCKED ]'}  ${s.glyph.padEnd(5, ' ')}  ${s.label}: ${open ? 'Discovered' : s.hint}`;
       });
       appendCliEntry(
         trimmed,
@@ -721,7 +723,7 @@
           <span class="atelier-cli-dot atelier-cli-dot--violet"></span>
           <span class="atelier-cli-dot atelier-cli-dot--cyan"></span>
         </div>
-        <span id="atelier-cli-title" class="atelier-cli-title">KM // Manjaro + Pop!_OS + CalyxOS — neofetch</span>
+        <span id="atelier-cli-title" class="atelier-cli-title">KM // Manjaro + Pop!_OS + CalyxOS · neofetch</span>
         <button type="button" class="atelier-cli-close" aria-label="Close terminal overlay">ESC ×</button>
       </div>
       <div class="atelier-cli-body">

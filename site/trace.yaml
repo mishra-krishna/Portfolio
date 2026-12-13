@@ -167,7 +167,7 @@ children:
           Syncing scores from MongoDB to PostgreSQL, a dry run planned **493** updates. The live run stopped after 384. It resumed from its checkpoint and applied 109 more: exactly 493, nothing lost and nothing written twice.
 
   - id: handoff
-    name: team.laid_off
+    name: team.handoff
     headline: "The team was laid off. I kept the platform running."
     event: true
     start: 2026-09
