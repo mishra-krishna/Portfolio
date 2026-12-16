@@ -137,7 +137,8 @@ children:
         end: 2026-07
         status: error
         readout: "MAX_TOKENS → pass"
-        note: "fixed in the bundle checker"
+        correction: "undetermined"
+        consequence: "A missing verdict used to count as a pass. The bundle checker now retries the missing answer or marks it undetermined."
         reason: MAX_TOKENS
         figure: unfinished-audit
         figure_label: "Open the scoring sheet"

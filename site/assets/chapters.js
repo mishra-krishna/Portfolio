@@ -2,6 +2,7 @@
 (() => {
   const chapters = [...document.querySelectorAll('[data-chapter]')];
   if (!chapters.length || !('IntersectionObserver' in window)) return;
+  const contents = document.getElementById('work');
   const nav = [...document.querySelectorAll('.mast nav a')];
   const rail = document.createElement('nav');
   rail.className = 'chapter-rail';
@@ -17,8 +18,11 @@
     if (id === active) return;
     active = id;
     rail.querySelectorAll('a').forEach(a => a.toggleAttribute('aria-current', a.dataset.for === id));
-    nav.forEach(a => { if (a.hash === '#' + id) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
-    rail.classList.toggle('is-visible', !!id);
+    nav.forEach(a => {
+      if (a.hash === '#' + id || a.dataset.chapterLink === id) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+    rail.classList.toggle('is-visible', chapters.some(chapter => chapter.id === id));
     const n = chapters.find(c => c.getBoundingClientRect().top > innerHeight / 2);
     if (!n) next.removeAttribute('href');
     else { next.href = '#' + n.id; next.innerHTML = `<span>Next section</span><b>${n.dataset.chapter}</b> ${n.dataset.chapterName} <i aria-hidden="true">↓</i>`; }
@@ -29,6 +33,7 @@
     entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); else if (e.target.id === active) setActive(null); });
   }, { rootMargin: '-50% 0px -50% 0px' });
   chapters.forEach(c => io.observe(c));
+  if (contents) io.observe(contents);
   setActive(null);
   // The pill floats over the bottom of the screen; step aside while something tappable is there, or it eats the tap.
   const under = new Set();
@@ -36,5 +41,5 @@
     entries.forEach(e => e.isIntersecting ? under.add(e.target) : under.delete(e.target));
     next.classList.toggle('is-tucked', under.size > 0);
   }, { rootMargin: '-80% 0px 0px 0px' });
-  document.querySelectorAll('.tool-map, #kbd-3d-canvas, .kbd-meta-open, .pi-3d-open').forEach(el => tuck.observe(el));
+  document.querySelectorAll('.cover-plate, .tool-map, #kbd-3d-canvas, .kbd-meta-open, .pi-3d-open').forEach(el => tuck.observe(el));
 })();

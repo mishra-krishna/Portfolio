@@ -1,8 +1,8 @@
-/* Two set pieces: the Game of Life before the work, and a dark band that turns the page to the person. */
+/* Two interludes: the Game of Life after the career trace, and a band that turns the page to the person. */
 .interlude { position:relative; overflow:clip; }
 
 /* The hinge: a streamed sentence on an inverted band (ink ground, page-colour type). */
-.interlude-cut { background:var(--ink); color:var(--bg); padding-block:clamp(4.5rem,10vw,8.5rem); }
+.interlude-cut { background:var(--ink); color:var(--bg); padding-block:clamp(4rem,7vw,6rem); } /* the page's section rhythm (blog, Pi) */
 .cut-text { max-width:18ch; margin:0; font:400 clamp(2.6rem,6.4vw,6.6rem)/1.02 var(--serif); letter-spacing:-.035em; min-height:4.1em; }
 .cut-caret { display:inline-block; width:.07em; height:.82em; margin-left:.04em; vertical-align:-.08em; background:currentColor; }
 .interlude-cut.is-streaming .cut-caret { animation:cut-blink .9s steps(1) infinite; }
@@ -15,7 +15,7 @@
 .interlude-cut .cut-after { transition:opacity .3s ease-out; }
 
 /* Conway's Game of Life on a 50×25 dot grid; scroll picks the generation. The section is tall; the stage is pinned. */
-.interlude-life { height:160vh; background:var(--bg); border-top:1px solid var(--line); }
+.interlude-life { height:135vh; background:var(--bg); }
 .life-pin { position:sticky; top:0; min-height:100vh; display:grid; align-items:center; padding-block:4rem; }
 .life-inner { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:clamp(2rem,5vw,5rem); align-items:center; }
 .life-count { grid-row:span 2; margin:0; font:400 clamp(5rem,15vw,15rem)/.82 var(--serif); letter-spacing:-.06em; font-variant-numeric:tabular-nums; }
@@ -25,7 +25,8 @@
 .life-grid i.is-on { opacity:1; }
 .life-copy { margin:0; max-width:46ch; color:var(--dim); }
 @media (max-width:760px) {
-  .interlude-life { height:140vh; }
+  .interlude-life { height:auto; }
+  .life-pin { position:static; min-height:0; padding-block:3.5rem; }
   .life-inner { grid-template-columns:minmax(0,1fr); gap:1.5rem; }
   .life-count { grid-row:auto; font-size:clamp(6rem,30vw,9rem); }
   .life-grid { gap:1px; }
@@ -61,16 +62,11 @@
 @media (min-width:1500px) { .chapter-rail { display:flex; } }
 @media (prefers-reduced-motion:reduce) { .chapter-rail,.chapter-rail a span { transition:none; } }
 
-/* Hero thesis: the one sentence a visitor needs first. */
-@media screen and (prefers-reduced-motion:no-preference) {
-  .cover-thesis > span { animation:thesis-token 1ms step-end var(--reveal-at) backwards; } /* not `both`: Chrome's step-end can end on the from frame and leave late tokens invisible */
-  @keyframes thesis-token { from { opacity:0; } to { opacity:1; } }
-}
 .medal-column { align-self:start; padding-top:2.4rem; }
 .medal-column .specimen-open { border-top:0; padding-top:0; }
 .chapter-next { display:none; }
 @media (max-width:920px) {
-  .chapter-next { position:fixed; left:50%; bottom:max(14px, env(safe-area-inset-bottom)); z-index:20; display:inline-flex; align-items:center; gap:.45rem; min-height:44px; padding:0 1rem; transform:translate(-50%, 8px); opacity:0; pointer-events:none; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:999px; color:var(--ink); text-decoration:none; font:400 .8125rem var(--sans); white-space:nowrap; transition:opacity .2s ease-out, transform .2s ease-out; }
+  .chapter-next { position:fixed; left:50%; bottom:max(14px, env(safe-area-inset-bottom)); z-index:20; display:inline-flex; align-items:center; gap:.45rem; min-height:44px; padding:0 1rem; transform:translate(-50%, 8px); opacity:0; pointer-events:none; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:8px; color:var(--ink); text-decoration:none; font:400 .8125rem var(--sans); white-space:nowrap; transition:opacity .2s ease-out, transform .2s ease-out; }
   .chapter-next.is-visible { opacity:1; transform:translate(-50%, 0); pointer-events:auto; }
   .chapter-next.is-visible.is-tucked:not(:focus-visible),
   .is-scrolling-down .chapter-next.is-visible:not(:focus-visible) { opacity:0; transform:translate(-50%, 8px); pointer-events:none; }

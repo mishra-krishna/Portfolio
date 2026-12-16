@@ -25,7 +25,7 @@
   color: var(--ink);
   background: var(--surface);
   border: 1px solid var(--line-strong);
-  border-radius: 999px;
+  border-radius: 8px;
   transition: border-color .16s ease, color .16s ease, transform .16s ease, background-color .16s ease;
 }
 
@@ -119,8 +119,9 @@
 .proof-rules li::before { content: counter(proof-rule, decimal-leading-zero); color: var(--dim); font: .78rem var(--mono); }
 .proof-rules b { font: .84rem var(--mono); }
 .proof-gap b { color: var(--proof-mark); border-bottom: 2px dashed; }
-.proof-note { border-left: 2px solid var(--proof-mark); padding-inline-start: .85rem; }
-.proof-note p { color: var(--proof-mark); margin: 0; font: 800 1.3rem/1.3 var(--display); font-stretch: 108%; }
+.proof-note { position:relative; padding-inline-start:1.1rem; }
+.proof-note::before { content:"\2038"; position:absolute; left:0; top:.1rem; color:var(--proof-mark); font:400 1.3rem/1 var(--serif); } /* a proofreader's caret, not a bar */
+.proof-note p { color: var(--proof-mark); margin: 0; font: italic 400 1.35rem/1.3 var(--serif); }
 .proof-result {
   display: flex;
   align-items: center;
@@ -150,9 +151,9 @@
 .audit-proof [hidden] { display: none; }
 .proof-transcript { margin-block-start: 1.1rem; border-top: 1px solid var(--proof-rule); }
 .proof-transcript summary { padding-block: .75rem; font-size: .95rem; cursor: pointer; }
-.proof-console { background: #1f0a12; padding: .85rem 1rem; color: #efece2; }
+.proof-console { background: #1f1c18; padding: .85rem 1rem; color: #eee4d1; }
 .proof-console pre { white-space: pre-wrap; word-break: break-word; margin: 0; font: .84rem/1.5 var(--mono); }
-.proof-console p { color: #ffbc9b; margin: .7rem 0 0; font: .84rem var(--mono); }
+.proof-console p { color: #f3906f; margin: .7rem 0 0; font: .84rem var(--mono); }
 .proof-transcript button { margin-top: .5rem; }
 @container (max-width: 32rem) {
   .proof-sheet { grid-template-columns: 1fr; gap: .8rem; }
@@ -221,8 +222,7 @@
 .ad-fan-axis-label {
   font-family: var(--mono);
   font-size: .72rem;
-  text-transform: uppercase;
-  letter-spacing: .08em;
+  letter-spacing: .02em;
   color: var(--bronze);
   margin-bottom: .25rem;
 }

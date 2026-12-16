@@ -1,16 +1,16 @@
 (() => {
-  /* 1. Theme switcher: signal (night, default) <-> bone (day) */
+  /* 1. Theme switcher: paper (day, default) <-> night */
   const root = document.documentElement;
   const themeBtn = document.querySelector('[data-theme-toggle]');
   function applyTheme(mode) {
     root.dataset.theme = mode;
     try { localStorage.setItem('atelier-theme', mode); } catch (e) {}
-    if (themeBtn) themeBtn.textContent = mode === 'signal' ? 'Light' : 'Dark';
+    if (themeBtn) themeBtn.textContent = mode === 'paper' ? 'Dark' : 'Light';
   }
-  applyTheme(root.dataset.theme === 'bone' ? 'bone' : 'signal');
+  applyTheme(root.dataset.theme === 'night' ? 'night' : 'paper');
   if (themeBtn) {
     themeBtn.addEventListener('click', e => {
-      const nextMode = root.dataset.theme === 'signal' ? 'bone' : 'signal';
+      const nextMode = root.dataset.theme === 'paper' ? 'night' : 'paper';
       if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         const x = e.clientX || window.innerWidth * 0.9;
         const y = e.clientY || 32;

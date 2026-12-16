@@ -1,8 +1,8 @@
-Anybody: Copyright 2020 The Anybody Project Authors (https://github.com/Etcetera-Type-Co/Anybody)
+Newsreader: Copyright 2020 The Newsreader Project Authors (https://github.com/productiontype/Newsreader)
 Archivo: Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
-Martian Mono: Copyright 2021 The Martian Mono Project Authors (https://github.com/evilmartians/mono)
+IBM Plex Mono: Copyright 2017 IBM Corp. with Reserved Font Name "Plex"
 
-display.woff2 is Anybody, text.woff2 and text-italic.woff2 are Archivo (roman and italic), mono.woff2 is Martian Mono (Latin subsets from Google Fonts).
+serif.woff2 and serif-italic.woff2 are Newsreader (roman and italic), text.woff2 and text-italic.woff2 are Archivo (roman and italic), mono.woff2 and mono-500.woff2 are IBM Plex Mono (400 and 500) (Latin subsets from Google Fonts).
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

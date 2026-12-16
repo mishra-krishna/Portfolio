@@ -14,50 +14,59 @@
 }|tojson }}</script>
 {% endblock %}
 {% block main %}
-<section class="cover" id="story" aria-labelledby="name">
-  <div class="cover-stage">
-    <figure class="cover-object" data-cover-calls>
-      <div class="cover-plate">
-        <canvas class="cover-canvas" aria-hidden="true"></canvas>
+<section class="cover" id="story" aria-labelledby="name" data-paper="lilac">
+  <div class="cover-stage wrap">
+    <div class="cover-text">
+      <p class="cover-where">Bengaluru, India · Founding AI Engineer at <strong>AuditSail</strong></p>
+      <p class="cover-hi">Hi, I’m</p>
+      <h1 id="name" aria-label="Krishna Misra"><span>Krishna</span><span class="cover-dot">.</span></h1>
+      <p class="cover-thesis">I build LLM systems that <em>fail loudly</em> instead of passing quietly.</p>
+      <p class="cover-caption" data-cover-label aria-live="polite">Every call here is scored against the rules. One stopped dead, and its verdict is missing.</p>
+      <div class="cover-actions">
+        <button type="button" class="cover-replay" data-replay-failure>Check the circled call</button>
+        <a class="cover-live" href="#span-auditsail"><i aria-hidden="true"></i><span>~15 services, 1 engineer</span></a>
       </div>
-    </figure>
-    <p class="cover-corner cover-location">Bengaluru, India</p>
-    <p class="cover-corner cover-role">Founding AI Engineer at <strong>AuditSail</strong></p>
-    <p class="cover-hi">Hi, I’m</p>
-    <h1 id="name" aria-label="Krishna Misra"><span>Krishna</span><span class="cover-dot">.</span></h1>
-    <div class="cover-copy">
-    <p class="cover-thesis">
-      {%- for token, delay in [
-        ('I', 230), (' build', 305), (' L', 440), ('LM', 485), (' systems', 565),
-        (' that', 642), (' fail', 730), (' loudly', 835),
-        (' instead', 1410), (' of', 1490), (' passing', 1605), (' quietly', 1720), ('.', 1770),
-      ] -%}
-      <span style="--reveal-at:{{ delay }}ms"{% if token in (' fail', ' loudly') %} class="is-loud"{% endif %}>{{ token }}</span>
-      {%- endfor -%}
-    </p>
-    <p class="cover-caption" data-cover-label aria-live="polite">Every call here is scored against the rules. One stopped dead, and its verdict is missing.</p>
     </div>
-    <button type="button" class="cover-corner cover-replay" data-replay-failure>Click the bright line <span aria-hidden="true">↗</span></button>
-    <a class="cover-corner cover-live" href="#span-auditsail"><i aria-hidden="true"></i><span>~15 services, 1 engineer</span></a>
+    <figure class="plate cover-plate" data-cover-calls>
+      <div class="plate-art">
+        <span class="plate-ink" data-resolve style="--src:url(/assets/plates/switchboard.webp);--ratio:1208/712" role="img" aria-label="A long row of telephone operators at a switchboard, New York, 1893. The scorer has labelled each near operator pass; the far end of the row is only blocks; one label is circled in red."></span>
+        <svg class="plate-marks" viewBox="0 0 1208 712" aria-hidden="true">
+          {% include "pixels-switchboard.html" %}
+          <rect class="mk-box" style="--d:0.05s" x="38" y="330" width="124" height="210"/><g class="mk-tag" style="--d:0.05s"><rect x="38" y="300" width="114" height="30"/><text x="46" y="321">pass .98</text></g><rect class="mk-box" style="--d:0.16s" x="188" y="334" width="96" height="176"/><g class="mk-tag" style="--d:0.16s"><rect x="188" y="304" width="114" height="30"/><text x="196" y="325">pass .95</text></g><rect class="mk-box" style="--d:0.27s" x="284" y="340" width="80" height="152"/><rect class="mk-box is-target" style="--d:0.38s" x="384" y="334" width="72" height="138"/><g class="mk-tag is-target" style="--d:0.38s"><rect x="384" y="304" width="65" height="30"/><text x="392" y="325">pass</text></g><rect class="mk-box" style="--d:0.49s" x="500" y="335" width="52" height="110"/><g class="mk-tag" style="--d:0.49s"><rect x="500" y="305" width="65" height="30"/><text x="508" y="326">pass</text></g><rect class="mk-box" style="--d:0.60s" x="568" y="338" width="44" height="96"/>
+          <path class="pencil pencil-ring" d="M452 303C440 290 380 288 362 306C346 322 372 338 410 337C450 336 462 320 448 304C440 296 424 293 412 294"/>
+          <path class="pencil pencil-strike" style="--len:60;--at:0s" d="M380 320C398 313 420 322 442 313"/>
+          <path class="pencil pencil-caret" style="--len:40;--at:.4s" d="M397 364L408 348L419 364"/>
+          <path class="pencil pencil-lead" style="--len:260;--at:.7s" d="M408 370C412 440 400 520 382 576"/>
+          <text class="pencil-note" style="--at:1.1s" x="300" y="616">undetermined</text>
+        </svg>
+        <button type="button" class="plate-hit" data-replay-failure style="--x:29%;--y:39%;--w:9.4%;--h:10%" aria-label="Check the circled call"></button>
+      </div>
+      <figcaption class="plate-cap"><b>Plate 1.</b> Telephone switch-room, Cortlandt St., New York, 1893, from <i>King’s Handbook of New York City</i>. Public domain. The scorer’s labels in mint, its low-resolution reading in blocks, my pencil in red.</figcaption>
+    </figure>
   </div>
   <nav id="work" class="cover-index wrap" aria-labelledby="cover-work-heading">
-    <h2 id="cover-work-heading" class="sr-only">Things I built, and what broke</h2>
+    <div class="index-head">
+      <h2 id="cover-work-heading">Selected work</h2>
+      <a class="trace-link" href="#trace">Career trace <span aria-hidden="true">↓</span></a>
+    </div>
     {% for item in work %}
-    <a href="/work/{{ item.slug }}/"><span class="index-title">{{ item.index }}</span><span class="index-cat">{{ item.category }}</span><span class="index-arrow" aria-hidden="true">→</span></a>
+    <a class="index-entry" href="/work/{{ item.slug }}/"><span class="index-no" aria-hidden="true">{{ '%02d' % loop.index }}</span><span class="index-title">{{ item.index }}</span><span class="index-lead" aria-hidden="true"></span><span class="index-cat">{{ item.category }}</span><span class="index-arrow" aria-hidden="true">→</span></a>
     {% endfor %}
   </nav>
 </section>
 
-{% include "interlude-life.html" %}
 {% include "trace.html" %}
+{% include "interlude-life.html" %}
 
 <!-- TOOLS: EMBEDDING MAP -->
-<section id="skills" class="skills-section" data-chapter="II" data-chapter-name="Tools">
+<section id="skills" class="skills-section" data-paper="lilac" data-chapter="II" data-chapter-name="Tools">
+  <figure class="plate orion-plate" aria-hidden="true"><div class="plate-art"><span class="plate-ink" style="--src:url(/assets/plates/orion.webp);--ratio:1400/1132"></span></div></figure>
   <div class="wrap skills-layout">
     <div class="skills-copy">
       <h2>Every tool I’ve shipped with.</h2>
       <p>Tools sit near tools that do similar work.</p>
       <a class="trace-link" href="/skills/redis/">Start with Redis →</a>
+      <p class="plate-cap orion-cap"><b>Plate 3.</b> Johannes Hevelius, <i>Orion</i>, engraved 1687 for his star atlas <i>Uranographia</i>, 1690. Public domain. Stars grouped by how close they look from here. The map beside it carries the same caveat.</p>
     </div>
     {% include "tool-map.html" %}
     <div id="skill-card">{{ panel_html|safe }}</div>
@@ -67,7 +76,8 @@
 {% include "interlude-hinge.html" %}
 
 <!-- BLOG: WriteFreely, federated over ActivityPub -->
-<section id="blog" class="wrap writing" aria-labelledby="blog-title" data-chapter="III" data-chapter-name="Blog">
+<section id="blog" class="writing" data-paper="yellow" aria-labelledby="blog-title" data-chapter="III" data-chapter-name="Blog">
+<div class="wrap">
   <div class="section-head">
     <div><h2 id="blog-title">krishna.log</h2></div>
     <a class="btn-rule" href="{{ blog_url }}">Read the blog ↗</a>
@@ -81,15 +91,26 @@
         <div><dt>Or</dt><dd><a href="{{ blog_url }}feed/">RSS feed</a></dd></div>
         <div><dt>New to this</dt><dd><a href="https://jointhefediverse.net/">Learn about the fediverse ↗</a></dd></div>
       </dl>
-    </div>
-    <div class="blog-side">
       {% if posts %}<div id="writing">{% with items=posts[:3] %}{% include "postlist.html" %}{% endwith %}</div>{% endif %}
+
     </div>
+    <figure class="plate press-plate">
+      <div class="plate-art"><span class="plate-ink" data-resolve style="--src:url(/assets/plates/press.webp);--ratio:1100/777" role="img" aria-label="A young man feeding paper into a large steam-driven printing machine, 1833. The scorer has boxed both the machine and the man and labelled each of them printer."></span>
+        <svg class="plate-marks" viewBox="0 0 1100 777" aria-hidden="true">
+          <rect class="mk-box" style="--d:.2s" x="24" y="236" width="890" height="470"/>
+          <g class="mk-tag" style="--d:.2s"><rect x="24" y="206" width="150" height="30"/><text x="32" y="227">printer .99</text></g>
+          <rect class="mk-box is-unsure" style="--d:.5s" x="326" y="150" width="134" height="138"/>
+          <g class="mk-tag is-unsure" style="--d:.5s"><rect x="326" y="120" width="150" height="30"/><text x="334" y="141">printer .52</text></g>
+        </svg>
+      </div>
+      <figcaption class="plate-cap"><b>Plate 5.</b> Applegath and Cowper’s printing machine, <i>The Penny Magazine</i>, 1833. Public domain. The scorer calls them both printers. It is only sure about one.</figcaption>
+    </figure>
   </div>
+</div>
 </section>
 
 <!-- FULL-BLEED 3D MECHANICAL KEYBOARD -->
-<section id="keyboard" class="kbd-fullbleed act-two" aria-labelledby="kbd-title" data-chapter="IV" data-chapter-name="Desk">
+<section id="keyboard" class="kbd-fullbleed act-two" data-paper="news" aria-labelledby="kbd-title" data-chapter="IV" data-chapter-name="Desk">
   <div class="wrap kbd-header-row">
     <div>
       <h2 id="kbd-title">Three keyboards on my desk.</h2>
@@ -110,7 +131,7 @@
     </div>
   </div>
 
-  <div class="kbd-stage-bleed">
+  <div class="wrap kbd-stage-bleed">
     <canvas id="kbd-3d-canvas" tabindex="0" role="application" aria-label="Playable mechanical keyboard. Focus here to type or drag to rotate."></canvas>
   </div>
 
@@ -124,7 +145,7 @@
 </section>
 
 <!-- MONOGRAPH: OFF HOURS -->
-<section id="monograph" class="monograph-spread act-two" aria-labelledby="monograph-title" data-chapter="V" data-chapter-name="Off hours">
+<section id="monograph" class="monograph-spread act-two" data-paper="news" aria-labelledby="monograph-title" data-chapter="V" data-chapter-name="Off hours">
   <div class="wrap">
     <div class="section-head">
       <div>
@@ -144,11 +165,11 @@
       <div class="library-column">
         <span class="sub-label">On the shelf, lately.</span>
         {% set shelf = [
-          ('animal-farm', 'ORWELL', 'Animal Farm', 'I', '194px', '#2a2d7c', '#f2f0ff'),
-          ('meditations', 'AURELIUS', 'Meditations', 'II', '216px', '#4d257a', '#f2ecff'),
-          ('metamorphosis', 'KAFKA', 'The Metamorphosis', 'III', '182px', '#162447', '#e6ecff'),
-          ('nineteen-eighty-four', 'ORWELL', '1984', 'IV', '206px', '#7a2424', '#fff0ec'),
-          ('the-prince', 'MACHIAVELLI', 'The Prince', 'V', '228px', '#5c4a1e', '#fff6e2'),
+          ('animal-farm', 'ORWELL', 'Animal Farm', 'I', '194px', '#a63a26', '#fbefe2'),
+          ('meditations', 'AURELIUS', 'Meditations', 'II', '216px', '#1f3b2c', '#e9e1cc'),
+          ('metamorphosis', 'KAFKA', 'The Metamorphosis', 'III', '182px', '#cbbfee', '#1f1c18'),
+          ('nineteen-eighty-four', 'ORWELL', '1984', 'IV', '206px', '#2a2622', '#efe5d0'),
+          ('the-prince', 'MACHIAVELLI', 'The Prince', 'V', '228px', '#e3b43a', '#1f1c18'),
         ] %}
         <div class="shelf-window">
           <div class="spines" role="group" aria-label="Reading shelf">
@@ -191,7 +212,7 @@
 
 
 <!-- 3D RASPBERRY PI NODE & WRITEFREELY -->
-<section id="node" class="node-spread act-two" aria-labelledby="node-title" data-chapter="VI" data-chapter-name="Server">
+<section id="node" class="node-spread act-two" data-paper="knock" aria-labelledby="node-title" data-chapter="VI" data-chapter-name="Server">
   <div class="wrap">
     <div class="section-head">
       <div>
@@ -217,8 +238,10 @@
             <button type="button" class="pi-cam-link is-active" aria-pressed="true" data-pi-cam="reset">Orbit</button>
           </div>
         </div>
+        <figure class="plate fern-plate" aria-hidden="true"><div class="plate-art"><span class="plate-ink" style="--src:url(/assets/plates/fern.webp);--ratio:900/1232"></span></div></figure>
         <canvas id="pi-3d-canvas" role="img" aria-label="Interactive 3D Raspberry Pi 4 Model B. Drag to orbit or select components"></canvas>
         <p class="pi-readout" data-pi-readout>Drag to turn the board · tap a chip or port</p>
+        <p class="plate-cap fern-cap"><b>Plate 6.</b> Henry Bradbury, <i>Polypodium phegopteris</i>, a nature print from <i>The Ferns of Great Britain and Ireland</i>, 1855. CC0, Cleveland Museum of Art. Roots, then everything above them.</p>
       </div>
 
       <div class="node-spec">

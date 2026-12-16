@@ -12,8 +12,8 @@
 .tool-map { grid-area:map; margin:0; } /* not sticky: the columns are about equal, so sticking only made the map stall, then lurch */
 
 /* Folder hues: equal lightness, kept clear of the blue accent, which marks the open tool. */
-.tool-map,#skill-card { --g-l:76%; --g-c:.12; }
-:root[data-theme="bone"] .tool-map,:root[data-theme="bone"] #skill-card { --g-l:55%; --g-c:.14; }
+.tool-map,#skill-card { --g-l:40%; --g-c:.13; }
+:root[data-theme="night"] .tool-map,:root[data-theme="night"] #skill-card { --g-l:76%; --g-c:.12; }
 [data-group="languages-backend"] { --hue:75; }
 [data-group="data-storage"] { --hue:25; }
 [data-group="generative-ai"] { --hue:320; }
@@ -143,7 +143,7 @@
 .tool-map figcaption { margin-top:2rem; color:var(--dim); font:400 .8rem/1.5 var(--sans); max-width:60ch; }
 
 /* The card */
-#skill-card { min-height:31rem; border-top:1px solid var(--line-strong); padding-top:1rem; }
+#skill-card { min-height:31rem; border-top:1px solid var(--line-strong); padding-top:1rem; } /* reserves room for an open tool, so a click doesn't push the page */
 #skill-card.is-swapped { animation:card-in .22s cubic-bezier(.22, 1, .36, 1); }
 @keyframes card-in { from { opacity:0; transform:translateY(6px); } }
 #skill-card h2 { margin:0 0 .9rem; font:400 clamp(1.7rem, 2.6vw, 2.2rem)/1.05 var(--serif); letter-spacing:-.01em; }
@@ -177,7 +177,7 @@
 
 .skill-icon,.family-icon { flex:none; width:22px; height:22px; object-fit:contain; }
 .family-icon { display:inline-grid; place-items:center; border:1px solid var(--line-strong); border-radius:4px; font:600 .72rem var(--sans); color:var(--dim); }
-:root[data-theme="signal"] .skill-icon { filter:invert(1) brightness(.9); }
+:root[data-theme="night"] .skill-icon { filter:invert(1) brightness(.9); }
 
 @media (max-width:920px) {
   .skills-layout { grid-template-columns:minmax(0, 1fr); grid-template-areas:"copy" "map" "card"; grid-template-rows:auto; }

@@ -1,12 +1,25 @@
 {% macro readout(s, cls='') %}{% if s.get('readout') %}{% set a, arrow, b = s.readout.partition(' → ') %}<p class="trace-readout{{ cls }}"><span class="trace-num">{% if b %}<span class="is-from">{{ a }}</span><span class="is-arrow"> → </span><span class="is-to">{{ b }}</span>{% else %}<span class="is-to">{{ a }}</span>{% endif %}</span>{% if s.get('note') %}<span class="trace-note">{{ s.note }}</span>{% endif %}</p>{% endif %}{% endmacro %}
-{% macro body(s) %}<div class="trace-body">{{ s.body }}{% if s.get('link') %}<a class="trace-link" href="{{ s.link }}">Read the write-up →</a>{% endif %}</div>
+{% macro body(s) %}<div class="trace-body">{{ s.body }}{% if s.get('link') and not s.get('correction') %}<a class="trace-link" href="{{ s.link }}">Read the write-up →</a>{% endif %}</div>
 {% if s.get('figure') %}<details class="trace-more"><summary>{{ s.figure_label }}</summary>{% if s.figure == 'unfinished-audit' %}{% include "audit-proof.html" %}{% else %}{% include "trace-figures/" ~ s.figure ~ ".html" %}{% endif %}</details>{% endif %}{% endmacro %}
-{# Every moment is one line: headline and number, story a tap away. Highlights (feature: true) show by default; the rest sit in a per-job fold. #}
+{# Highlights appear in the open. A corrected readout gets a full proof sheet. #}
 {% macro moment(s, job) %}
-<article class="trace-moment {{ 'is-feature' if s.get('feature') else 'is-minor' }}" id="span-{{ s.id }}" data-status="{{ s.status }}" data-reveal{% if s.get('at') %} data-at="{{ s.at }}" data-when="{{ s.began }}" data-job="{{ job.id }}"{% endif %}>
+<article class="trace-moment {{ 'is-feature' if s.get('feature') else 'is-minor' }}{% if s.get('correction') %} is-proof{% endif %}" id="span-{{ s.id }}" data-status="{{ s.status }}" data-reveal{% if s.get('at') %} data-at="{{ s.at }}" data-when="{{ s.began }}" data-job="{{ job.id }}"{% endif %}>
   <p class="trace-time">{% if s.get('when') %}<span class="trace-when">{{ s.when }}</span>{% endif %}<code class="trace-name">{{ s.name }}</code>{% if s.status == 'error' %}<span class="trace-status is-error">✕ {{ s.reason }}</span>{% elif s.status == 'running' %}<span class="trace-status is-running"><i class="trace-live" aria-hidden="true"></i>running</span>{% endif %}</p>
+  {% if s.get('correction') %}
+  <h4 class="trace-headline">{{ s.headline }}</h4>
+  <figure class="trace-proof-sheet">
+    {{ readout(s) }}
+    <figcaption>
+      <p class="trace-correction"><span aria-hidden="true">‸</span>{{ s.correction }}</p>
+      <p class="trace-consequence">{{ s.consequence }}</p>
+      {% if s.get('link') %}<a class="trace-link" href="{{ s.link }}">Read the write-up →</a>{% endif %}
+    </figcaption>
+  </figure>
+  <details class="trace-fold"><summary>Scoring details</summary>{{ body(s) }}</details>
+  {% else %}
   <details class="trace-fold"><summary><h4 class="trace-headline">{{ s.headline }}</h4></summary>{{ body(s) }}</details>
   {{ readout(s) }}
+  {% endif %}
 </article>
 {% endmacro %}
 {% macro job(s, short=false) %}
@@ -29,12 +42,27 @@
 {% endmacro %}
 {# Short jobs at the start (the internships) sit side by side as a prologue; everything after reads as chapters. #}
 {% set ns = namespace(lead=[]) %}{% for s in trace.children %}{% if not s.get('children') and not s.get('event') and ns.lead|length == loop.index0 %}{% set ns.lead = ns.lead + [s] %}{% endif %}{% endfor %}
-<section id="trace" class="trace-section" aria-labelledby="trace-heading" data-chapter="I" data-chapter-name="Work">
+<section id="trace" class="trace-section" data-paper="news" aria-labelledby="trace-heading" data-chapter="I" data-chapter-name="Work">
   <div class="wrap">
+    <div class="work-spread">
     <header class="proof-intro">
-      <div><h2 id="trace-heading">Where I’ve worked.</h2></div>
+      <h2 id="trace-heading">Where I’ve worked.</h2>
       <p>Two years, four companies: from OCR models as an intern to running an AI platform alone.</p>
     </header>
+    <figure class="plate census-plate">
+      <div class="plate-art"><span class="plate-ink" data-resolve style="--src:url(/assets/plates/census.webp);--ratio:1600/1244" role="img" aria-label="A woman at a Hollerith electrical counting machine in 1890, reading a census schedule beside tall stacks of punched cards. The scorer has boxed the dials and the stacks with confidence, and the schedule in her hand with doubt."></span>
+        <svg class="plate-marks" viewBox="0 0 1100 855" aria-hidden="true">
+          <rect class="mk-box" style="--d:.15s" x="492" y="165" width="213" height="103"/>
+          <g class="mk-tag" style="--d:.15s"><rect x="492" y="135" width="126" height="30"/><text x="500" y="156">tally .99</text></g>
+          <rect class="mk-box" style="--d:.3s" x="661" y="440" width="234" height="406"/>
+          <g class="mk-tag" style="--d:.3s"><rect x="661" y="410" width="126" height="30"/><text x="669" y="431">cards .99</text></g>
+          <rect class="mk-box is-unsure" style="--d:.55s" x="384" y="267" width="158" height="93"/>
+          <g class="mk-tag is-unsure" style="--d:.55s"><rect x="384" y="237" width="162" height="30"/><text x="392" y="258">schedule .58</text></g>
+        </svg>
+      </div>
+      <figcaption class="plate-cap"><b>Plate 2.</b> The electrical counting machines of the 1890 United States census, <i>Scientific American</i>, 30 August 1890. Public domain. The machine is sure of its dials and its stacks. The schedule in her hand is the part it can’t read.</figcaption>
+    </figure>
+    </div>
     <div class="trace" role="group" aria-label="Career trace, {{ trace.start }} to {{ trace.end }}">
       <div class="trace-axis" data-reveal>
         <p class="trace-axis-label"><span class="trace-run">{{ trace.name }}</span><span class="trace-pos" data-trace-pos aria-hidden="true"></span></p>
@@ -52,7 +80,7 @@
       <div class="trace-prologue">{% for s in ns.lead %}{{ job(s, short=true) }}{% endfor %}</div>
       {% for s in trace.children[ns.lead|length:] %}
       {% if s.get('event') %}
-      <article class="trace-turn" id="span-{{ s.id }}" data-reveal data-at="{{ s.at }}" data-when="{{ s.began }}">
+      <article class="trace-turn" id="span-{{ s.id }}" data-paper="red" data-reveal data-at="{{ s.at }}" data-when="{{ s.began }}">
         <p class="trace-turn-line">{{ s.headline }}</p>
         <p class="trace-time"><span class="trace-when">{{ s.when }}</span><code class="trace-name">{{ s.name }}</code></p>
       </article>

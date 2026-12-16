@@ -84,14 +84,17 @@
   };
   window.__life = frames; // exposed for the self-check in tests/life.cjs
   if (reduced) { show(120); return; }
+  const compactLife = window.matchMedia?.('(max-width:760px)');
   let queued = false;
   const update = () => {
     queued = false;
     const r = life.getBoundingClientRect();
-    const span = r.height - window.innerHeight;
-    // Hold generation 0 for the first tenth, run through the middle, hold the last generation at the end.
-    const raw = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 1;
-    show(Math.round(Math.min(1, Math.max(0, (raw - 0.1) / 0.8)) * GENS));
+    const viewport = window.innerHeight;
+    // A compact spread flows with the page. The taller layout advances while its grid is pinned.
+    const progress = compactLife?.matches
+      ? (viewport - r.top) / (viewport + r.height)
+      : -r.top / Math.max(1, r.height - viewport);
+    show(Math.round(Math.min(1, Math.max(0, (progress - 0.1) / 0.8)) * GENS));
   };
   const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
   new IntersectionObserver(([e]) => {

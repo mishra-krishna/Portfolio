@@ -95,6 +95,16 @@ class Portfolio(unittest.TestCase):
                 self.assertIn(f'href="/work/{slug}/"', cover)
                 meta = yaml.safe_load((ROOT/f'site/work/{slug}.md').read_text().split('---')[1])
                 self.assertIn(meta['index'], cover)
+            home = page('')
+            main_nav = home.partition('<nav aria-label="Main navigation">')[2].partition('</nav>')[0]
+            self.assertIn('href="/#work"', main_nav)
+            contents = cover.partition('id="work"')[2].partition('</nav>')[0]
+            self.assertIn('href="#trace"', contents)
+            proof = home.partition('id="span-false-pass"')[2].partition('</article>')[0]
+            visible_proof = proof.partition('<details')[0]
+            self.assertIn('undetermined', visible_proof)
+            self.assertIn('href="/work/unfinished-audit/"', visible_proof)
+            self.assertLess(home.index('class="trace-finish"'), home.index('data-interlude-life'))
             self.assertIn('data-cover-calls', cover)
             self.assertNotIn('cover-3d.js', page(''))
             self.assertNotIn('world-3d', page(''))

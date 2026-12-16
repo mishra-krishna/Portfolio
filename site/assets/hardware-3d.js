@@ -2,6 +2,8 @@
 (() => {
   if (!window.THREE) return;
   const THREE = window.THREE;
+  // r147 treats hex colours as linear by default, which renders every ink a few shades paler than written.
+  if (THREE.ColorManagement) THREE.ColorManagement.legacyMode = false;
   const prefersReducedMotion = Boolean(
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   );
@@ -211,7 +213,7 @@
     });
     renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.02;
+    renderer.toneMappingExposure = 0.9;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
     const scene = new THREE.Scene();
@@ -250,13 +252,13 @@
     scene.add(kbGroup);
 
     const UNDERGLOW_COL = {
-      sapphire: 0x2845d1,
-      miku: 0x219991,
-      porcelain: 0x6c3ce6,
+      sapphire: 0xcf4128,
+      miku: 0xc99b22,
+      porcelain: 0x2c7049,
     };
 
-    const matCase = new THREE.MeshStandardMaterial({ color: 0x10142c, metalness: 0.72, roughness: 0.3 });
-    const matPlate = new THREE.MeshStandardMaterial({ color: 0x090c1b, metalness: 0.8, roughness: 0.4 });
+    const matCase = new THREE.MeshStandardMaterial({ color: 0x1f3b2c, metalness: 0.12, roughness: 0.68 });
+    const matPlate = new THREE.MeshStandardMaterial({ color: 0x1a1815, metalness: 0.6, roughness: 0.45 });
     const baseMesh = new THREE.Mesh(new THREE.RoundedBoxGeometry(15.6, 0.68, 5.55, 3, 0.18), matCase);
     baseMesh.position.y = -0.36;
     kbGroup.add(baseMesh);
@@ -285,7 +287,7 @@
 
     const brassBadge = new THREE.Mesh(
       new THREE.BoxGeometry(2.8, 0.14, 0.2),
-      new THREE.MeshStandardMaterial({ color: 0xa97dff, metalness: 0.85, roughness: 0.24 })
+      new THREE.MeshStandardMaterial({ color: 0xc9a24a, metalness: 0.85, roughness: 0.28 })
     );
     brassBadge.position.set(0, -0.1, 2.8);
     kbGroup.add(brassBadge);
@@ -343,7 +345,7 @@
       knobGroup.add(rib);
     }
 
-    const knobMarkerMat = new THREE.MeshBasicMaterial({ color: 0xd7ff3c });
+    const knobMarkerMat = new THREE.MeshBasicMaterial({ color: 0xcf4128 });
     const knobMarker = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.025, 0.14), knobMarkerMat);
     knobMarker.position.set(0, 0.23, 0.09);
     knobGroup.add(knobMarker);
@@ -357,9 +359,10 @@
     ];
 
     const BOARD_PAL = {
-      sapphire: { caseCol: 0x070917, alphaBg: '#d8d3c5', alphaFg: '#272827', modBg: '#a7a39e', modFg: '#292928', accBg: '#39c5bb', accFg: '#102829', oledAccent: '#4a7cff', oledShort: 'SAPPHIRE', rippleHex: 0x26449e },
-      miku: { caseCol: 0x080c17, alphaBg: '#111b2b', alphaFg: '#39c5bb', modBg: '#182138', modFg: '#cfe7f5', accBg: '#219991', accFg: '#061519', oledAccent: '#39c5bb', oledShort: 'MIKU 01', rippleHex: 0x165e59 },
-      porcelain: { caseCol: 0x111329, alphaBg: '#dad8f0', alphaFg: '#121530', modBg: '#272252', modFg: '#e3e0ff', accBg: '#5c34c4', accFg: '#ffffff', oledAccent: '#9969ff', oledShort: 'PORCELAIN', rippleHex: 0x5c34c4 },
+      // Printed in the site's inks: paper and tomato on bottle green; sunflower on ink; paper and green on lavender.
+      sapphire: { caseCol: 0x1f3b2c, alphaBg: '#ece3d1', alphaFg: '#1f1c18', modBg: '#c9bba0', modFg: '#1f1c18', accBg: '#cf4128', accFg: '#f8efe0', oledAccent: '#f06b4f', oledShort: 'SAPPHIRE', rippleHex: 0xcf4128, pressHex: 0x4a160c },
+      miku: { caseCol: 0x1f1c18, alphaBg: '#2a2622', alphaFg: '#f0c440', modBg: '#3a352d', modFg: '#eee4d1', accBg: '#f0c440', accFg: '#1f1c18', oledAccent: '#f0c440', oledShort: 'MIKU 01', rippleHex: 0xc99b22, pressHex: 0x4a3a08 },
+      porcelain: { caseCol: 0xb3a6dd, alphaBg: '#f2ebdd', alphaFg: '#1f1c18', modBg: '#d3c9f1', modFg: '#1f1c18', accBg: '#2c7049', accFg: '#f8efe0', oledAccent: '#86c99e', oledShort: 'PORCELAIN', rippleHex: 0x2c7049, pressHex: 0x123a22 },
     };
 
     const keyMeshes = [];
@@ -443,7 +446,7 @@
       const W = oledCanvas.width;
       const H = oledCanvas.height;
 
-      oledCtx.fillStyle = '#12040a';
+      oledCtx.fillStyle = '#14120f';
       oledCtx.fillRect(0, 0, W, H);
       oledCtx.strokeStyle = pal.oledAccent;
       oledCtx.lineWidth = 3;
@@ -459,16 +462,16 @@
       oledCtx.textAlign = 'left';
       oledCtx.fillText(`BOARD:${pal.oledShort}`, 14, 15);
 
-      oledCtx.fillStyle = '#f6efe6';
+      oledCtx.fillStyle = '#eee4d1';
       oledCtx.textAlign = 'right';
       oledCtx.fillText(`WPM:${String(wpm).padStart(2, '0')}`, W - 14, 15);
 
-      oledCtx.fillStyle = synthMode ? '#d7ff3c' : '#c4b3ad';
+      oledCtx.fillStyle = synthMode ? '#86c99e' : '#b2a790';
       oledCtx.font = 'bold 18px monospace';
       oledCtx.textAlign = 'left';
       oledCtx.fillText(`VOICE:${SYNTH_VOICES[voiceIdx].oled}`, 14, 59);
 
-      oledCtx.fillStyle = spacePressCount > 0 ? '#ffb08a' : '#f6efe6';
+      oledCtx.fillStyle = spacePressCount > 0 ? '#f06b4f' : '#eee4d1';
       oledCtx.textAlign = 'right';
       oledCtx.fillText(`SINGULARITY ${spacePressCount}/3`, W - 14, 59);
 
@@ -518,6 +521,8 @@
       drawOled();
     }
 
+    // Ink colourways wash out under the room reflection; keep it faint so the board reads in its own inks.
+    kbGroup.traverse(o => [].concat(o.material || []).forEach(m => { if ('envMapIntensity' in m) m.envMapIntensity = 0.35; }));
     window.addEventListener('atelier:board', e => { if (e.detail?.board) applyBoardColors(e.detail.board); });
     document.querySelectorAll('[data-board]').forEach(btn => {
       btn.addEventListener('click', () => { applyBoardColors(btn.dataset.board); playKeyAudio('down', true, 0); });
@@ -574,7 +579,7 @@
         ox: originMesh.position.x,
         oz: originMesh.position.z,
         t0: performance.now(),
-        colorHex: synthMode ? 0x165e59 : pal.rippleHex,
+        colorHex: synthMode ? 0x2c7049 : pal.rippleHex,
       });
       if (activeRipples.length > 8) activeRipples.shift();
     }
@@ -585,7 +590,7 @@
       if (down) {
         if (mesh.userData.targetY === mesh.userData.baseY) {
           mesh.userData.targetY = mesh.userData.baseY - 0.16;
-          mesh.material[2].emissive.setHex(activeBoardTheme === 'miku' || synthMode || opts.forceSynth ? 0x165e59 : 0x26449e);
+          mesh.material[2].emissive.setHex(synthMode || opts.forceSynth ? 0x123a22 : (BOARD_PAL[activeBoardTheme] || BOARD_PAL.sapphire).pressHex);
           actuations++;
           keystrokeTimes.push(now);
           knobTargetRot -= Math.PI / 10;
@@ -786,13 +791,13 @@
     }
 
     scene.add(new THREE.AmbientLight(0xf6efe6, 0.78));
-    const keyL = new THREE.DirectionalLight(0xfff6ec, 1.35);
+    const keyL = new THREE.DirectionalLight(0xfff6ec, 1.1);
     keyL.position.set(6, 9, 6);
     scene.add(keyL);
     const portFill = new THREE.DirectionalLight(0xffb08a, 1.0);
     portFill.position.set(8, 3, 2);
     scene.add(portFill);
-    const rimL = new THREE.PointLight(0xd7ff3c, 1.85, 22);
+    const rimL = new THREE.PointLight(0xf6e7c8, 0.9, 22);
     rimL.position.set(-5, 3, -4);
     scene.add(rimL);
 
@@ -810,17 +815,17 @@
     const pcbC = document.createElement('canvas');
     pcbC.width = 512; pcbC.height = 340;
     const pg = pcbC.getContext('2d');
-    pg.fillStyle = '#1d5c38'; pg.fillRect(0, 0, 512, 340); // Raspberry Pi green solder mask
+    pg.fillStyle = '#21452f'; pg.fillRect(0, 0, 512, 340); // green solder mask, toned to sit on the bottle-green plate
     pg.strokeStyle = 'rgba(214,186,110,0.26)'; pg.lineWidth = 2;
     for (let i = 0; i < 16; i++) { pg.beginPath(); pg.moveTo(40, 20 + i * 20); pg.lineTo(480, 20 + i * 20); pg.stroke(); }
-    pg.fillStyle = '#ece8fb'; pg.font = 'bold 20px monospace';
+    pg.fillStyle = '#efe6cf'; pg.font = 'bold 20px monospace';
     pg.fillText('RASPBERRY PI 4B', 26, 278);
-    pg.fillStyle = '#cfe3d4'; pg.font = '14px monospace';
+    pg.fillStyle = '#d9d0b4'; pg.font = '14px monospace';
     pg.fillText('PORTFOLIO + WRITEFREELY NODE', 26, 302);
     const pcbTex = new THREE.CanvasTexture(pcbC);
 
-    const pcbTopMat = new THREE.MeshStandardMaterial({ map: pcbTex, roughness: 0.35, metalness: 0.16 });
-    const pcbSideMat = new THREE.MeshStandardMaterial({ color: 0x123d25, roughness: 0.4 });
+    const pcbTopMat = new THREE.MeshStandardMaterial({ map: pcbTex, roughness: 0.78, metalness: 0 }); // matte, like a printed plate
+    const pcbSideMat = new THREE.MeshStandardMaterial({ color: 0x183626, roughness: 0.4 });
     const pcb = new THREE.Mesh(new THREE.BoxGeometry(8.5, 0.18, 5.6), [pcbSideMat, pcbSideMat, pcbTopMat, pcbSideMat, pcbSideMat, pcbSideMat]);
     layerPcb.add(pcb);
 
@@ -833,12 +838,12 @@
     ]);
     const traceMesh = new THREE.Mesh(
       new THREE.TubeGeometry(baseTraceCurve, 24, 0.024, 6, false),
-      new THREE.MeshBasicMaterial({ color: 0xd7ff3c, transparent: true, opacity: 0.42 })
+      new THREE.MeshBasicMaterial({ color: 0xf0c440, transparent: true, opacity: 0.5 })
     );
     layerPcb.add(traceMesh);
 
-    const steelMat = new THREE.MeshStandardMaterial({ color: 0xd0d6dd, metalness: 0.62, roughness: 0.28 });
-    const bluePlastic = new THREE.MeshStandardMaterial({ color: 0x1e74c7, roughness: 0.35 });
+    const steelMat = new THREE.MeshStandardMaterial({ color: 0xc9c2b4, metalness: 0.5, roughness: 0.45 });
+    const bluePlastic = new THREE.MeshStandardMaterial({ color: 0x8f2f1c, roughness: 0.6 });
     const darkPlastic = new THREE.MeshStandardMaterial({ color: 0x1c1e22, roughness: 0.45 });
     const goldMat = new THREE.MeshStandardMaterial({ color: 0xd8b345, metalness: 0.85, roughness: 0.24 });
 
@@ -895,15 +900,15 @@
     }
 
     // Chips Layer + Textured BCM2711
-    const socTex = makeLabelTexture('#22262d', '#d7ff3c', 'BCM2711', 'ARM64');
-    const socMat = new THREE.MeshStandardMaterial({ map: socTex, metalness: 0.55, roughness: 0.3 });
+    const socTex = makeLabelTexture('#22262d', '#f0c440', 'BCM2711', 'ARM64');
+    const socMat = new THREE.MeshStandardMaterial({ map: socTex, metalness: 0.3, roughness: 0.62 });
     const soc = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.26, 1.5), socMat);
     soc.position.set(-0.9, 0.22, -0.15);
     soc.userData = { info: 'BCM2711 ARM64 QUAD-CORE // TEMP 46.2°C · RUNNING PORTFOLIO + WRITEFREELY', isSoc: true };
     layerChips.add(soc);
 
     const rfTex = makeLabelTexture('#cfd5dc', '#181a1d', 'CYW434', '5GHz');
-    const rfShield = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.24, 1.05), new THREE.MeshStandardMaterial({ map: rfTex, metalness: 0.6, roughness: 0.25 }));
+    const rfShield = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.24, 1.05), new THREE.MeshStandardMaterial({ map: rfTex, metalness: 0.45, roughness: 0.55 }));
     rfShield.position.set(-2.95, 0.21, -1.55);
     rfShield.userData = { info: 'CYW43455 // 2.4/5GHz WI-FI & BLUETOOTH 5.0' };
     layerChips.add(rfShield);
@@ -921,16 +926,16 @@
     }
 
     // Status LEDs
-    const pwrLed = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 10), new THREE.MeshBasicMaterial({ color: 0xff3b30 }));
+    const pwrLed = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 10), new THREE.MeshBasicMaterial({ color: 0xc03a21 }));
     pwrLed.position.set(-3.85, 0.18, 1.45);
-    const pwrLight = new THREE.PointLight(0xff3b30, 1.3, 2.5);
+    const pwrLight = new THREE.PointLight(0xc03a21, 0.5, 2.5);
     pwrLight.position.set(-3.85, 0.35, 1.45);
     layerPcb.add(pwrLed, pwrLight);
 
-    const actMat = new THREE.MeshBasicMaterial({ color: 0x4cd964 });
+    const actMat = new THREE.MeshBasicMaterial({ color: 0x86c99e });
     const actLed = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 10), actMat);
     actLed.position.set(-3.85, 0.18, 1.1);
-    const actLight = new THREE.PointLight(0x4cd964, 1.6, 2.8);
+    const actLight = new THREE.PointLight(0x86c99e, 0.6, 2.8);
     actLight.position.set(-3.85, 0.35, 1.1);
     layerPcb.add(actLed, actLight);
 
@@ -973,9 +978,9 @@
 
       const packetGroup = new THREE.Group();
       const sphereGeo = new THREE.SphereGeometry(0.14, 16, 16);
-      const sphereMat = new THREE.MeshBasicMaterial({ color: 0xd7ff3c });
+      const sphereMat = new THREE.MeshBasicMaterial({ color: 0xf3825f });
       const sphereMesh = new THREE.Mesh(sphereGeo, sphereMat);
-      const packetLight = new THREE.PointLight(0xd7ff3c, 2.4, 3.2);
+      const packetLight = new THREE.PointLight(0xf3825f, 1.2, 3.2);
       packetGroup.add(sphereMesh, packetLight);
       packetGroup.position.copy(curve.getPointAt(0));
       piGroup.add(packetGroup);
@@ -1114,11 +1119,11 @@
       }
 
       // Reduced motion: LEDs hold steady instead of pulsing and blinking
-      pwrLight.intensity = prefersReducedMotion ? 0.9 : 0.9 + Math.sin(t * 3.0) * 0.3;
+      pwrLight.intensity = prefersReducedMotion ? 0.45 : 0.45 + Math.sin(t * 3.0) * 0.12;
       const bursting = performance.now() < actBurstUntil;
       const blink = prefersReducedMotion || Math.sin(t * (bursting ? 42 : (surge ? 26 : 11))) * Math.cos(t * (bursting ? 17 : 4.7)) > (bursting ? -0.1 : 0.15);
-      actLight.intensity = blink ? (bursting ? 3.8 : (surge ? 3.2 : 1.8)) : 0.1;
-      actMat.color.setHex(blink ? 0x4cd964 : 0x163d1e);
+      actLight.intensity = blink ? (bursting ? 1.4 : (surge ? 1.1 : 0.7)) : 0.1;
+      actMat.color.setHex(blink ? 0x86c99e : 0x163d1e);
       if (controls) controls.update();
       renderer.render(scene, camera);
     }

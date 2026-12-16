@@ -1,491 +1,677 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-13T11:48:46.015389+00:00",
+  "generatedAt": "2026-12-13T15:58:55.070828+00:00",
   "title": "Design System: Krishna Misra",
   "extensions": {
     "colorMeta": {
-      "cherry-ground": {
+      "paper-ground": {
         "role": "neutral",
-        "displayName": "Cherry Ground",
-        "canonical": "#12040a",
+        "displayName": "Paper Ground",
+        "canonical": "#f2ebdd",
         "tonalRamp": [
-          "#351824",
-          "#6e193d",
-          "#9e2358",
-          "#ce2e72",
-          "#db5b92",
-          "#e58bb2",
-          "#f0bad1",
-          "#f7edf2"
-        ]
-      },
-      "cherry-ground-alt": {
-        "role": "neutral",
-        "displayName": "Cherry Ground Alt",
-        "canonical": "#1b0710",
-        "tonalRamp": [
-          "#341925",
-          "#6b1c3f",
-          "#99285b",
-          "#c83476",
-          "#d66095",
-          "#e28eb4",
-          "#eebcd3",
-          "#f7eef2"
-        ]
-      },
-      "cherry-surface": {
-        "role": "neutral",
-        "displayName": "Cherry Surface",
-        "canonical": "#200913",
-        "tonalRamp": [
-          "#331925",
-          "#691e3e",
-          "#972a59",
-          "#c43774",
-          "#d36393",
-          "#e090b3",
-          "#edbed2",
-          "#f7eef2"
-        ]
-      },
-      "cherry-surface-2": {
-        "role": "neutral",
-        "displayName": "Cherry Surface 2",
-        "canonical": "#2b0c19",
-        "tonalRamp": [
-          "#331924",
-          "#691d3d",
-          "#972a58",
-          "#c53772",
-          "#d36292",
-          "#e090b2",
-          "#edbdd1",
-          "#f7eef2"
-        ]
-      },
-      "bone-ink": {
-        "role": "neutral",
-        "displayName": "Bone Ink",
-        "canonical": "#f6efe6",
-        "tonalRamp": [
-          "#31281b",
-          "#634724",
-          "#8e6633",
-          "#b98543",
-          "#caa16c",
-          "#d9bc97",
-          "#e9d8c1",
-          "#f6f3ef"
-        ]
-      },
-      "ash-dim": {
-        "role": "neutral",
-        "displayName": "Ash Dim",
-        "canonical": "#c4b3ad",
-        "tonalRamp": [
-          "#2a2423",
-          "#4e3e38",
-          "#705951",
-          "#927469",
-          "#ab938a",
-          "#c4b2ac",
-          "#dcd2ce",
-          "#f3f2f1"
-        ]
-      },
-      "cherry-line": {
-        "role": "neutral",
-        "displayName": "Cherry Line",
-        "canonical": "#3e1b26",
-        "tonalRamp": [
-          "#2f1d23",
-          "#5e293a",
-          "#863b52",
-          "#af4c6b",
-          "#c2738c",
-          "#d49cae",
-          "#e6c5cf",
-          "#f5eff1"
-        ]
-      },
-      "cherry-line-strong": {
-        "role": "neutral",
-        "displayName": "Cherry Line Strong",
-        "canonical": "#71505a",
-        "tonalRamp": [
-          "#2a2225",
-          "#4f383f",
-          "#71505a",
-          "#936875",
-          "#ac8a94",
-          "#c4acb3",
-          "#dcced2",
-          "#f4f1f2"
-        ]
-      },
-      "acid-lime": {
-        "role": "primary",
-        "displayName": "Acid Lime",
-        "canonical": "#d7ff3c",
-        "tonalRamp": [
-          "#343d0f",
-          "#6b8700",
-          "#99c100",
-          "#c8fb00",
-          "#d6ff37",
-          "#e2ff71",
-          "#eeffab",
-          "#f7faeb"
-        ]
-      },
-      "apricot-mark": {
-        "role": "secondary",
-        "displayName": "Apricot Mark",
-        "canonical": "#ffb08a",
-        "tonalRamp": [
-          "#3d1e0f",
-          "#872c00",
-          "#c13f00",
-          "#fb5200",
-          "#ff7837",
-          "#ff9f71",
-          "#ffc6ab",
-          "#faf0eb"
-        ]
-      },
-      "hot-coral": {
-        "role": "danger",
-        "displayName": "Hot Coral",
-        "canonical": "#ff5a3c",
-        "tonalRamp": [
-          "#3d160f",
-          "#871500",
-          "#c11e00",
-          "#fb2700",
-          "#ff5537",
-          "#ff8771",
-          "#ffb8ab",
-          "#faedeb"
-        ]
-      },
-      "bone-ground": {
-        "role": "neutral",
-        "displayName": "Bone Ground",
-        "canonical": "#f3ece2",
-        "tonalRamp": [
-          "#30281d",
-          "#5f4827",
-          "#896839",
-          "#b2874a",
-          "#c4a271",
-          "#d5bd9b",
-          "#e6d8c4",
+          "#30291d",
+          "#5a4a2b",
+          "#896c34",
+          "#b18d44",
+          "#c5a668",
+          "#d5be90",
+          "#e2d7c1",
           "#f5f3ef"
         ]
       },
-      "bone-ground-alt": {
+      "paper-ground-alt": {
         "role": "neutral",
-        "displayName": "Bone Ground Alt",
-        "canonical": "#ebe1d3",
+        "displayName": "Paper Ground Alt",
+        "canonical": "#ece3d1",
         "tonalRamp": [
-          "#2f281e",
-          "#5d482a",
-          "#85673c",
-          "#ad864f",
-          "#c0a175",
-          "#d3bc9d",
-          "#e5d8c5",
+          "#2f291e",
+          "#584a2c",
+          "#866b37",
+          "#ad8b48",
+          "#c2a56b",
+          "#d2bd93",
+          "#e0d6c2",
           "#f5f3ef"
         ]
       },
-      "bone-surface": {
+      "paper-surface": {
         "role": "neutral",
-        "displayName": "Bone Surface",
-        "canonical": "#f8f3ec",
+        "displayName": "Paper Surface",
+        "canonical": "#f7f2e8",
         "tonalRamp": [
-          "#31281c",
-          "#624924",
-          "#8d6834",
-          "#b88744",
-          "#c9a36d",
-          "#d9bd97",
-          "#e8d8c2",
+          "#302a1c",
+          "#5c4b29",
+          "#8c6e31",
+          "#b68e3f",
+          "#c9a764",
+          "#d8bf8d",
+          "#e3d7bf",
           "#f6f3ef"
         ]
       },
-      "bone-surface-2": {
+      "paper-surface-2": {
         "role": "neutral",
-        "displayName": "Bone Surface 2",
-        "canonical": "#e6dbcc",
+        "displayName": "Paper Surface 2",
+        "canonical": "#e5dbc7",
         "tonalRamp": [
-          "#2e271e",
-          "#5a472c",
-          "#826640",
-          "#a98453",
-          "#bda079",
-          "#d0bca0",
-          "#e3d7c7",
+          "#2e291f",
+          "#56492f",
+          "#816a3c",
+          "#a7894e",
+          "#bda370",
+          "#cebc97",
+          "#dfd6c4",
           "#f5f3f0"
         ]
       },
-      "cherry-ink": {
+      "press-ink": {
         "role": "neutral",
-        "displayName": "Cherry Ink",
-        "canonical": "#1a0610",
+        "displayName": "Press Ink",
+        "canonical": "#1f1c18",
         "tonalRamp": [
-          "#351826",
-          "#6e1943",
-          "#9d2461",
-          "#cc2f7e",
-          "#d95c9b",
-          "#e48cb8",
-          "#efbbd5",
-          "#f7edf2"
+          "#292724",
+          "#49433c",
+          "#6a6052",
+          "#8a7d6b",
+          "#a49889",
+          "#bcb4a9",
+          "#d6d2cc",
+          "#f3f2f1"
         ]
       },
-      "bone-dim": {
+      "graphite": {
         "role": "neutral",
-        "displayName": "Bone Dim",
-        "canonical": "#5c474d",
+        "displayName": "Graphite",
+        "canonical": "#5b5347",
         "tonalRamp": [
-          "#292325",
-          "#4c3b40",
-          "#6d545b",
-          "#8e6d77",
-          "#a88e95",
-          "#c1afb4",
-          "#dbd0d3",
-          "#f3f1f2"
+          "#292724",
+          "#49443c",
+          "#6a6153",
+          "#8a7d6b",
+          "#a3998a",
+          "#bcb4a9",
+          "#d6d2cd",
+          "#f3f2f1"
         ]
       },
-      "bone-line": {
+      "paper-line": {
         "role": "neutral",
-        "displayName": "Bone Line",
-        "canonical": "#d9cabd",
+        "displayName": "Paper Line",
+        "canonical": "#d9cdb5",
         "tonalRamp": [
-          "#2c2620",
-          "#564231",
-          "#7b5f47",
-          "#a07b5c",
-          "#b69980",
-          "#cbb7a5",
-          "#e0d4ca",
-          "#f4f2f0"
+          "#2d291f",
+          "#534831",
+          "#7d6840",
+          "#a28853",
+          "#b8a275",
+          "#cbbb9a",
+          "#ddd5c5",
+          "#f5f3f0"
         ]
       },
-      "bone-line-strong": {
+      "paper-line-strong": {
         "role": "neutral",
-        "displayName": "Bone Line Strong",
-        "canonical": "#a38f95",
+        "displayName": "Paper Line Strong",
+        "canonical": "#a6987f",
         "tonalRamp": [
-          "#282425",
-          "#4a3d41",
-          "#6a575d",
-          "#8a7179",
-          "#a59197",
-          "#bfb1b5",
-          "#d9d1d3",
+          "#2a2722",
+          "#4c4539",
+          "#6f634d",
+          "#908164",
+          "#a99c84",
+          "#c0b6a5",
+          "#d8d3cb",
+          "#f4f3f1"
+        ]
+      },
+      "red-pencil": {
+        "role": "primary",
+        "displayName": "Red Pencil",
+        "canonical": "#b3311a",
+        "tonalRamp": [
+          "#361b17",
+          "#6a271b",
+          "#a52d18",
+          "#d63b1f",
+          "#e46048",
+          "#ec8b79",
+          "#edbeb6",
+          "#f7efed"
+        ]
+      },
+      "machine-green": {
+        "role": "primary",
+        "displayName": "Machine Green",
+        "canonical": "#2c7049",
+        "tonalRamp": [
+          "#1d2f25",
+          "#2b593f",
+          "#358758",
+          "#45b073",
+          "#69c490",
+          "#91d4ae",
+          "#c1e1cf",
+          "#eff5f2"
+        ]
+      },
+      "ochre-mark": {
+        "role": "secondary",
+        "displayName": "Ochre Mark",
+        "canonical": "#8d6110",
+        "tonalRamp": [
+          "#372b16",
+          "#6d4f18",
+          "#a97513",
+          "#dc9719",
+          "#eaaf43",
+          "#efc576",
+          "#eedab4",
+          "#f8f4ed"
+        ]
+      },
+      "peach-plate": {
+        "role": "secondary",
+        "displayName": "Peach Plate",
+        "canonical": "#f2cab4",
+        "tonalRamp": [
+          "#352217",
+          "#68371d",
+          "#a14b1c",
+          "#d16124",
+          "#e0814d",
+          "#e8a37d",
+          "#ebcab7",
+          "#f7f1ed"
+        ]
+      },
+      "lavender-plate": {
+        "role": "secondary",
+        "displayName": "Lavender Plate",
+        "canonical": "#d3c9f1",
+        "tonalRamp": [
+          "#201a33",
+          "#332362",
+          "#432796",
+          "#5632c2",
+          "#7859d4",
+          "#9c85e0",
+          "#c6bbe7",
+          "#f0eef6"
+        ]
+      },
+      "bottle-plate": {
+        "role": "secondary",
+        "displayName": "Bottle Plate",
+        "canonical": "#1f3b2c",
+        "tonalRamp": [
+          "#202d26",
+          "#325341",
+          "#417c5c",
+          "#54a078",
+          "#76b794",
+          "#9bcab1",
+          "#c6ddd0",
+          "#f0f4f2"
+        ]
+      },
+      "sun-highlighter": {
+        "role": "secondary",
+        "displayName": "Sun Highlighter",
+        "canonical": "#f0c440",
+        "tonalRamp": [
+          "#382f14",
+          "#705915",
+          "#af870e",
+          "#e3af12",
+          "#f0c33d",
+          "#f4d371",
+          "#f0e1b2",
+          "#f8f5ec"
+        ]
+      },
+      "tomato-plate": {
+        "role": "secondary",
+        "displayName": "Tomato Plate",
+        "canonical": "#c03a21",
+        "tonalRamp": [
+          "#351c17",
+          "#68291d",
+          "#a1311c",
+          "#d13f24",
+          "#e0644d",
+          "#e98d7c",
+          "#ebbfb7",
+          "#f7efed"
+        ]
+      },
+      "cream-print": {
+        "role": "neutral",
+        "displayName": "Cream Print",
+        "canonical": "#f8efe0",
+        "tonalRamp": [
+          "#342a19",
+          "#644b21",
+          "#9a6d23",
+          "#c88e2d",
+          "#d8a754",
+          "#e3bf82",
+          "#e8d7ba",
+          "#f7f3ee"
+        ]
+      },
+      "fern-ink": {
+        "role": "secondary",
+        "displayName": "Fern Ink",
+        "canonical": "#8fc79f",
+        "tonalRamp": [
+          "#1f2d23",
+          "#31543b",
+          "#3f7e51",
+          "#52a369",
+          "#74b988",
+          "#99cca8",
+          "#c5ddcc",
+          "#f0f5f1"
+        ]
+      },
+      "night-ground": {
+        "role": "neutral",
+        "displayName": "Night Ground",
+        "canonical": "#1a1815",
+        "tonalRamp": [
+          "#282724",
+          "#48433d",
+          "#686054",
+          "#877d6d",
+          "#a2998b",
+          "#bbb4aa",
+          "#d5d2cd",
           "#f3f2f2"
         ]
       },
-      "olive-accent": {
-        "role": "primary",
-        "displayName": "Olive Accent",
-        "canonical": "#4a6400",
-        "tonalRamp": [
-          "#313d0f",
-          "#648700",
-          "#8fc100",
-          "#bafb00",
-          "#cbff37",
-          "#daff71",
-          "#e9ffab",
-          "#f6faeb"
-        ]
-      },
-      "rust-mark": {
-        "role": "secondary",
-        "displayName": "Rust Mark",
-        "canonical": "#a83f1c",
-        "tonalRamp": [
-          "#371e16",
-          "#742b13",
-          "#a53e1c",
-          "#d75124",
-          "#e27753",
-          "#eb9f85",
-          "#f3c6b7",
-          "#f8f0ed"
-        ]
-      },
-      "brick-danger": {
-        "role": "danger",
-        "displayName": "Brick Danger",
-        "canonical": "#c0261a",
-        "tonalRamp": [
-          "#381715",
-          "#771710",
-          "#aa2217",
-          "#dd2c1e",
-          "#e75a4f",
-          "#ee8a82",
-          "#f5bab5",
-          "#f8edec"
-        ]
-      },
-      "footer-olive-ink": {
+      "night-ground-alt": {
         "role": "neutral",
-        "displayName": "Footer Olive Ink",
-        "canonical": "#3b3410",
+        "displayName": "Night Ground Alt",
+        "canonical": "#201d19",
         "tonalRamp": [
-          "#332f19",
-          "#6a5d1d",
-          "#988629",
-          "#c6ae36",
-          "#d4c261",
-          "#e1d38f",
-          "#ede5bd",
-          "#f7f5ee"
+          "#292724",
+          "#49433c",
+          "#6a6053",
+          "#897d6b",
+          "#a3988a",
+          "#bcb4a9",
+          "#d6d2cd",
+          "#f3f2f1"
+        ]
+      },
+      "night-surface": {
+        "role": "neutral",
+        "displayName": "Night Surface",
+        "canonical": "#25221d",
+        "tonalRamp": [
+          "#292724",
+          "#49443c",
+          "#6a6153",
+          "#897e6c",
+          "#a39a8a",
+          "#bcb5a9",
+          "#d6d2cd",
+          "#f3f2f1"
+        ]
+      },
+      "night-surface-2": {
+        "role": "neutral",
+        "displayName": "Night Surface 2",
+        "canonical": "#2d2923",
+        "tonalRamp": [
+          "#292724",
+          "#49443c",
+          "#6a6153",
+          "#8a7d6b",
+          "#a49989",
+          "#bcb4a9",
+          "#d6d2cd",
+          "#f3f2f1"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "#eee4d1",
+        "tonalRamp": [
+          "#30291d",
+          "#5b4a2a",
+          "#8a6c33",
+          "#b38c42",
+          "#c7a566",
+          "#d6bd8f",
+          "#e2d6c0",
+          "#f5f3ef"
+        ]
+      },
+      "night-graphite": {
+        "role": "neutral",
+        "displayName": "Night Graphite",
+        "canonical": "#b2a790",
+        "tonalRamp": [
+          "#2a2822",
+          "#4c4639",
+          "#6f644d",
+          "#918264",
+          "#a99d84",
+          "#c0b7a5",
+          "#d8d3ca",
+          "#f4f3f1"
+        ]
+      },
+      "night-line": {
+        "role": "neutral",
+        "displayName": "Night Line",
+        "canonical": "#3a352d",
+        "tonalRamp": [
+          "#292724",
+          "#49443c",
+          "#6a6152",
+          "#8a7e6b",
+          "#a49989",
+          "#bcb5a9",
+          "#d6d2cc",
+          "#f3f2f1"
+        ]
+      },
+      "night-line-strong": {
+        "role": "neutral",
+        "displayName": "Night Line Strong",
+        "canonical": "#6b6253",
+        "tonalRamp": [
+          "#292724",
+          "#49443c",
+          "#6a6152",
+          "#8a7e6b",
+          "#a49a89",
+          "#bcb5a9",
+          "#d6d2cc",
+          "#f3f2f1"
+        ]
+      },
+      "red-pencil-night": {
+        "role": "primary",
+        "displayName": "Red Pencil Night",
+        "canonical": "#f06b4f",
+        "tonalRamp": [
+          "#381b15",
+          "#6f2516",
+          "#ae2a0f",
+          "#e23713",
+          "#ef5d3e",
+          "#f38872",
+          "#f0bdb2",
+          "#f8eeec"
+        ]
+      },
+      "machine-green-night": {
+        "role": "primary",
+        "displayName": "Machine Green Night",
+        "canonical": "#86c99e",
+        "tonalRamp": [
+          "#1e2e24",
+          "#2e573d",
+          "#3a8254",
+          "#4ca96d",
+          "#6ebe8b",
+          "#95d0aa",
+          "#c3dfcd",
+          "#f0f5f1"
+        ]
+      },
+      "ochre-mark-night": {
+        "role": "secondary",
+        "displayName": "Ochre Mark Night",
+        "canonical": "#e2ab40",
+        "tonalRamp": [
+          "#362b17",
+          "#694f1b",
+          "#a47519",
+          "#d59720",
+          "#e3af49",
+          "#ebc57a",
+          "#ecdab6",
+          "#f7f4ed"
+        ]
+      },
+      "peach-plate-night": {
+        "role": "secondary",
+        "displayName": "Peach Plate Night",
+        "canonical": "#4a2f25",
+        "tonalRamp": [
+          "#2d231f",
+          "#543a31",
+          "#7e503f",
+          "#a36852",
+          "#b98674",
+          "#cca799",
+          "#ddcbc5",
+          "#f5f1f0"
+        ]
+      },
+      "lavender-plate-night": {
+        "role": "secondary",
+        "displayName": "Lavender Plate Night",
+        "canonical": "#2e2944",
+        "tonalRamp": [
+          "#23212b",
+          "#3a354f",
+          "#504776",
+          "#675c99",
+          "#867db0",
+          "#a7a0c5",
+          "#cbc8da",
+          "#f1f1f4"
+        ]
+      },
+      "bottle-plate-night": {
+        "role": "secondary",
+        "displayName": "Bottle Plate Night",
+        "canonical": "#142a1f",
+        "tonalRamp": [
+          "#1f2e26",
+          "#2f5542",
+          "#3d805e",
+          "#4fa67a",
+          "#71bc96",
+          "#97ceb2",
+          "#c4ded1",
+          "#f0f5f2"
+        ]
+      },
+      "sun-night": {
+        "role": "secondary",
+        "displayName": "Sun Night",
+        "canonical": "#c99b22",
+        "tonalRamp": [
+          "#352d17",
+          "#68531d",
+          "#a17c1b",
+          "#d1a123",
+          "#e1b84c",
+          "#e9cb7c",
+          "#ebddb7",
+          "#f7f4ed"
+        ]
+      },
+      "tomato-night": {
+        "role": "neutral",
+        "displayName": "Tomato Night",
+        "canonical": "#a93520",
+        "tonalRamp": [
+          "#351c18",
+          "#66291e",
+          "#9f321e",
+          "#ce4127",
+          "#de654f",
+          "#e78e7e",
+          "#eac0b8",
+          "#f7efed"
+        ]
+      },
+      "bottle-machine-green": {
+        "role": "primary",
+        "displayName": "Bottle Machine Green",
+        "canonical": "#93d3a8",
+        "tonalRamp": [
+          "#1d2f23",
+          "#2c593b",
+          "#378651",
+          "#47ae69",
+          "#6ac287",
+          "#92d3a7",
+          "#c2e1cc",
+          "#eff5f1"
+        ]
+      },
+      "bottle-red-pencil": {
+        "role": "primary",
+        "displayName": "Bottle Red Pencil",
+        "canonical": "#f3825f",
+        "tonalRamp": [
+          "#381d14",
+          "#702a15",
+          "#b0340d",
+          "#e44311",
+          "#f0673c",
+          "#f49071",
+          "#f1c0b2",
+          "#f8efec"
         ]
       }
     },
     "typographyMeta": {
       "display-name": {
         "displayName": "Display Name",
-        "purpose": "Hero name only."
+        "purpose": "The cover name, 'Krishna.' with a red-pencil full stop."
       },
-      "display-greeting": {
-        "displayName": "Display Greeting",
-        "purpose": "\"Hi, I'm\" above the name."
+      "greeting": {
+        "displayName": "Greeting",
+        "purpose": "Italic 'Hi, I'm' above the name, in graphite."
       },
       "section-head": {
         "displayName": "Section Head",
-        "purpose": "Base for every section head; each section overrides width/weight."
+        "purpose": "Every section and article head; the one heading style."
       },
-      "headline": {
-        "displayName": "Headline",
-        "purpose": "Résumé sections, article h2, related/next heads."
-      },
-      "figure": {
-        "displayName": "Figure",
-        "purpose": "Trace measurements, tabular."
+      "footer-display": {
+        "displayName": "Footer Display",
+        "purpose": "The closing line on the tomato footer."
       },
       "thesis": {
         "displayName": "Thesis",
-        "purpose": "Hero one-line thesis."
+        "purpose": "The cover sentence; emphasis in red italic."
       },
-      "title": {
-        "displayName": "Title",
-        "purpose": "Trace moments and folds."
+      "correction": {
+        "displayName": "Correction",
+        "purpose": "Red-pencil margin notes on plates, in plate SVG units."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Reading text."
+        "purpose": "Running text."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Sentence-case information labels."
+        "purpose": "Sentence-case labels a person wrote."
       },
-      "mono-corner": {
-        "displayName": "Mono Corner",
-        "purpose": "Hero corner labels."
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Museum captions under plates."
       },
-      "mono-data": {
-        "displayName": "Mono Data",
-        "purpose": "Span names, captions, dates, terminal."
+      "machine-label": {
+        "displayName": "Machine Label",
+        "purpose": "Plex text inside green machine label chips."
+      },
+      "data": {
+        "displayName": "Data",
+        "purpose": "Data, code, meta lines and span names."
       }
     },
     "themes": {
-      "signal": "default dark; :root and [data-theme=\"signal\"]",
-      "bone": "light; [data-theme=\"bone\"]"
+      "paper": "default light; :root and [data-theme=\"paper\"]; grain multiply .09; stored in localStorage 'atelier-theme'",
+      "night": "dark; [data-theme=\"night\"]; grain screen .07; plates except the fern hang as paper cards (#ece3d1) with press ink"
     },
     "shadows": [
       {
-        "name": "hero-legibility",
-        "value": "0 0 14px var(--bg), 0 0 4px var(--bg)",
-        "purpose": "text-shadow on hero copy over the canvas"
-      },
-      {
-        "name": "phone-halo",
-        "value": "0 0 0 .6rem color-mix(in srgb, var(--bg) 84%, transparent)",
-        "purpose": "hero copy and replay on phones"
-      },
-      {
         "name": "marker-ring",
         "value": "0 0 0 3px var(--bg)",
-        "purpose": "trace markers"
+        "purpose": "Separates trace markers from their bar."
       },
       {
         "name": "map-current",
-        "value": "0 0 0 4px color-mix(in srgb, var(--orange) 22%, transparent)",
-        "purpose": "current tools-map dot"
+        "value": "0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent)",
+        "purpose": "Current dot on the tools map, with a one-shot ping."
       },
       {
         "name": "book-spine",
         "value": "inset 0 14px 0 -11px rgba(255,255,255,.22), inset 0 -14px 0 -11px rgba(255,255,255,.22), 6px 14px 26px rgba(0,0,0,.45)",
-        "purpose": "off-hours shelf spines (material, not elevation)"
+        "purpose": "Material shading on off-hours shelf spines; not UI elevation."
+      },
+      {
+        "name": "toast",
+        "value": "0 18px 40px rgba(0,0,0,.3)",
+        "purpose": "The toast only."
       }
     ],
     "motion": [
       {
-        "name": "ease-stretch",
-        "value": "cubic-bezier(.2,1,.3,1)",
-        "purpose": "font-stretch changes (name, index titles)"
+        "name": "pencil-draw",
+        "value": ".45s cubic-bezier(.3,.7,.2,1)",
+        "purpose": "Red-pencil strikes, carets and leads drawn by stroke-dashoffset, staggered by --at."
       },
       {
-        "name": "ease-out-expo",
-        "value": "cubic-bezier(.22,1,.36,1)",
-        "purpose": "view transitions (.45s circular reveal), map/card swaps"
+        "name": "page-transition",
+        "value": ".45s cubic-bezier(.22,1,.36,1)",
+        "purpose": "View-transition circular reveal between pages and theme toggles."
       },
       {
-        "name": "name-in",
-        "value": "1.3s, from font-stretch 60% and opacity 0",
-        "purpose": "hero name arrival, no-preference only"
+        "name": "plate-in",
+        "value": "1.4s ease-out .2s",
+        "purpose": "Cover plate fades in once, no-preference only."
       },
       {
-        "name": "hero-drift",
-        "value": "9px/s ridgeline drift",
-        "purpose": "only continuous motion; paused off-screen, hidden tab, reduced motion"
+        "name": "title-card-cut",
+        "value": "1ms steps(1,end), 60ms stagger",
+        "purpose": "Title-card lines cut in like a hard edit."
       },
       {
-        "name": "missingno",
-        "value": ".5s steps(2,end) x2",
-        "purpose": "false-pass row hover glitch, no-preference only"
-      },
-      {
-        "name": "cut-blink",
+        "name": "hinge-caret",
         "value": ".9s steps(1) infinite",
-        "purpose": "hinge caret, only while .is-streaming"
+        "purpose": "Caret blinks only while .is-streaming; hidden under reduced motion."
+      },
+      {
+        "name": "katakana-beat",
+        "value": "900ms",
+        "purpose": "Once per visit the name reads クリシュナ in red pencil."
       }
     ],
     "breakpoints": [
-      {
-        "name": "xs",
-        "value": "360px"
-      },
       {
         "name": "phone",
         "value": "590px"
       },
       {
-        "name": "display-narrow",
+        "name": "footer-display",
         "value": "620px"
       },
       {
-        "name": "tablet",
+        "name": "single-column",
         "value": "760px"
       },
       {
-        "name": "stack",
+        "name": "hinge-stack",
+        "value": "900px"
+      },
+      {
+        "name": "tablet",
         "value": "920px"
       },
       {
-        "name": "desk",
-        "value": "1100px"
-      },
-      {
-        "name": "rail",
+        "name": "chapter-rail",
         "value": "1500px"
       }
     ]
@@ -495,126 +681,119 @@
       "name": "Solid Button",
       "kind": "button",
       "refersTo": "button-solid",
-      "description": "Lime pill for the one primary action.",
-      "html": "<button class=\"ds-btn-solid\">Get in touch</button>",
-      "css": ".ds-btn-solid{display:inline-flex;align-items:center;padding:.66rem 1.2rem;font:700 .88rem Archivo,Arial,sans-serif;border-radius:999px;background:#d7ff3c;color:#12040a;border:1px solid #d7ff3c;cursor:pointer;transition:background-color .18s,color .18s}.ds-btn-solid:hover{background:#f6efe6;border-color:#f6efe6}.ds-btn-solid:focus-visible{outline:2px solid #d7ff3c;outline-offset:3px}.ds-btn-solid:active{transform:translateY(1px)}"
+      "description": "Red-pencil pill for the one primary action.",
+      "html": "<a class=\"ds-btn-solid\" href=\"#\">Read the write-up</a>",
+      "css": ".ds-btn-solid{display:inline-flex;align-items:center;padding:.66rem 1.2rem;border-radius:999px;background:#b3311a;color:#f7f2e8;border:1px solid #b3311a;font:700 .88rem Archivo,Arial,sans-serif;text-decoration:none;transition:background-color .18s ease,color .18s ease}.ds-btn-solid:hover{background:#1f1c18;border-color:#1f1c18;color:#f2ebdd}.ds-btn-solid:focus-visible{outline:2px solid #b3311a;outline-offset:3px}.ds-btn-solid:active{background:#1f1c18}"
     },
     {
       "name": "Rule Button",
       "kind": "button",
       "refersTo": "button-rule",
-      "description": "Hairline pill; turns lime on hover.",
-      "html": "<button class=\"ds-btn-rule\">Read the trace</button>",
-      "css": ".ds-btn-rule{display:inline-flex;align-items:center;padding:.66rem 1.2rem;font:500 .88rem Archivo,Arial,sans-serif;border-radius:999px;background:transparent;color:#f6efe6;border:1px solid #71505a;cursor:pointer;transition:color .18s,border-color .18s}.ds-btn-rule:hover{color:#d7ff3c;border-color:#d7ff3c}.ds-btn-rule:focus-visible{outline:2px solid #d7ff3c;outline-offset:3px}.ds-btn-rule:active{transform:translateY(1px)}"
+      "description": "Hairline pill; hover turns machine green.",
+      "html": "<a class=\"ds-btn-rule\" href=\"#\">Résumé</a>",
+      "css": ".ds-btn-rule{display:inline-flex;align-items:center;padding:.66rem 1.2rem;border-radius:999px;border:1px solid #a6987f;color:#1f1c18;background:transparent;font:500 .88rem Archivo,Arial,sans-serif;text-decoration:none;transition:color .18s ease,border-color .18s ease}.ds-btn-rule:hover{border-color:#2c7049;color:#2c7049}.ds-btn-rule:focus-visible{outline:2px solid #b3311a;outline-offset:3px}.ds-btn-rule:active{color:#1f1c18}"
     },
     {
       "name": "Replay Link",
       "kind": "button",
       "refersTo": "cover-replay",
-      "description": "Borderless lime action that replays the failing call.",
-      "html": "<button class=\"ds-replay\">Replay the failure</button>",
-      "css": ".ds-replay{min-height:44px;padding:.6rem 0;background:none;border:0;color:#d7ff3c;font:.78rem \"Martian Mono\",monospace;cursor:pointer}.ds-replay:hover{text-decoration:underline;text-underline-offset:.35em}.ds-replay:focus-visible{outline:2px solid #d7ff3c;outline-offset:3px}.ds-replay:active{opacity:.8}"
+      "description": "Borderless red-pencil text button that triggers the correction.",
+      "html": "<button class=\"ds-replay\" type=\"button\">Check the circled call</button>",
+      "css": ".ds-replay{min-height:44px;padding:.5rem 0;background:none;border:0;font:500 .95rem Archivo,Arial,sans-serif;color:#b3311a;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.35em;cursor:pointer}.ds-replay:hover{text-decoration-style:wavy}.ds-replay:focus-visible{outline:2px solid #b3311a;outline-offset:3px}.ds-replay:active{color:#1f1c18}"
     },
     {
-      "name": "Tool Chip",
+      "name": "Annotated Plate",
+      "kind": "custom",
+      "refersTo": "machine-tag",
+      "description": "A plate with the machine's green box and tag and the engineer's red-pencil correction; click the circle to correct.",
+      "html": "<figure class=\"ds-plate\"><div class=\"ds-art\"><div class=\"ds-ink\"></div><svg class=\"ds-marks\" viewBox=\"0 0 400 260\"><rect class=\"ds-box\" x=\"150\" y=\"70\" width=\"110\" height=\"130\"/><g class=\"ds-tag\"><rect x=\"150\" y=\"48\" width=\"64\" height=\"22\"/><text x=\"158\" y=\"64\">pass</text></g><ellipse class=\"ds-pencil\" cx=\"205\" cy=\"135\" rx=\"78\" ry=\"90\"/><path class=\"ds-pencil ds-strike\" d=\"M150 59 L216 58\"/><text class=\"ds-note\" x=\"270\" y=\"40\">undetermined</text></svg><button class=\"ds-hit\" type=\"button\" aria-label=\"Check the circled call\" onclick=\"this.closest('.ds-plate').classList.toggle('is-corrected')\"></button></div><figcaption class=\"ds-cap\"><b>Plate 1</b><i>Telephone switch-room</i>, 1893. King's Handbook of New York City. Public domain.</figcaption></figure>",
+      "css": ".ds-plate{margin:0;max-width:420px;background:#f2ebdd;padding:24px}.ds-art{position:relative;isolation:isolate}.ds-art::before{content:'';position:absolute;inset:9% -3.5% -3% 14%;background:#f2cab4;z-index:-1}.ds-ink{aspect-ratio:400/260;background:repeating-linear-gradient(90deg,#1f1c18 0 2px,transparent 2px 9px);opacity:.35}.ds-marks{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.ds-box{fill:none;stroke:#2c7049;stroke-width:1.5;stroke-dasharray:7 5}.ds-tag rect{fill:#2c7049}.ds-tag text{fill:#f2ebdd;font:500 15px 'IBM Plex Mono',monospace;letter-spacing:.02em}.ds-pencil{fill:none;stroke:#b3311a;stroke-width:3.4;stroke-linecap:round}.ds-strike{stroke-dasharray:70;stroke-dashoffset:70;transition:stroke-dashoffset .45s cubic-bezier(.3,.7,.2,1)}.ds-note{fill:#b3311a;font:italic 500 22px Newsreader,Georgia,serif;opacity:0;transition:opacity .01s linear .3s}.is-corrected .ds-strike{stroke-dashoffset:0}.is-corrected .ds-note{opacity:1}.is-corrected .ds-tag text{opacity:.55}.ds-hit{position:absolute;left:31%;top:18%;width:40%;height:68%;padding:0;background:none;border:0;border-radius:50%;cursor:pointer}.ds-hit:hover{background:rgba(179,49,26,.06)}.ds-hit:focus-visible{outline:2px solid #b3311a;outline-offset:4px}.ds-hit:active{background:rgba(179,49,26,.12)}.ds-cap{margin-top:1.6rem;font:.8125rem/1.55 Archivo,Arial,sans-serif;color:#5b5347}.ds-cap b{margin-right:.45em;font-weight:600;color:#1f1c18}.ds-cap i{font-family:Newsreader,Georgia,serif;font-size:1.06em}"
+    },
+    {
+      "name": "Section Head",
+      "kind": "custom",
+      "refersTo": "section-head",
+      "description": "The one heading style, with an italic human aside.",
+      "html": "<div class=\"ds-head\"><h2>The tools, <em>by hand</em></h2></div>",
+      "css": ".ds-head{padding-bottom:1.5rem;border-bottom:1px solid #a6987f;background:#f2ebdd;color:#1f1c18}.ds-head h2{margin:0;font-family:Newsreader,Georgia,serif;font-weight:500;font-variation-settings:'opsz' 72;font-size:clamp(2.6rem,5vw,4.6rem);letter-spacing:-.03em;line-height:1}.ds-head em{font-style:italic}"
+    },
+    {
+      "name": "Tabs",
       "kind": "chip",
-      "refersTo": "chip-tool",
-      "description": "Pill link to a tool page.",
-      "html": "<a class=\"ds-chip\" href=\"#\">Gemini API</a>",
-      "css": ".ds-chip{display:inline-block;border:1px solid #71505a;border-radius:999px;padding:.42rem .95rem;font:.82rem/1.2 Archivo,Arial,sans-serif;color:#f6efe6;text-decoration:none}.ds-chip:hover{border-color:#d7ff3c;color:#d7ff3c}.ds-chip:focus-visible{outline:2px solid #d7ff3c;outline-offset:3px}.ds-chip:active{opacity:.8}"
+      "refersTo": "button-rule",
+      "description": "Pill tabs on the keyboard section; pressed tab prints in ink.",
+      "html": "<div class=\"ds-tabs\"><button aria-pressed=\"true\">Sapphire</button><button aria-pressed=\"false\">Miku</button><button aria-pressed=\"false\">Porcelain</button></div>",
+      "css": ".ds-tabs{display:flex;gap:.3rem}.ds-tabs button{background:transparent;border:0;border-radius:999px;color:#5b5347;padding:.34rem .88rem;font:.76rem Archivo,Arial,sans-serif;cursor:pointer;transition:color .18s ease,background-color .18s ease}.ds-tabs button:hover{color:#1f1c18}.ds-tabs button[aria-pressed=true]{background:#1f1c18;color:#f2ebdd;font-weight:500}.ds-tabs button:focus-visible{outline:2px solid #b3311a;outline-offset:3px}.ds-tabs button:active{background:#e5dbc7}"
     },
     {
-      "name": "Work Index Row",
+      "name": "Tomato Footer",
       "kind": "custom",
-      "refersTo": "work-index",
-      "description": "Numbered work row; title widens and turns lime on hover.",
-      "html": "<a class=\"ds-row\" href=\"#\"><span class=\"ds-t\">The unfinished audit</span><span class=\"ds-c\">Case study</span><span class=\"ds-a\">→</span></a>",
-      "css": ".ds-row{display:grid;grid-template-columns:1fr auto 2rem;align-items:baseline;column-gap:1.2rem;padding:1.1rem 0;border-top:1px solid #3e1b26;border-bottom:1px solid #3e1b26;text-decoration:none;color:#f6efe6;background:#12040a}.ds-t{font:800 2.4rem/1 Anybody,\"Arial Black\",sans-serif;font-stretch:112%;letter-spacing:-.035em;transition:font-stretch .45s cubic-bezier(.2,1,.3,1),color .2s}.ds-c{font:.75rem \"Martian Mono\",monospace;letter-spacing:.12em;text-transform:uppercase;color:#c4b3ad}.ds-a{color:#d7ff3c;opacity:0;transition:opacity .2s}.ds-row:hover .ds-t,.ds-row:focus-visible .ds-t{font-stretch:135%;color:#d7ff3c}.ds-row:hover .ds-a{opacity:1}.ds-row:focus-visible{outline:2px solid #d7ff3c;outline-offset:3px}.ds-row:active .ds-t{opacity:.85}"
-    },
-    {
-      "name": "Trace Status",
-      "kind": "custom",
-      "refersTo": "trace-status",
-      "description": "Mono span status; coral for error, lime square for running.",
-      "html": "<p class=\"ds-st\"><span class=\"ds-err\">status: error</span> <span class=\"ds-run\"><i></i>status: running</span></p>",
-      "css": ".ds-st{font:.75rem/1.4 \"Martian Mono\",monospace;color:#c4b3ad;background:#12040a;padding:1rem}.ds-err{color:#ff5a3c}.ds-run{color:#d7ff3c}.ds-run i{display:inline-block;width:7px;height:7px;margin-right:.45em;background:#d7ff3c}"
-    },
-    {
-      "name": "Footer Band",
-      "kind": "custom",
-      "refersTo": "footer-band",
-      "description": "Closing lime field with cherry ink and the kept tagline.",
-      "html": "<footer class=\"ds-foot\"><p class=\"ds-fd\">Inference, Craft &amp; <em>Autonomy.</em></p><button class=\"ds-top\">Back to top ↑</button></footer>",
-      "css": ".ds-foot{background:#d7ff3c;color:#12040a;padding:3rem 2rem}.ds-fd{margin:0 0 1.5rem;font:900 4rem/.84 Anybody,\"Arial Black\",sans-serif;font-stretch:125%;letter-spacing:-.045em}.ds-fd em{font-style:normal;font-weight:300;font-stretch:150%}.ds-top{background:transparent;border:1px solid rgba(18,4,10,.5);border-radius:999px;color:#12040a;padding:.42rem .95rem;font:.82rem Archivo,Arial,sans-serif;cursor:pointer}.ds-top:hover{border-color:#12040a}.ds-top:focus-visible{outline:2px solid #12040a;outline-offset:3px}.ds-top:active{opacity:.8}"
-    },
-    {
-      "name": "Hinge Interlude",
-      "kind": "custom",
-      "refersTo": "interlude-hinge",
-      "description": "Inverted band streaming one sentence.",
-      "html": "<section class=\"ds-cut\"><p>The work is the evidence.<span class=\"ds-caret\"></span></p></section>",
-      "css": ".ds-cut{background:#f6efe6;color:#12040a;padding:4rem 2rem}.ds-cut p{margin:0;max-width:22ch;font:400 3rem/1.02 Anybody,\"Arial Black\",sans-serif;letter-spacing:-.035em}.ds-caret{display:inline-block;width:.07em;height:.82em;margin-left:.04em;background:currentColor}"
+      "refersTo": "footer",
+      "description": "One field of tomato printed in cream, closing the page like a back cover.",
+      "html": "<footer class=\"ds-foot\"><p class=\"ds-foot-display\">Inference, Craft &amp; <em>Autonomy.</em></p><a href=\"#\">Back to top</a></footer>",
+      "css": ".ds-foot{background:#c03a21;color:#f8efe0;padding:3rem 2rem;font:1rem/1.6 Archivo,Arial,sans-serif}.ds-foot-display{margin:0 0 1.5rem;font-family:Newsreader,Georgia,serif;font-weight:500;font-variation-settings:'opsz' 72;font-size:clamp(3rem,8.4vw,8.6rem);line-height:.92;letter-spacing:-.035em}.ds-foot-display em{font-style:italic;font-weight:400}.ds-foot a{color:inherit;text-underline-offset:.22em}.ds-foot a:hover{text-decoration-style:wavy}.ds-foot a:focus-visible{outline:2px solid #f8efe0;outline-offset:3px}.ds-foot a:active{opacity:.8}"
     }
   ],
   "narrative": {
-    "northStar": "Living Signal",
-    "overview": "The site is a live signal, not a page. The first viewport is a full-bleed 2D canvas of recorded calls drawn as ridgelines on a black-cherry field with film grain. One call stops dead and its verdict is missing; it burns acid lime, the visitor clicks it, and the real bug and the real fix replay (`verdict missing → pass`, struck, then `→ undetermined`). Everything after the hero borrows that grammar: quiet bone ink on cherry, and lime only where something is loud.\n\nStructure comes from scale and width, not from serifs, rules or eyebrows. One variable display face (Anybody) does all the shouting and each section sets its own width and weight, so no two section heads share a template. Archivo carries reading; Martian Mono carries data and margin labels. Depth is flat: tonal grounds, hairlines, and one inverted band and one lime band as the only color fields.\n\nThis file describes what ships. The direction contract (`.impeccable/surfaces/templates-home-html.md`) called the hero field \"WebGL\"; the build draws it with Canvas 2D, and the build wins.",
+    "northStar": "The Annotated Print",
+    "overview": "The site looks made by a person who reads. The ground is warm paper with print grain; the type is one near-black ink. AI is never drawn as a glowing mind. It appears only as the marks a model leaves on a human picture: dashed boxes, small handles, filled label chips. The engineer appears as a proofreader with a red pencil, correcting the machine where it was wrong.\n\nEvery plate carries three layers: the human world (a public-domain engraving printed in one ink), the machine's reading of it (green), and the correction (red pencil). A few sections are printed on a full colour plate, the way a riso job swaps drums; the rest stay on paper. The night theme turns the paper to ink-black with cream type, and each plate hangs on that dark wall as its own paper print.\n\nRejected, and not to return: the \"Living signal\" look (cherry-black, neon acid lime, Anybody at extreme widths), the calm paper mockups before it, and every AI-default dark-mode-with-glow palette.",
     "keyCharacteristics": [
-      "Two themes, `signal` (dark, default) and `bone` (light), swapped by `data-theme` on `<html>`.",
-      "One accent, used only for loud things: the failing line, hover and focus, live state, and the closing footer band.",
-      "Variable-width display type: the hero name's width follows the cursor; section heads are cut at different widths.",
-      "Continuous motion lives only in the hero canvas; everything else moves only while a state is active.",
-      "Every surface holds at 390px and respects `prefers-reduced-motion`."
+      "Paper ground (#f2ebdd) and press ink (#1f1c18), with grain over the whole sheet.",
+      "One heading voice: Newsreader at display size; italic is the human hand.",
+      "Machine marks in green, corrections in red pencil, nothing else coloured by default.",
+      "Four credited archival engravings as one-ink plates, each with a museum caption.",
+      "Flat print: colour blocks and hairlines, no lift, no glow."
     ],
     "rules": [
       {
-        "name": "The Loud Things Rule",
-        "body": "Lime marks something failing, focused, hovered or live, plus the one closing footer field. If an element is none of those, it is not lime.",
+        "name": "The Two Hands Rule",
+        "body": "Green belongs to the machine and red to the person. A box, handle or label chip is green; a strike, caret, circle or margin note is red pencil. Nothing else borrows either colour for decoration.",
         "section": "colors"
       },
       {
-        "name": "The Real Failure Rule",
-        "body": "Coral means a recorded verdict failed. Never use it for decoration, emphasis or error-styled flair.",
+        "name": "The Plate Rule",
+        "body": "A section is either on paper or printed on one flat plate colour (`.on-plate` plus `.on-lavender`, `.on-peach`, `.on-bottle`). Plates are flat fields; light plates keep the theme's ink, bottle green always prints in cream.",
         "section": "colors"
       },
       {
-        "name": "The Closing Field Rule",
-        "body": "The footer is a solid acid-lime band (#d7ff3c) with cherry ink (#12040a) in both themes; inside it, selection inverts to cherry with lime text and focus outlines turn cherry.",
+        "name": "The Paper Card Rule",
+        "body": "At night an engraving never turns negative: `.plate-art` resets to paper (#ece3d1) with press ink, green and red pencil, like a print hung on a dark wall. The fern is the one exception and stays pale green on bottle green.",
         "section": "colors"
       },
       {
-        "name": "The Own Width Rule",
-        "body": "No two section heads share a width/weight cut. A new section picks a cut not already in the list above and adds it here.",
+        "name": "The One Voice Rule",
+        "body": "There is one heading style. A new section head uses `.section-head h2` as it is; scale changes only at the cover name and footer display.",
         "section": "typography"
       },
       {
-        "name": "The 390px Rule",
-        "body": "Wide cuts narrow under 620px so every display line stays inside a 390px viewport.",
+        "name": "The Machine Speaks Mono Rule",
+        "body": "Plex appears only where a machine is talking: data, code, span names, label chips. Labels a person wrote are Archivo in sentence case.",
         "section": "typography"
       },
       {
         "name": "The No Lift Rule",
-        "body": "Cards and panels do not float. If something needs separation, change its ground or give it a hairline.",
+        "body": "Cards and panels do not float. To separate something, change its ground or give it a hairline.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do use role tokens (`--accent`, `--live`, `--danger`, `--ink`, `--dim`) so `signal` and `bone` both follow.",
-      "Do reserve lime (#d7ff3c / olive #4a6400) for the failing line, hover, focus, live state and the footer field.",
-      "Do give every new section head its own Anybody width/weight cut and a sub-620px fallback that fits 390px.",
-      "Do gate any looping animation on an active state class and on `prefers-reduced-motion: no-preference`.",
-      "Do keep labels in sentence-case Archivo (.875rem); keep mono for data."
+      "**Do** use role tokens (`--bg`, `--ink`, `--dim`, `--accent`, `--live`, `--line`) so `paper` and `night` both follow; the theme is stored in localStorage under `atelier-theme`.",
+      "**Do** keep humans in the pictures and show AI only as marks on them: green boxes, handles and Plex label chips.",
+      "**Do** credit every picture in a `.plate-cap` with title, date, source and licence, and record it in `notes/flair/plates.md`.",
+      "**Do** process new engravings with `scripts/ink_plate.py` into a one-ink mask and print them through `.plate-ink`.",
+      "**Do** keep red pencil (#b3311a / #f06b4f) for corrections, real failures, the one thing to click and focus.",
+      "**Do** gate any looping animation on an active state class and on `prefers-reduced-motion: no-preference`."
     ],
     "donts": [
-      "Don't put eyebrows or kickers above headings; structure comes from scale and width.",
-      "Don't use em dashes in visible copy.",
-      "Don't use Instrument Serif, Inter, or any serif display face.",
-      "Don't introduce blue, violet or teal, or gradient text.",
-      "Don't add continuous motion outside the hero canvas.",
-      "Don't let faces synthesize italics; only Archivo has a real italic.",
-      "Don't float cards with drop shadows or use hard offset shadows.",
-      "Don't use coral for anything but a real failure verdict.",
-      "Don't centre a name over a card grid; the hero is a field with the name set huge in its lower third."
+      "**Don't** use neon, glow, bloom or gradient text.",
+      "**Don't** use AI-default palettes: dark mode with purple or teal glow, blue-to-violet gradients, acid lime.",
+      "**Don't** use quirky display faces (Anybody, extreme width cuts) or a second heading style; headings are Newsreader.",
+      "**Don't** use stock photos or AI-generated images; every picture is a credited public-domain or CC0 print.",
+      "**Don't** draw AI as a brain, robot, glowing orb or circuit face.",
+      "**Don't** put eyebrows or kickers above headings.",
+      "**Don't** float cards with drop shadows or use hard offset shadows.",
+      "**Don't** let faces synthesize italics (`font-synthesis-style:none`); Newsreader and Archivo ship real italics.",
+      "**Don't** use em dashes in visible copy."
     ]
   }
 }
