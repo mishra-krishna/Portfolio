@@ -90,7 +90,7 @@ class Portfolio(unittest.TestCase):
                 rest = [m for m in job.get('children', []) if not m.get('feature')]
                 if rest:
                     self.assertIn(f'<details class="trace-rest"><summary>{len(rest)} more at {job["company"]}</summary>', page(''))
-            cover = page('').partition('</section>')[0]
+            cover = page('').partition('<section class="work-index"')[2].partition('</section>')[0]  # selected work, right under the cover
             for slug in ('call-platform', 'unfinished-audit', 'reading-the-same-ad', 'redis-slots'):
                 self.assertIn(f'href="/work/{slug}/"', cover)
                 meta = yaml.safe_load((ROOT/f'site/work/{slug}.md').read_text().split('---')[1])
@@ -105,7 +105,7 @@ class Portfolio(unittest.TestCase):
             self.assertIn('undetermined', visible_proof)
             self.assertIn('href="/work/unfinished-audit/"', visible_proof)
             self.assertLess(home.index('class="trace-finish"'), home.index('data-interlude-life'))
-            self.assertIn('data-cover-calls', cover)
+            self.assertIn('data-cover-calls', home.partition('</section>')[0])
             self.assertNotIn('cover-3d.js', page(''))
             self.assertNotIn('world-3d', page(''))
             home = page('')

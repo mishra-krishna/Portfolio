@@ -105,9 +105,9 @@ children:
         headline: "An SDK silently re-encoding every image"
         status: ok
         readout: "~0.1 ms"
-        note: "per image, was 0.9–3.4 s"
+        note: "per image, was 0.9 to 3.4 s"
         body: |
-          The SDK re-encoded every image to PNG: **0.9–3.4 s** of CPU per asset, blocking the event loop. After the fix it takes **~0.1 ms**, with byte-identical regression tests.
+          The SDK re-encoded every image to PNG: **0.9 to 3.4 s** of CPU per asset, blocking the event loop. After the fix it takes **~0.1 ms**, with byte-identical regression tests.
       - id: evidence-recovery
         name: evidence.recovery
         feature: true
@@ -142,6 +142,11 @@ children:
         reason: MAX_TOKENS
         figure: unfinished-audit
         figure_label: "Open the scoring sheet"
+        case: true  # told in full as the homepage's opened case; the trace row links up to it
+        case_steps:
+          - "I swept six scorers for how they handled a model that stopped mid-answer."
+          - "Truncated output meant fewer violations, and fewer violations meant a pass."
+          - "I made it a rule that an unfinished answer is retried or marked undetermined, never passed. It landed fully in the bundle checker at AuditSail."
         body: |
           I swept six scorers for how they handled a model that stopped mid-answer. Truncated output meant fewer violations, and fewer violations meant a pass. I made it a rule that an unfinished answer is retried or marked undetermined, never passed. It landed fully in the bundle checker at AuditSail.
         link: /work/unfinished-audit/

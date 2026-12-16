@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="paper"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#dcd6f7">
+<meta name="theme-color" content="#dad3f8">
 <meta name="generator" content="Python · Jinja · markdown-it-py · PyYAML">
 {% set page_title %}{{ title }}{% if route != '/' %} · Krishna Misra{% endif %}{% endset %}
 {% set page_description %}{% block description %}Krishna Misra, Founding AI Engineer at AuditSail in Bengaluru. I build LLM systems that fail loudly instead of passing quietly.{% endblock %}{% endset %}
@@ -33,6 +33,7 @@
 <script defer src="/assets/interludes.js"></script>
 <script defer src="/assets/chapters.js"></script>
 <script defer src="/assets/cover-calls.js"></script>
+<script defer src="/assets/journey.js"></script>
 <script defer src="/assets/hardware-loader.js"></script>
 <script defer src="/assets/vendor/vanilla-tilt.min.js"></script>
 {% endif %}
@@ -42,41 +43,42 @@
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="mast"><div class="wrap mast-inner">
-  <a class="brand" href="/" aria-label="Krishna Misra, home"><span class="monogram" aria-hidden="true">K<i>m</i></span><span class="brand-label">Krishna Misra</span></a>
+<header class="mast"><div class="container mast-inner">
+  <a class="brand" href="/" aria-label="Krishna Misra, home"><span class="monogram" aria-hidden="true">K<i>m</i></span><span class="brand-label">Krishna Misra<small>Founding AI Engineer, Bengaluru<span class="mast-clock" data-mast-clock></span></small></span></a>
   <nav aria-label="Main navigation">
-    <a href="/#work" data-chapter-link="trace">Work</a>
-    <a href="/#skills">Tools</a>
-    <a href="/#blog">Blog</a>
+    <a href="/#work" data-chapter-link="trace">Work<svg class="nav-pencil" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 5.5C22 3.6 48 6.4 70 4.2S92 3.4 97 2.6"/></svg></a>
+    <a href="/#skills">Tools<svg class="nav-pencil" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 5.5C22 3.6 48 6.4 70 4.2S92 3.4 97 2.6"/></svg></a>
+    <a href="/#desk">Off hours<svg class="nav-pencil" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 5.5C22 3.6 48 6.4 70 4.2S92 3.4 97 2.6"/></svg></a>
+    <a href="/#blog">Blog<svg class="nav-pencil" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 5.5C22 3.6 48 6.4 70 4.2S92 3.4 97 2.6"/></svg></a>
   </nav>
   <div class="mast-right">
     <button type="button" class="edition-toggle" data-theme-toggle title="Switch color theme">Light</button>
-    <a class="resume-link" href="mailto:mishra-krishna@proton.me">Email</a>
     <a class="resume-link" href="/resume/">Résumé</a>
+    <a class="mast-write btn-primary" href="mailto:mishra-krishna@proton.me">Write to me</a>
   </div>
 </div></header>
 
 <main id="main">{% block main %}{% endblock %}</main>
 
-<footer class="foot">
-  <div class="wrap">
-    <div class="foot-monumental">
-      <div>
-        <p class="foot-display">Inference, Craft &amp; <em>Autonomy.</em></p>
+<footer class="foot" data-paper="red">
+  <div class="container">
+    <div class="foot-letter">
+      <p class="foot-display">Inference, Craft &amp; <em>Autonomy.</em></p>
+      <div class="foot-sign">
+        <p class="foot-name"><span>Krishna</span> <span class="foot-jp" lang="ja" aria-hidden="true">クリシュナ・ミスラ</span></p>
+        <a class="foot-mail" href="mailto:mishra-krishna@proton.me">mishra-krishna@proton.me</a>
+        <p class="foot-muted">Bengaluru, local time <span data-ist-clock>UTC+05:30</span></p>
       </div>
-      <span class="foot-jp" lang="ja" aria-hidden="true">クリシュナ・ミスラ</span>
     </div>
 
     <div class="foot-cols">
       <div class="foot-block">
         <h3>Correspondence</h3>
         <ul>
-          <li><a href="mailto:mishra-krishna@proton.me">mishra-krishna@proton.me</a></li>
-          <li><a href="https://github.com/mishra-krishna">github.com/mishra-krishna ↗</a></li>
-          <li><a href="https://www.linkedin.com/in/mishra-krishna/">linkedin.com/in/mishra-krishna ↗</a></li>
-          <li><a href="https://mastodon.social/@Krishnamishra" rel="me"><!--email_off-->@Krishnamishra@mastodon.social<!--/email_off--> ↗</a></li>
+          <li><a href="https://github.com/mishra-krishna">github.com/mishra-krishna</a></li>
+          <li><a href="https://www.linkedin.com/in/mishra-krishna/">linkedin.com/in/mishra-krishna</a></li>
+          <li><a href="https://mastodon.social/@Krishnamishra" rel="me"><!--email_off-->@Krishnamishra@mastodon.social<!--/email_off--></a></li>
           <li><a href="/resume/">Résumé</a></li>
-          <li class="foot-muted">Local time (IST)<br><span data-ist-clock>UTC+05:30</span></li>
         </ul>
       </div>
 
@@ -84,8 +86,8 @@
         <h3>This server</h3>
         <ul>
           <li>{% if pi %}Served from my Raspberry Pi.{% else %}Running on my Raspberry Pi, on my desk.{% endif %}</li>
-          <li><a href="{{ blog_url }}">krishna.log, the blog ↗</a></li>
-          <li><button type="button" class="foot-top-btn" data-scroll-top>Back to top ↑</button></li>
+          <li><a href="{{ blog_url }}">krishna.log, the blog</a></li>
+          <li><button type="button" class="foot-top-btn" data-scroll-top>Back to top</button></li>
         </ul>
       </div>
     </div>
@@ -102,7 +104,7 @@
     </div>
 
     <div class="foot-base">
-      <span>© Krishna Misra · Founding AI Engineer at AuditSail</span>
+      <span>© Krishna Misra, Founding AI Engineer at AuditSail</span>
       <span>Built with Python, Jinja &amp; Three.js</span>
     </div>
   </div>

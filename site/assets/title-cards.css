@@ -71,5 +71,5 @@
 /* The annotated print: the card in the book serif; the last word in red pencil, upright, one step louder. */
 .tc-title { font-weight:500; font-variation-settings:'opsz' 72; letter-spacing:-.035em; font-size:clamp(2rem,5.2vw,5.4rem); line-height:.95; }
 .tc-line.is-big { font-style:normal; font-weight:500; color:var(--accent); font-size:min(calc((100vw - 2 * var(--gutter)) * 1.3 / max(var(--n), 3)), 22svh); }
-.article.has-card .subhead { padding-block:.7rem; padding-inline-start:1rem; border-inline-start:1px solid var(--line-strong); }
+.article.has-card .subhead { padding-block:.7rem; padding-inline-start:var(--space-md); border-inline-start:1px solid var(--line-strong); }
 .article.has-card .audit-proof figcaption { text-wrap:pretty; color:var(--ink); }

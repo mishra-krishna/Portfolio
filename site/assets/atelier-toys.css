@@ -7,7 +7,7 @@
 /* --------------------------------------------------------------------------
    1. Proportion Grid (G key or [data-toggle-grid])
    -------------------------------------------------------------------------- */
-.atelier-prop-grid {
+.js .atelier-prop-grid {
   position: fixed;
   inset: 0;
   z-index: 60;
@@ -18,7 +18,7 @@
   color: var(--orange);
 }
 
-.atelier-prop-grid.is-active {
+.js .atelier-prop-grid.is-active {
   opacity: 1;
   visibility: visible;
 }
@@ -75,7 +75,7 @@
   margin-inline: auto;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: clamp(10px, 1.5vw, 22px);
+  gap: clamp(var(--space-xs), 1.5vw, var(--space-lg));
   border-inline: 1px solid color-mix(in srgb, var(--bronze) 34%, transparent);
 }
 
@@ -105,7 +105,7 @@
   left: 5px;
   font-family: var(--mono);
   font-size: 0.58rem;
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
   color: color-mix(in srgb, var(--orange) 65%, var(--dim));
   opacity: 0.72;
 }
@@ -128,9 +128,8 @@
   top: -17px;
   font-family: var(--mono);
   font-size: 0.6rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  padding: 1px 6px;
+  letter-spacing: 0;
+  padding: var(--space-3xs) var(--space-xs);
   border-radius: 3px;
   background: color-mix(in srgb, var(--bg) 82%, transparent);
   border: 1px solid color-mix(in srgb, var(--bronze) 32%, transparent);
@@ -144,17 +143,15 @@
   left: 18px;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--space-xs);
   padding: 0.34rem 0.72rem;
   border-radius: 8px;
   background: color-mix(in srgb, var(--bg) 88%, transparent);
-  border: 1px solid color-mix(in srgb, var(--orange) 46%, var(--line-strong));
-  box-shadow: 0 8px 26px rgba(3, 4, 10, 0.28);
+  box-shadow: 0 8px 26px color-mix(in srgb, var(--tint-dark) 28%, transparent);
   backdrop-filter: blur(10px);
   font-family: var(--mono);
   font-size: 0.64rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--ink);
 }
 
@@ -185,7 +182,7 @@
    2. Linux Terminal Overlay — themed from the site tokens (Ctrl+` / neofetch / [data-open-cli])
    -------------------------------------------------------------------------- */
 .atelier-cli-dialog {
-  width: min(760px, calc(100vw - 24px));
+  width: min(760px, calc(100% - 24px));
   max-width: 760px;
   max-height: min(82vh, 660px);
   margin: auto;
@@ -194,7 +191,7 @@
   border-radius: 8px;
   background: var(--bg);
   color: var(--ink);
-  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 32px 80px color-mix(in srgb, var(--tint-dark) 50%, transparent);
   overflow: hidden;
   display: none;
   flex-direction: column;
@@ -207,12 +204,12 @@
 }
 
 .atelier-cli-dialog::backdrop {
-  background: rgba(31, 28, 24, 0.36);
+  background: color-mix(in srgb, var(--tint-dark) 36%, transparent);
   backdrop-filter: blur(6px);
 }
 
 :root[data-theme="night"] .atelier-cli-dialog::backdrop {
-  background: rgba(10, 9, 8, 0.72);
+  background: color-mix(in srgb, var(--tint-dark) 72%, transparent);
 }
 
 @keyframes atelier-cli-in {
@@ -230,7 +227,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: var(--space-sm);
   padding: 0.65rem 0.95rem;
   background: var(--surface);
   border-bottom: 1px solid var(--line);
@@ -255,7 +252,7 @@
 
 .atelier-cli-title {
   font-size: 0.72rem;
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
   color: var(--dim);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -283,7 +280,7 @@
 }
 
 .atelier-cli-body {
-  padding: 1rem 1.1rem;
+  padding: var(--space-md) 1.1rem;
   overflow-y: auto;
   flex: 1;
   min-height: 220px;
@@ -321,7 +318,7 @@
 .atelier-cli-spec-head {
   color: var(--miku);
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
   margin-bottom: 0.2rem;
 }
 
@@ -394,7 +391,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.38rem;
-  padding: 0.5rem 1.1rem;
+  padding: var(--space-xs) 1.1rem;
   border-top: 1px solid var(--line);
   background: var(--bg-alt);
 }
@@ -455,7 +452,7 @@
 @media (max-width: 600px) {
   .atelier-neofetch {
     grid-template-columns: 1fr;
-    gap: 0.75rem;
+    gap: var(--space-sm);
   }
   .atelier-cli-spec-row {
     grid-template-columns: 6.2rem minmax(0, 1fr);
@@ -465,7 +462,7 @@
 /* --------------------------------------------------------------------------
    3. Client GPU & Build Telemetry Pill (Shift+P or [data-toggle-hud])
    -------------------------------------------------------------------------- */
-.atelier-telemetry-hud {
+.js .atelier-telemetry-hud {
   position: fixed;
   left: 18px;
   bottom: 18px;
@@ -479,11 +476,11 @@
   border-radius: 8px;
   background: color-mix(in srgb, var(--surface) 90%, transparent);
   border: 1px solid var(--line-strong);
-  box-shadow: 0 14px 36px rgba(3, 4, 10, 0.34);
+  box-shadow: 0 14px 36px color-mix(in srgb, var(--tint-dark) 34%, transparent);
   backdrop-filter: blur(14px);
   font-family: var(--mono);
   font-size: 0.68rem;
-  letter-spacing: 0.05em;
+  letter-spacing: 0;
   color: var(--ink);
   opacity: 0;
   transform: translateY(12px);
@@ -492,7 +489,7 @@
   transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.2s linear;
 }
 
-.atelier-telemetry-hud.is-visible {
+.js .atelier-telemetry-hud.is-visible {
   opacity: 1;
   transform: translateY(0);
   pointer-events: auto;
@@ -517,7 +514,6 @@
 
 .atelier-hud-label {
   color: var(--dim);
-  text-transform: uppercase;
 }
 
 .atelier-hud-val {
@@ -549,7 +545,7 @@
 }
 
 @media (max-width: 590px) {
-  .atelier-telemetry-hud {
+  .js .atelier-telemetry-hud {
     left: 12px;
     right: 12px;
     bottom: 12px;
@@ -564,8 +560,8 @@
 }
 
 @keyframes atelier-vault-pulse {
-  0% { box-shadow: 0 0 0 0 rgba(196, 56, 31, 0.5); }
-  100% { box-shadow: 0 0 0 12px rgba(196, 56, 31, 0); }
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--pencil) 50%, transparent); }
+  100% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--pencil) 0%, transparent); }
 }
 
 .atelier-vault-list {
@@ -587,7 +583,7 @@
   background: color-mix(in srgb, var(--surface) 60%, transparent);
   font-family: var(--mono);
   font-size: 0.66rem;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
   color: var(--dim);
   transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
 }
@@ -631,7 +627,7 @@
 
 .atelier-sigil-state {
   font-size: 0.56rem;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
   opacity: 0.72;
 }
 
@@ -656,7 +652,7 @@
 /* --------------------------------------------------------------------------
    5. Velocity-Aware Editorial Crosshair Reticle (pointer: fine only)
    -------------------------------------------------------------------------- */
-.atelier-reticle {
+.js .atelier-reticle {
   position: fixed;
   left: 0;
   top: 0;
@@ -668,7 +664,7 @@
   user-select: none;
 }
 
-.atelier-reticle.is-visible {
+.js .atelier-reticle.is-visible {
   opacity: 1;
 }
 
@@ -678,33 +674,25 @@ body:has(dialog[open]) .atelier-reticle {
 
 .atelier-reticle-ring {
   position: relative;
-  width: 26px;
-  height: 26px;
-  margin-left: -13px;
-  margin-top: -13px;
+  width: 24px;
+  height: 24px;
+  margin-left: calc(-1 * var(--space-sm));
+  margin-top: calc(-1 * var(--space-sm));
   border-radius: 50%;
   border: 1px solid color-mix(in srgb, var(--orange) 68%, transparent);
   box-shadow: 0 0 14px color-mix(in srgb, var(--orange) 16%, transparent);
   transition:
-    width 0.18s cubic-bezier(0.22, 1, 0.36, 1),
-    height 0.18s cubic-bezier(0.22, 1, 0.36, 1),
-    margin 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.18s ease;
 }
 
-.atelier-reticle.has-target .atelier-reticle-ring {
-  width: 34px;
-  height: 34px;
-  margin-left: -17px;
-  margin-top: -17px;
+.js .atelier-reticle.has-target .atelier-reticle-ring {
+  transform: scale(1.42);
   border-color: var(--miku);
 }
 
-.atelier-reticle.is-pressed .atelier-reticle-ring {
-  width: 20px;
-  height: 20px;
-  margin-left: -10px;
-  margin-top: -10px;
+.js .atelier-reticle.is-pressed .atelier-reticle-ring {
+  transform: scale(.83);
   border-color: var(--bronze);
 }
 
@@ -744,7 +732,7 @@ body:has(dialog[open]) .atelier-reticle {
   box-shadow: 0 0 6px var(--orange);
 }
 
-.atelier-reticle-label {
+.js .atelier-reticle-label {
   position: absolute;
   left: 20px;
   top: -10px;
@@ -755,29 +743,28 @@ body:has(dialog[open]) .atelier-reticle {
   color: var(--ink);
   font-family: var(--mono);
   font-size: 0.58rem;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   white-space: nowrap;
   opacity: 0;
   transform: translateX(-4px);
   transition: opacity 0.16s ease, transform 0.16s ease;
 }
 
-.atelier-reticle.has-target .atelier-reticle-label {
+.js .atelier-reticle.has-target .atelier-reticle-label {
   opacity: 1;
   transform: translateX(0);
 }
 
 /* Hide reticle over coarse pointers, reduced motion, or print */
 @media (pointer: coarse), (hover: none), (prefers-reduced-motion: reduce) {
-  .atelier-reticle {
+  .js .atelier-reticle {
     display: none !important;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .atelier-prop-grid,
-  .atelier-telemetry-hud,
+  .js .atelier-prop-grid,
+  .js .atelier-telemetry-hud,
   .atelier-cli-dialog[open],
   [data-vault-badge].is-pulse {
     animation: none !important;
@@ -786,9 +773,9 @@ body:has(dialog[open]) .atelier-reticle {
 }
 
 @media print {
-  .atelier-prop-grid,
-  .atelier-telemetry-hud,
-  .atelier-reticle,
+  .js .atelier-prop-grid,
+  .js .atelier-telemetry-hud,
+  .js .atelier-reticle,
   .atelier-cli-dialog {
     display: none !important;
   }

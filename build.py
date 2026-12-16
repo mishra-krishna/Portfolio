@@ -86,13 +86,13 @@ def month(value):
 
 
 def when(lo, hi, running=False):
-    """'Sep 2025', 'Aug – Nov 2024', 'Mar 2025 – Feb 2026', 'Sep 2026 – now' from month indices."""
+    """'Sep 2025', 'Aug to Nov 2024', 'Mar 2025 to Feb 2026', 'Sep 2026 to now' from month indices."""
     name = lambda m, year=True: date(m//12, m%12+1, 1).strftime('%b %Y' if year else '%b')
     if running:
-        return f'{name(lo)} – now'
+        return f'{name(lo)} to now'
     if lo == hi:
         return name(lo)
-    return f'{name(lo, lo//12 != hi//12)} – {name(hi)}'
+    return f'{name(lo, lo//12 != hi//12)} to {name(hi)}'
 
 
 def trace(root):
@@ -175,6 +175,33 @@ def time_layout(groups, tools):
                 lanes=[(g["short"], 12 + 15 * i) for i, g in enumerate(groups)])
 
 
+def version_assets(stage):
+    """Add ?v=<content hash> to every CSS and JS reference, so a browser or Cloudflare never pairs new HTML
+    with a stylesheet or script cached from an older release (nginx sends no Cache-Control)."""
+    assets = stage/'assets'
+    digest = lambda path: hashlib.sha1(path.read_bytes()).hexdigest()[:10]
+    names = [p.relative_to(assets).as_posix() for p in assets.rglob('*') if p.suffix in {'.css', '.js'}]
+    alt = '|'.join(re.escape(n) for n in sorted(names, key=len, reverse=True))
+    # Stylesheets import and loaders fetch by relative name; the files they name must not name others in turn.
+    inner = re.compile(rf'''(?<=["'(])(?:\./)?({alt})(?=["')])''')
+    hashes = {n: digest(assets/n) for n in names}
+    rewritten = set()
+    for name in names:
+        path = assets/name
+        text = path.read_text()
+        new = inner.sub(lambda m: f'{m.group(0)}?v={hashes[m.group(1)]}', text)
+        if new != text:
+            path.write_text(new)
+            rewritten.add(name)
+    leaked = {m.group(1) for name in rewritten for m in inner.finditer((assets/name).read_text())} & rewritten
+    assert not leaked, f'versioned assets that version others in turn: {leaked}'
+    hashes.update({n: digest(assets/n) for n in rewritten})
+    page_ref = re.compile(rf'''(?<=["'])/assets/({alt})(?=["'])''')
+    for page in stage.rglob('*.html'):
+        text = page.read_text()
+        page.write_text(page_ref.sub(lambda m: f'{m.group(0)}?v={hashes[m.group(1)]}', text))
+
+
 def build(output=ROOT/'dist', feed_url=BLOG_URL+'feed/', pi=False):
     output = Path(output).resolve()
     if output.exists() and any(output.iterdir()) and not (output/'.portfolio-build').is_file():
@@ -235,6 +262,7 @@ def build(output=ROOT/'dist', feed_url=BLOG_URL+'feed/', pi=False):
             + ''.join(f'  <url><loc>{SITE_URL}{route}</loc></url>\n' for route in routes)
             + '</urlset>\n')
         (stage/'robots.txt').write_text(f'# Markdown copies of the work write-ups are listed at {SITE_URL}/llms.txt\nUser-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n')
+        version_assets(stage)
         if pi:
             for asset in stage.rglob('*'):
                 if asset.suffix not in {'.html', '.css', '.js', '.json', '.md', '.svg', '.txt', '.xml'}:

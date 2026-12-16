@@ -113,6 +113,14 @@
     }).observe(istEl);
   }
 
+  // The masthead carries the time in Bengaluru (IST, +05:30, no DST), to the minute.
+  const mastClock = document.querySelector('[data-mast-clock]');
+  if (mastClock) {
+    const updateMast = () => { mastClock.textContent = new Date(Date.now() + 19800000).toISOString().slice(11, 16); };
+    updateMast();
+    setInterval(updateMast, 15000);
+  }
+
   // The masthead and chapter link step aside while reading down.
   const mast = document.querySelector('.mast');
   const compact = window.matchMedia('(max-width:920px), (max-height:500px)');

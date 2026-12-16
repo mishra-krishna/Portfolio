@@ -2,7 +2,7 @@
 .interlude { position:relative; overflow:clip; }
 
 /* The hinge: a streamed sentence on an inverted band (ink ground, page-colour type). */
-.interlude-cut { background:var(--ink); color:var(--bg); padding-block:clamp(4rem,7vw,6rem); } /* the page's section rhythm (blog, Pi) */
+.interlude-cut { background:var(--ink); color:var(--bg); padding-block:clamp(var(--space-2xl),7vw,var(--space-3xl)); } /* the page's section rhythm (blog, Pi) */
 .cut-text { max-width:18ch; margin:0; font:400 clamp(2.6rem,6.4vw,6.6rem)/1.02 var(--serif); letter-spacing:-.035em; min-height:4.1em; }
 .cut-caret { display:inline-block; width:.07em; height:.82em; margin-left:.04em; vertical-align:-.08em; background:currentColor; }
 .interlude-cut.is-streaming .cut-caret { animation:cut-blink .9s steps(1) infinite; }
@@ -16,18 +16,18 @@
 
 /* Conway's Game of Life on a 50×25 dot grid; scroll picks the generation. The section is tall; the stage is pinned. */
 .interlude-life { height:135vh; background:var(--bg); }
-.life-pin { position:sticky; top:0; min-height:100vh; display:grid; align-items:center; padding-block:4rem; }
+.life-pin { position:sticky; top:var(--mast-h); min-height:100vh; display:grid; align-items:center; padding-block:var(--space-2xl); }
 .life-inner { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:clamp(2rem,5vw,5rem); align-items:center; }
 .life-count { grid-row:span 2; margin:0; font:400 clamp(5rem,15vw,15rem)/.82 var(--serif); letter-spacing:-.06em; font-variant-numeric:tabular-nums; }
 .life-count small { display:block; margin-top:1.2rem; font:400 1rem var(--sans); letter-spacing:0; color:var(--dim); }
-.life-grid { display:grid; grid-template-columns:repeat(50,1fr); gap:2px; }
+.life-grid { display:grid; grid-template-columns:repeat(50,1fr); gap:var(--space-3xs); }
 .life-grid i { aspect-ratio:1; border-radius:50%; background:var(--ink); opacity:.08; transition:opacity .12s ease-out; }
 .life-grid i.is-on { opacity:1; }
 .life-copy { margin:0; max-width:46ch; color:var(--dim); }
 @media (max-width:760px) {
   .interlude-life { height:auto; }
   .life-pin { position:static; min-height:0; padding-block:3.5rem; }
-  .life-inner { grid-template-columns:minmax(0,1fr); gap:1.5rem; }
+  .life-inner { grid-template-columns:minmax(0,1fr); gap:var(--space-lg); }
   .life-count { grid-row:auto; font-size:clamp(6rem,30vw,9rem); }
   .life-grid { gap:1px; }
 }
@@ -48,31 +48,30 @@
 /* Chapter numerals: the sections really are a sequence. */
 
 /* Header nav shows where you are. */
-.mast nav a[aria-current] { color:var(--ink); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.45em; }
 
 /* A quiet numeral rail in the left gutter, only where there is a gutter. */
-.chapter-rail { position:fixed; left:clamp(12px,2vw,32px); top:50%; transform:translateY(-50%); z-index:20; display:none; flex-direction:column; gap:.2rem; opacity:0; transition:opacity .2s ease-out; }
-.chapter-rail.is-visible { opacity:1; }
-.chapter-rail a { display:flex; align-items:center; gap:.6rem; min-height:32px; color:var(--dim); text-decoration:none; font:400 .875rem var(--serif); letter-spacing:.06em; }
-.chapter-rail a span { font:400 .75rem var(--sans); letter-spacing:0; opacity:0; transform:translateX(-4px); transition:opacity .15s ease-out, transform .15s ease-out; }
-.chapter-rail a[aria-current] { color:var(--ink); }
-.chapter-rail a[aria-current] span,.chapter-rail a:hover span,.chapter-rail a:focus-visible span { opacity:1; transform:none; }
-.chapter-rail a[aria-current] b::after { content:''; display:inline-block; width:14px; height:1px; margin-left:.5rem; vertical-align:middle; background:currentColor; }
-.chapter-rail b { font-weight:400; }
+.js .chapter-rail { position:fixed; left:clamp(12px,2vw,32px); top:50%; transform:translateY(-50%); z-index:20; display:none; flex-direction:column; gap:.2rem; opacity:0; transition:opacity .2s ease-out; }
+.js .chapter-rail.is-visible { opacity:1; }
+.js .chapter-rail a { display:flex; align-items:center; gap:.6rem; min-height:32px; color:var(--dim); text-decoration:none; font:400 .875rem var(--serif); letter-spacing:.06em; }
+.js .chapter-rail a span { font:400 .75rem var(--sans); letter-spacing:0; opacity:0; transform:translateX(-4px); transition:opacity .15s ease-out, transform .15s ease-out; }
+.js .chapter-rail a[aria-current] { color:var(--ink); }
+.js .chapter-rail a[aria-current] span,.js .chapter-rail a:hover span,.js .chapter-rail a:focus-visible span { opacity:1; transform:none; }
+.js .chapter-rail a[aria-current] b::after { content:''; display:inline-block; width:14px; height:1px; margin-left:var(--space-xs); vertical-align:middle; background:currentColor; }
+.js .chapter-rail b { font-weight:400; }
 @media (min-width:1500px) { .chapter-rail { display:flex; } }
 @media (prefers-reduced-motion:reduce) { .chapter-rail,.chapter-rail a span { transition:none; } }
 
 .medal-column { align-self:start; padding-top:2.4rem; }
 .medal-column .specimen-open { border-top:0; padding-top:0; }
-.chapter-next { display:none; }
+.js .chapter-next { display:none; }
 @media (max-width:920px) {
-  .chapter-next { position:fixed; left:50%; bottom:max(14px, env(safe-area-inset-bottom)); z-index:20; display:inline-flex; align-items:center; gap:.45rem; min-height:44px; padding:0 1rem; transform:translate(-50%, 8px); opacity:0; pointer-events:none; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:8px; color:var(--ink); text-decoration:none; font:400 .8125rem var(--sans); white-space:nowrap; transition:opacity .2s ease-out, transform .2s ease-out; }
-  .chapter-next.is-visible { opacity:1; transform:translate(-50%, 0); pointer-events:auto; }
-  .chapter-next.is-visible.is-tucked:not(:focus-visible),
-  .is-scrolling-down .chapter-next.is-visible:not(:focus-visible) { opacity:0; transform:translate(-50%, 8px); pointer-events:none; }
-  .chapter-next span { color:var(--dim); }
-  .chapter-next b { font:400 1rem/1 var(--serif); letter-spacing:.04em; }
-  .chapter-next i { font-style:normal; color:var(--orange); }
+  .js .chapter-next { position:fixed; left:50%; bottom:max(14px, env(safe-area-inset-bottom)); z-index:20; display:inline-flex; align-items:center; gap:.45rem; min-height:44px; padding:0 var(--space-md); transform:translate(-50%, 8px); opacity:0; pointer-events:none; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:8px; color:var(--ink); text-decoration:none; font:400 .8125rem var(--sans); white-space:nowrap; transition:opacity .2s ease-out, transform .2s ease-out; }
+  .js .chapter-next.is-visible { opacity:1; transform:translate(-50%, 0); pointer-events:auto; }
+  .js .chapter-next.is-visible.is-tucked:not(:focus-visible),
+  .js.is-scrolling-down .chapter-next.is-visible:not(:focus-visible) { opacity:0; transform:translate(-50%, 8px); pointer-events:none; }
+  .js .chapter-next span { color:var(--dim); }
+  .js .chapter-next b { font:400 1rem/1 var(--serif); letter-spacing:.04em; }
+  .js .chapter-next i { font-style:normal; color:var(--orange); }
 }
 @media (prefers-reduced-motion:reduce) { .chapter-next { transition:none; } }
 

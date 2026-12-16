@@ -7,7 +7,7 @@
     <div class="map-views" role="group" aria-label="Arrange tools by" hidden>
       <button type="button" data-view="meaning" aria-pressed="true">Meaning</button><button type="button" data-view="time" aria-pressed="false">Time</button>
     </div>
-    <p class="map-readout" aria-hidden="true">t-SNE · iter <b data-iter>{{ run.iters[-1] }}</b> · KL <b data-kl>{{ '%.2f'|format(run.kl[-1]) }}</b></p>
+    <p class="map-readout" aria-hidden="true"><span>t-SNE</span> <span>iter <b data-iter>{{ run.iters[-1] }}</b></span> <span>KL <b data-kl>{{ '%.2f'|format(run.kl[-1]) }}</b></span></p>
     <button type="button" class="map-replay" data-replay hidden>↻ Replay</button>
   </div>
   <div class="map-frame">

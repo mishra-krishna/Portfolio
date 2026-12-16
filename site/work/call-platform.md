@@ -4,6 +4,8 @@ title: Building AuditSail’s call auditing platform
 order: 1
 index: Auditing 2.5M call recordings
 category: Speech systems
+stat: "40+"
+stat_note: call centers
 summary: From the first recording to 40+ call centers and 2.5M+ recordings ingested at QwikGig.
 next: unfinished-audit
 skills: [sqs, assemblyai, redis]

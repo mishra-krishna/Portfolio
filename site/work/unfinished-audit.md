@@ -4,6 +4,8 @@ title: When an unfinished audit got a pass
 order: 2
 index: An unfinished audit that passed
 category: Model reliability
+stat: "6"
+stat_note: scorers swept for the same gap
 summary: When a model stopped mid-answer, the missing verdict could let an asset pass a compliance check.
 next: reading-the-same-ad
 skills: [llm-evaluation, pydantic]

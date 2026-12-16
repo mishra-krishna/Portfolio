@@ -9,10 +9,10 @@ colors:
   mint: "#8fe0b4"
   lemon: "#f6d64a"
   tab-ink: "#1d1960"
-  stock-lilac: "#dcd6f7"
+  stock-lilac: "#dad3f8"
   stock-news: "#f2f0ea"
-  stock-pink: "#f5c7bc"
-  stock-yellow: "#f2dc6b"
+  stock-pink: "#f6c4b8"
+  stock-yellow: "#f2da62"
   stock-lilac-night: "#211c4d"
   stock-news-night: "#14122b"
   stock-pink-night: "#2e1630"
@@ -89,19 +89,19 @@ rounded:
   dot: "50%"
   bar: "2px"
 spacing:
-  wrap: "min(1240px, 89%)"
-  gutter: "max(5.5vw, calc(50vw - 620px))"
+  container: "1440px"
+  gutter: "64px (24px on phones)"
+  card-radius: "14px"
+  control-radius: "8px"
   plate-section: "clamp(3.5rem, 8vw, 7rem)"
   tap: "44px"
 components:
-  button-solid:
-    backgroundColor: "{colors.red-pencil}"
-    textColor: "{colors.stock-news}"
-    rounded: "{rounded.pill}"
-    padding: ".66rem 1.2rem"
-  button-solid-hover:
+  button-primary:
     backgroundColor: "{colors.press-violet}"
     textColor: "{colors.stock-lilac}"
+    rounded: "{rounded.pill}"
+    height: "44px"
+    edge: "0 3px 0 {colors.red-pencil}"
   button-rule:
     textColor: "{colors.press-violet}"
     rounded: "{rounded.pill}"
@@ -109,10 +109,10 @@ components:
   button-rule-hover:
     backgroundColor: "{colors.press-violet}"
     textColor: "{colors.stock-lilac}"
-  cover-replay:
-    textColor: "{colors.press-violet}"
-    typography: "{typography.label}"
-    height: "44px"
+  desk-tile:
+    backgroundColor: "paper-2 of the stock"
+    rounded: "14px"
+    shadow: "6px 6px 0 ink at 88%"
   machine-tag:
     backgroundColor: "{colors.mint}"
     textColor: "{colors.tab-ink}"
@@ -142,7 +142,7 @@ Rejected, and not to return: the "Annotated Print" (warm cream, black plates, po
 - One ink (#29237f) on changing stocks: lilac, newsprint, pink, yellow and a full violet knockout.
 - The machine's colours clash on purpose: mint label tabs and boxes (#8fe0b4), lemon for doubt (#f6d64a), with dark tab type (#1d1960).
 - The person's colour is red pencil (#d23620) and the footer is a full red sheet.
-- Six credited archival plates. The cover bleeds off the right edge, the census plate off the left, the desk plate stands full height on the hinge.
+- Six credited archival plates. The cover bleeds off the right edge, the census plate opens the trace, the desk plate heads Off hours.
 - Flat print: colour fields and hairlines, no lift, no glow, no blend modes.
 
 ## Colors
@@ -157,11 +157,11 @@ Rejected, and not to return: the "Annotated Print" (warm cream, black plates, po
 ### Paper stocks (`data-paper`)
 | Stock | Day | Night | Where |
 |---|---|---|---|
-| lilac | #dcd6f7 | #211c4d | cover, contents, tools |
-| news | #f2f0ea | #14122b | trace, keyboard, shelf |
-| pink | #f5c7bc | #2e1630 | the hinge |
-| yellow | #f2dc6b | #24210f | the blog and the press |
-| knock | #29237f / ink #ece9ff | #2f2896 / ink #ece9ff | Life, the Pi |
+| lilac | #dad3f8 | #211c4d | cover, selected work, tools |
+| news | #f2f0ea | #14122b | the trace |
+| pink | #f6c4b8 | #2e1630 | Off hours: the desk |
+| yellow | #f2da62 | #24210f | the blog and the press |
+| knock | #29237f / ink #ece9ff | #2f2896 / ink #ece9ff | the case, Life |
 | red | #c2291b / ink #fbf1ea, pencil lemon | #8f2216 / ink #fbe9e2 | the turn in the trace (a nested sheet) |
 Footer: #c2291b red sheet with #fbf1ea type (#a3261a at night).
 
@@ -194,10 +194,10 @@ Footer: #c2291b red sheet with #fbf1ea type (#a3261a at night).
 
 ## Layout
 
-- Content column `.wrap`: min(1240px, 89%). Title cards go full bleed with a gutter of max(5.5vw, 50vw − 620px), 4vw on phones.
-- The cover uses a two-column poster above 900px and stacks the introduction above the switch-room crop on smaller screens.
-- The home page opens on lilac with the cover and selected work. The career trace follows on newsprint, starting with the census plate and including the red layoff sheet. Game of Life on violet leads into Tools on lilac, then the pink hinge, the yellow press and blog, the desk and shelf on newsprint, the Pi on violet, and the red back cover.
-- Plate sections pad clamp(3.5rem, 8vw, 7rem) (hinge) or clamp(3.5rem, 6vw, 5.5rem) (Pi). The hinge is a 1fr / 1.5fr grid, one column under 900px.
+- `.container`: 1440px max, 64px gutter (24px on phones); at 1920 the gutters grow and the grids do not. Tokens live in `site/assets/tokens.css`, the Floor base in `base.css`.
+- The cover (Ledge) holds the text in a 30rem column on the left; the switch-room plate bleeds off the right edge at every width. On phones the text comes first and the plate follows.
+- The home page reads in eight moves, the stock changing at mid-screen (`paper.js`): cover and selected work on lilac, one case pinned on violet, the trace on newsprint with the red layoff sheet, Life on violet, Tools on lilac, Off hours on pink, the blog on yellow, and the red letter that closes it.
+- Selected work is an index: number, title, the one real stat it carries (`stat` / `stat_note` in front matter; no stat, no column), category.
 - The sticky masthead uses solid paper. At 360–590px, the navigation fits on one row. Below 360px it wraps to two rows.
 - Breakpoints observed: 590, 620, 760, 900, 920, 1500px. Under 760px or on coarse pointers every control gets a 44px target; inline links get it through padding with negative margin.
 
@@ -211,7 +211,7 @@ Flat print. Depth comes from paper tones, hairlines, flat plate fields, the off-
 - Book-spine shading on the off-hours shelf (`inset 0 14px 0 -11px rgba(255,255,255,.22)`, mirrored, plus `6px 14px 26px rgba(0,0,0,.45)`): material simulation of books, not UI elevation.
 - `0 18px 40px rgba(0,0,0,.3)`: the toast only.
 
-**The No Lift Rule.** Cards and panels do not float. To separate something, change its ground or give it a hairline.
+**The Print Lift Rule.** Panels do not float on soft shadows. The desk tiles in Off hours, the case readout and the primary button sit on a hard print offset (`--shadow-print`, 6px 6px 0 of ink), the way a card sits on a desk. Nothing else lifts; elsewhere change the ground or give it a hairline.
 
 ## Shapes
 
@@ -225,7 +225,7 @@ Flat print. Depth comes from paper tones, hairlines, flat plate fields, the off-
 ## Components
 
 ### Plate (signature)
-A public-domain engraving processed by `scripts/ink_plate.py` into a one-ink mask and printed through `.plate-ink` (`--src`, `--ratio`, `--fit`, `--at`). Six ship: the 1893 switch-room (cover, bleeds right), the 1890 census counting machines (opens the work, bleeds left), Hevelius's 1687 *Orion* (faint behind the tools map), the man at his desk c. 1861 (hinge, full height, in red pencil), the 1833 press (blog), Bradbury's 1855 fern (behind the Pi). On phones the cover and census plates crop wider than the screen so the marked part stays big. `data-resolve` makes a plate arrive in stepped blocks (48, 26, 14, 7, 3px) before the engraving and its marks appear. Provenance in `notes/flair/plates.md`.
+A public-domain engraving processed by `scripts/ink_plate.py` into a one-ink mask and printed through `.plate-ink` (`--src`, `--ratio`, `--fit`, `--at`). Six ship: the 1893 switch-room (cover, bleeds right), the 1890 census counting machines (opens the trace), Hevelius's 1687 *Orion* (faint behind the tools map), the man at his desk c. 1861 (heads Off hours, in red pencil), the 1833 press (blog), Bradbury's 1855 fern (behind the Pi tile). On phones the cover and census plates crop wider than the screen so the marked part stays big. `data-resolve` makes a plate arrive in stepped blocks (48, 26, 14, 7, 3px) before the engraving and its marks appear. Provenance in `notes/flair/plates.md`.
 
 ### Machine marks and red pencil
 An SVG `.plate-marks` in the plate's own coordinates. Machine: `.mk-box` (solid 2.5px mint), `.mk-tag` (a mint tab sitting on the box, 20px Plex label in #1d1960; `.is-unsure` is lemon), `.mk-pixels` (the machine's low-resolution reading, generated by `scripts/pixel_patch.py`). Marks enter in `steps()`, never eased. Person: `.pencil` (red, round caps) and `.pencil-note` (Newsreader italic). The ring appears after the machine has read the room.
@@ -237,13 +237,22 @@ An SVG `.plate-marks` in the plate's own coordinates. Machine: `.mk-box` (solid 
 `.plate-cap`: a bold plate number, the title in Newsreader italic, then date, source and licence, and one line on what the machine did to it. Every plate has one.
 
 ### Buttons
-Pill-shaped and quiet. **Solid** (`.btn-solid`): red-pencil ground, paper text, 700; hover turns to ink. **Rule** (`.btn-rule`, `.lab-btn`): transparent with a strong hairline; hover fills with ink. **Replay** (`.cover-replay`) uses ink text with a red-pencil underline that turns wavy on hover. The button is 44px tall. Focus everywhere: 2px solid red pencil, 3px offset (cream inside the footer).
+One filled recipe on a page: **Primary** (`.btn-primary`, used by "Write to me" and "Check the circled call"): ink ground, paper text, a red-pencil edge under it; it springs (`--ease-spring`) when pressed. **Rule** (`.btn-rule`, `.lab-btn`): transparent with a strong hairline; hover fills with ink. 44px tall at least. Focus everywhere: 2px solid, 3px offset.
+
+### Scorer (signature)
+On a fine pointer, `journey.js` draws four mint corners and a tab around any `[data-score="label .97"]` element the pointer is over; under .6 it turns lemon. The desk plate carries no `data-score`: it is the one plate the scorer never labelled.
+
+### The case
+One trace moment flagged `case: true` in `trace.yaml` opens as a pinned case on violet: three `case_steps` scroll past a sticky readout that goes blank, then pass, then struck with "undetermined" in red pencil. The scoring sheet waits in a closed fold under it.
+
+### Off hours
+The keyboard, the shelf, the medal and the Pi are tiles on one 12-column desk under a streamed sentence. Their old ids (`#keyboard`, `#monograph`, `#node`) stay on the tiles.
 
 ### Title card, interludes, trace
-Each case study opens with a Newsreader title card and a hatched rule. The same hatching frames the keyboard and closes the footer. The scoring sheet carries the cover correction into the trace with a struck-out verdict, a pencil annotation, and a link to the write-up. Mint tabs carry span names and the compact moments stay on the same grid. The layoff turn is a full-bleed red sheet with large italic type and a shorter, text-sized layout on phones. After the trace, scrolling advances Game of Life on violet. The grid pins on wide screens and flows with the page on phones. The pink hinge pairs Plate 4 in red pencil with the streamed sentence.
+Each case study opens with a Newsreader title card and a hatched rule. The same hatching frames the keyboard and closes the footer. The scoring sheet carries the cover correction into the trace with a struck-out verdict, a pencil annotation, and a link to the write-up. Mint tabs carry span names and the compact moments stay on the same grid. The layoff turn is a full-bleed red sheet with large italic type and a shorter, text-sized layout on phones. After the trace, scrolling advances Game of Life on violet. The grid pins on wide screens and flows with the page on phones. Off hours opens with Plate 4 in red pencil beside the streamed sentence.
 
 ### Footer
-One red sheet (#c2291b) printed in #fbf1ea: the footer display line, link columns, the "Instruments & Craft" toy row and the vault counter.
+One red sheet (#c2291b) printed in #fbf1ea, set as a letter's close: the display line "Inference, Craft & Autonomy.", the signature with the katakana, the address and Bengaluru's local time, then the link columns, the "Instruments & Craft" toy row and the vault counter.
 
 ### Hidden layer
 Kept, per PRODUCT.md: the 3D keyboard with its SINGULARITY space-bar egg and paper-world colourways (sapphire, miku, porcelain), the 3D Pi on the violet knockout, all footer toys (terminal, proportion grid, telemetry, ex-libris pass, vault counter), the hidden terminal commands, and the once-per-visit katakana beat on the name (Noto Serif CJK in red pencil, 900ms). These reward digging and never block a skimmer.
@@ -265,6 +274,6 @@ Kept, per PRODUCT.md: the 3D keyboard with its SINGULARITY space-bar egg and pap
 - **Don't** use stock photos or AI-generated images; every picture is a credited public-domain or CC0 print.
 - **Don't** draw AI as a brain, robot, glowing orb or circuit face.
 - **Don't** put eyebrows or kickers above headings.
-- **Don't** float cards with drop shadows or use hard offset shadows.
+- **Don't** float cards on soft drop shadows; the hard print offset belongs to the desk tiles, the case readout and the primary button only.
 - **Don't** let faces synthesize italics (`font-synthesis-style:none`); Newsreader and Archivo ship real italics.
 - **Don't** use em dashes in visible copy.

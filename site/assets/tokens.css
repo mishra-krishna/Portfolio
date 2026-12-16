@@ -1,0 +1,100 @@
+@font-face { font-family:Newsreader; src:url('/assets/serif.woff2') format('woff2'); font-weight:200 800; font-display:swap; }
+@font-face { font-family:Newsreader; src:url('/assets/serif-italic.woff2') format('woff2'); font-weight:200 800; font-style:italic; font-display:swap; }
+@font-face { font-family:Text; src:url('/assets/text.woff2') format('woff2'); font-weight:100 900; font-stretch:62% 125%; font-display:swap; }
+@font-face { font-family:Text; src:url('/assets/text-italic.woff2') format('woff2'); font-weight:100 900; font-stretch:62% 125%; font-style:italic; font-display:swap; }
+@font-face { font-family:Plex; src:url('/assets/mono.woff2') format('woff2'); font-weight:400; font-display:swap; }
+@font-face { font-family:Plex; src:url('/assets/mono-500.woff2') format('woff2'); font-weight:500 700; font-display:swap; }
+
+@property --bg { syntax:'<color>'; inherits:true; initial-value:#f2f0ea; }
+@property --ink { syntax:'<color>'; inherits:true; initial-value:#29237f; }
+@property --pencil { syntax:'<color>'; inherits:true; initial-value:#d23620; }
+
+/* Tokens: the Hallmark scale, then the brand. One violet ink on changing paper stocks, the machine's marks in
+   mint and lemon, one red pencil. Every colour and face on the site resolves through this file. */
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2.5rem, 3.4vw + 1rem, 4.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --text-poster: clamp(5.5rem, 12.5vw, 13rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* declared spring posture: the pencil only */
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 96px; --section-gap: 120px; --section-gap-l: 144px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  --display-weight: 500; --radius-card: 14px; --radius-control: 8px; --radius-pill: 999px; --rule-hair: 1px; --tracking-display: -0.03em;
+
+  /* The brand's fixed inks. */
+  --mint: #8fe0b4;        /* the machine: label tabs, boxes, blocks */
+  --lemon: #f6d64a;       /* the machine, unsure */
+  --chip-ink: #1d1960;    /* type on the machine's tabs, in every theme */
+  --press-violet: #29237f;
+  --pencil-day: #d23620;
+  --red-paper: #c2291b;
+  --red-paper-night: #a3261a;
+  --strike-red: #a3291c;  /* the pencil's stroke through a printed verdict */
+  --paper-cream: #fbf1ea; /* type printed on the red stocks */
+  --paper-cream-2: #fbe2d8;
+  --tint-light: #fff;     /* mixed into a stock for raised sheets; never painted alone */
+  --tint-dark: #000;
+  --console-bg: #1f1c18; --console-ink: #eee4d1; --console-alert: #f3906f; /* the audit sheet's terminal readout */      /* mixed for shadows; never painted alone */
+  --bronze-hi: #725829; --bronze-lo: #2e2416; --bronze-ink: #ede3cc;
+  --plate-card-lilac: #dcd6f7; --plate-card-pink: #f5c7bc; --plate-card-yellow: #f2dc6b;
+  --book-animal-farm: #a63a26; --book-animal-farm-ink: #fbefe2;
+  --book-meditations: #1f3b2c; --book-meditations-ink: #e9e1cc;
+  --book-metamorphosis: #cbbfee; --book-metamorphosis-ink: #1f1c18;
+  --book-nineteen-eighty-four: #2a2622; --book-nineteen-eighty-four-ink: #efe5d0;
+  --book-the-prince: #e3b43a; --book-the-prince-ink: #1f1c18;
+  --grain-alpha: .05;
+  --shadow-print: 6px 6px 0 color-mix(in srgb, var(--ink) 88%, transparent); /* a hard offset, like a sheet laid on the desk */
+  --shadow-soft: 0 18px 40px color-mix(in srgb, var(--tint-dark) 28%, transparent);
+
+  --font-display: Newsreader, Georgia, ui-serif, serif;
+  --font-body: Text, Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: Plex, ui-monospace, "Liberation Mono", monospace; /* the machine's own type: span names, labels on tabs, code */
+  --serif: var(--font-display); --display: var(--font-display); --sans: var(--font-body); --mono: var(--font-outlier);
+  color-scheme: light;
+}
+
+/* Paper stocks. Each spread names its stock with data-paper; paper.js moves the stock onto <html> so the whole
+   page changes paper as you scroll. Without JS every spread paints its own. */
+:root,[data-paper="news"] { --bg:#f2f0ea; --ink:#29237f; --pencil:#d23620; }
+[data-paper="lilac"] { --bg:#dad3f8; --ink:#29237f; --pencil:#d23620; }
+[data-paper="pink"] { --bg:#f6c4b8; --ink:#29237f; --pencil:#c92e1a; }
+[data-paper="yellow"] { --bg:#f2da62; --ink:#29237f; --pencil:#c02c18; }
+[data-paper="red"] { --bg:var(--red-paper); --ink:var(--paper-cream); --pencil:var(--lemon); }
+[data-paper="knock"] { --bg:#29237f; --ink:#ece9ff; --pencil:#ff8a6b; }
+
+:root[data-theme="night"] { --grain-alpha:.04; color-scheme:dark; }
+:root[data-theme="night"],:is(:root[data-theme="night"][data-paper="news"],:root[data-theme="night"] [data-paper="news"]) { --bg:#14122b; --ink:#e3dfff; --pencil:#ff7a5e; }
+:is(:root[data-theme="night"][data-paper="lilac"],:root[data-theme="night"] [data-paper="lilac"]) { --bg:#211c4d; --ink:#e3dfff; --pencil:#ff7a5e; }
+:is(:root[data-theme="night"][data-paper="pink"],:root[data-theme="night"] [data-paper="pink"]) { --bg:#2e1630; --ink:#f6e3ff; --pencil:#ff7a5e; }
+:is(:root[data-theme="night"][data-paper="yellow"],:root[data-theme="night"] [data-paper="yellow"]) { --bg:#24210f; --ink:#f4edc4; --pencil:#ff7a5e; }
+:is(:root[data-theme="night"][data-paper="red"],:root[data-theme="night"] [data-paper="red"]) { --bg:#8f2216; --ink:#fbe9e2; --pencil:var(--lemon); }
+:is(:root[data-theme="night"][data-paper="knock"],:root[data-theme="night"] [data-paper="knock"]) { --bg:#2f2896; --ink:#ece9ff; --pencil:#ff8a6b; }
+
+/* Roles, recomputed wherever the stock changes. The --color-* names are Hallmark's; the short names are the
+   site's older ones, still read by the toys, the tool map and the subpages. */
+:root,[data-paper] {
+  --color-paper: var(--bg);
+  --color-paper-2: color-mix(in srgb, var(--bg) 70%, var(--tint-light));
+  --color-paper-3: color-mix(in srgb, var(--ink) 7%, var(--bg));
+  --color-ink: var(--ink);
+  --color-ink-2: color-mix(in srgb, var(--ink) 86%, var(--bg));
+  --color-muted: color-mix(in srgb, var(--ink) 74%, var(--bg));
+  --color-rule: color-mix(in srgb, var(--ink) 20%, var(--bg));
+  --color-rule-strong: color-mix(in srgb, var(--ink) 44%, var(--bg));
+  --color-accent: var(--pencil);
+  --color-accent-ink: var(--bg);
+  --color-accent-text: color-mix(in srgb, var(--pencil) 75%, var(--ink));
+  --color-focus: var(--pencil);
+  --color-error: var(--pencil);
+  --color-success: var(--ink);
+
+  --dim: var(--color-muted); --line: var(--color-rule); --line-strong: var(--color-rule-strong);
+  --surface: var(--color-paper-2); --surface-2: var(--color-paper-3); --bg-alt: var(--bg);
+  --accent: var(--pencil); --pencil-text: var(--color-accent-text); --danger: var(--pencil);
+  --live: var(--ink); --mark: var(--dim); --on-accent: var(--bg);
+  --orange: var(--accent); --miku: var(--live); --bronze: var(--mark);
+}
+:root[data-theme="night"] { --color-paper-2: color-mix(in srgb, var(--bg) 86%, var(--tint-light)); }

@@ -4,6 +4,8 @@ title: Reading the same ad once
 order: 3
 index: Reading the same ad once
 category: Multimodal AI
+stat: "$1.27 → $0.17"
+stat_note: per benchmark bundle
 summary: One benchmark bundle went from $1.27 to $0.17, with matching verdicts on 10 of 10 rules.
 next: redis-slots
 skills: [multimodal-models, llm-evaluation, google-gemini]
