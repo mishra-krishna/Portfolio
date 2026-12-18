@@ -189,7 +189,7 @@
       try {
         renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
       } catch {
-        const section = canvas.closest('section');
+        const section = canvas.closest('#keyboard, #node');
         delete section.dataset.kbdLoading;
         section.dataset.no3d = ''; // the probe passed but the renderer failed: same fallback as no WebGL
         return;
@@ -200,7 +200,7 @@
 
   const kbdCanvas = document.getElementById('kbd-3d-canvas');
   onMount(kbdCanvas, renderer => {
-    const section = kbdCanvas.closest('section');
+    const section = kbdCanvas.closest('#keyboard, #node');
     let contextLost = false;
     kbdCanvas.addEventListener('webglcontextlost', e => {
       e.preventDefault();

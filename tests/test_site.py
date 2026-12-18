@@ -258,6 +258,14 @@ class Portfolio(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'YYYY-MM'):
             trace(dict(id='r', start='2025-13', end='2025-12'))
 
+    def test_3d_ready_flag_lands_on_the_loading_element(self):
+        # The loader marks #keyboard/#node as loading; the renderer must clear the same element, or the canvas stays hidden.
+        loader = (ROOT/'site/assets/hardware-loader.js').read_text()
+        renderer = (ROOT/'site/assets/hardware-3d.js').read_text()
+        selector = re.search(r"querySelectorAll\('(#keyboard, #node)'\)", loader)[1]
+        self.assertNotIn("closest('section')", renderer)
+        self.assertEqual(renderer.count(f"closest('{selector}')"), 2)
+
 
 if __name__ == '__main__':
     unittest.main()
