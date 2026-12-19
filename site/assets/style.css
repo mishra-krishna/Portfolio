@@ -21,7 +21,12 @@
    Registered so the stock can cross-fade: paper.js moves the stock of the spread at mid-screen onto <html>. */
 
 /* With JS the stock lives on <html>, so the page changes paper at once. The footer keeps its own red. */
-:root.paper-flow main [data-paper] { --bg:inherit; --ink:inherit; --pencil:inherit; }
+:root.paper-flow:not(.is-stacked) main [data-paper] { --bg:inherit; --ink:inherit; --pencil:inherit; }
+/* paper.js, wide screens: each spread a sheet laid on the last. It holds once its foot meets the bottom of the screen. */
+:root.is-stacked .sheet > section { position:sticky; top:var(--hold, 0px); isolation:isolate; }
+:root.is-stacked .sheet:not(:last-child) { margin-bottom:-100vh; }
+:root.is-stacked .sheet:not(:last-child)::after { content:''; display:block; height:100vh; } /* the one screen it holds for */
+:root.is-stacked .sheet + .sheet > section { box-shadow:0 -1px 0 var(--color-rule-strong), 0 -28px 44px -24px rgb(16 12 48 / .45); }
 html { --mast-h:72px; scroll-padding-top:calc(var(--mast-h) + var(--space-md)); font-synthesis-style:none;
   transition:--bg .7s var(--ease-in-out), --ink .7s var(--ease-in-out), --pencil .7s var(--ease-in-out); }
 @media (prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth; } }

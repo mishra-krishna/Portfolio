@@ -134,7 +134,7 @@ components:
 
 A riso art book about the gap a classifier skips. It borrows from Better Images of AI (Nadia Piet's *Limits of Classification* most of all): old human pictures recoloured in one ink on a committed paper stock, and the machine shown only as its marks, loud and slightly wrong. The engineer is a proofreader with a red pencil who corrects the one call the machine got wrong.
 
-The page is one ink, press violet, printed on a sequence of paper stocks that change under the reader as each spread reaches the middle of the screen (`site/assets/paper.js`). Plates arrive the way the machine sees them, in coarse blocks that resolve into the engraving, and then the labels land.
+The page is one ink, press violet, printed on a sequence of paper stocks that change under the reader as each spread reaches the middle of the screen (`site/assets/paper.js`). Plates arrive the way the machine sees them, in coarse blocks that resolve into the engraving, and then the labels land. On screens wider than 760px each spread is a sheet laid on the last: it scrolls until its foot meets the bottom of the screen, holds there, and the next sheet slides over it with a soft shadow on its leading edge. Each sheet then prints its own stock, so the paper changes with the sheet edge, not a fade. A sheet holds for one screen only and then scrolls away underneath, so the films and canvases it covers stop. Phones and reduced motion keep the flat scroll and the mid-screen fade.
 
 Rejected, and not to return: the "Annotated Print" (warm cream, black plates, polite green marks: judged bland 2026-12-13), the "Living signal" look (cherry-black, neon acid lime, Anybody), and every AI-default dark-mode-with-glow palette.
 

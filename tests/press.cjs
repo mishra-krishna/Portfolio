@@ -52,4 +52,24 @@ assert.equal(w.document.querySelector('.case-budget').getAttribute('aria-hidden'
 // Reduced motion: the figures stay as set.
 const r = load({ reduced: true });
 assert.deepEqual([...r.document.querySelectorAll('.index-stat b')].map(b => b.textContent), ['40+', '6', '$1.27 → $0.17']);
+
+// Sheets: paper.js wraps each spread so it holds only until the next covers it; wide screens stack, phones and
+// reduced motion do not, and nothing is reordered or lost on the way.
+const paper = fs.readFileSync(path.join(root, 'site/assets/paper.js'), 'utf8');
+const stackAt = ({ wide, reduced }) => {
+  const { window } = new JSDOM(html, { runScripts: 'outside-only', pretendToBeVisual: true });
+  window.matchMedia = q => ({ matches: q.includes('reduce') ? reduced : q.includes('min-width') ? wide : false, addEventListener() {} });
+  window.IntersectionObserver = class { observe() {} disconnect() {} unobserve() {} };
+  window.eval(paper);
+  return window;
+};
+const ids = [...new JSDOM(html).window.document.querySelectorAll('main > section[data-paper]')].map(s => s.id || s.className);
+const wide = stackAt({ wide: true, reduced: false });
+assert.ok(wide.document.documentElement.classList.contains('is-stacked'));
+assert.deepEqual([...wide.document.querySelectorAll('main > .sheet > section')].map(s => s.id || s.className), ids);
+assert.equal(wide.document.querySelectorAll('main > .sheet').length, ids.length);
+assert.equal(stackAt({ wide: false, reduced: false }).document.documentElement.classList.contains('is-stacked'), false);
+const still = stackAt({ wide: true, reduced: true });
+assert.equal(still.document.documentElement.classList.contains('is-stacked'), false);
+assert.equal(still.document.querySelectorAll('.sheet').length, 0);
 console.log('press ok');

@@ -28,12 +28,16 @@
     else { next.href = '#' + n.id; next.innerHTML = `<span>Next section</span><b>${n.dataset.chapter}</b> ${n.dataset.chapterName} <i aria-hidden="true">↓</i>`; }
     next.classList.toggle('is-visible', !!n);
   };
-  // A zero-height band at mid-screen: whichever chapter overlaps it is current.
+  // A zero-height band at mid-screen: of the chapters overlapping it, the last in the page is current. When the
+  // spreads stack (paper.js) a covered sheet still overlaps the band, so "last" is the one on top.
+  const watched = contents ? [contents, ...chapters] : chapters;
+  const here = new Set();
   const io = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); else if (e.target.id === active) setActive(null); });
+    entries.forEach(e => e.isIntersecting ? here.add(e.target) : here.delete(e.target));
+    const top = watched.filter(c => here.has(c)).sort((a, b) => a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1).pop();
+    setActive(top ? top.id : null);
   }, { rootMargin: '-50% 0px -50% 0px' });
-  chapters.forEach(c => io.observe(c));
-  if (contents) io.observe(contents);
+  watched.forEach(c => io.observe(c));
   setActive(null);
   // The pill floats over the bottom of the screen; step aside while something tappable is there, or it eats the tap.
   const under = new Set();

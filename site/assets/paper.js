@@ -2,7 +2,13 @@
    1. Whichever spread holds the middle of the screen lends its paper stock to <html>; the registered colour
       properties in style.css cross-fade, so the whole page changes paper instead of cutting between bands.
    2. A plate marked data-resolve arrives as the machine read it, in coarse blocks, and steps up to the engraving.
-      Then the machine's marks land (the .is-read animations in style.css). */
+      Then the machine's marks land (the .is-read animations in style.css).
+   3. On wide screens each spread is a sheet laid on the last: it scrolls until its foot meets the bottom of the
+      screen, then holds (sticky, top = screen height minus its own), and the next sheet slides over it. Each sheet
+      prints its own stock then, so the change of paper is a sheet, not a fade. A sheet holds only inside its
+      .sheet wrapper, one screen taller than it: once covered it scrolls away underneath, so it leaves the screen and
+      its films and canvases stop, instead of staying stuck to the end of <main>. This script runs first of the
+      deferred ones, so the wrapping happens before anything else attaches. */
 (() => {
   const root = document.documentElement;
   const spreads = [...document.querySelectorAll('main [data-paper]')];
@@ -19,6 +25,18 @@
   }
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wide = matchMedia('(min-width: 761px)');
+  const sheets = [...document.querySelectorAll('main > section[data-paper]')];
+  if (sheets.length > 1 && !reduced) {
+    sheets.forEach(s => { const w = document.createElement('div'); w.className = 'sheet'; s.before(w); w.append(s); });
+    const hold = () => sheets.forEach(s => s.style.setProperty('--hold', `${Math.min(0, innerHeight - s.offsetHeight)}px`));
+    const stack = () => { root.classList.toggle('is-stacked', wide.matches); if (wide.matches) hold(); };
+    stack();
+    wide.addEventListener('change', stack);
+    addEventListener('resize', () => wide.matches && hold());
+    if ('ResizeObserver' in window) { const ro = new ResizeObserver(() => wide.matches && hold()); sheets.forEach(s => ro.observe(s)); } // a fold opening changes a sheet's height
+  }
+
   const plates = [...document.querySelectorAll('.plate-ink[data-resolve]')];
   plates.forEach(ink => {
     const fig = ink.closest('.plate');
