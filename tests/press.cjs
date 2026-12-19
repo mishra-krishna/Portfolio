@@ -73,8 +73,8 @@ const still = stackAt({ wide: true, reduced: true });
 assert.equal(still.document.documentElement.classList.contains('is-stacked'), false);
 assert.equal(still.document.querySelectorAll('.sheet').length, 0);
 
-// Press marks: every sheet, at every width and under reduced motion, carries one hidden set of proof marks, numbered
-// in page order and naming its stock.
+// Press marks: every sheet, at every width and under reduced motion, carries one hidden set of quiet proof marks,
+// crop ticks and a slug numbered in page order that names its stock.
 for (const win of [wide, still]) {
   const secs = [...win.document.querySelectorAll('main section[data-paper]')].filter(s => s.querySelector(':scope > .press-marks'));
   assert.equal(secs.length, ids.length);
@@ -83,7 +83,7 @@ for (const win of [wide, still]) {
     assert.equal(m.length, 1);
     assert.equal(m[0].getAttribute('aria-hidden'), 'true');
     assert.match(m[0].querySelector('.press-slug').textContent, new RegExp(`^sheet ${String(i + 1).padStart(2, '0')} of 0${ids.length} · [a-z]+ stock`));
-    assert.equal(m[0].querySelector('.press-no').textContent, String(i + 1).padStart(2, '0'));
+    assert.equal(m[0].querySelectorAll('.press-crop').length, 1);
   });
 }
 assert.match(wide.document.querySelector('#trace .press-slug').textContent, /newsprint stock/);
