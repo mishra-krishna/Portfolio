@@ -621,11 +621,13 @@ body::after { content:''; position:fixed; inset:0; z-index:70; pointer-events:no
   .index-cat { display:none; }
 }
 @media (max-width:60rem) {
-  .cover-stage { min-height:0; padding-block:var(--space-xl) 0; }
+  .cover-stage { grid-template-columns:minmax(0, 1fr); min-height:0; padding-block:var(--space-lg) 0; }
   .cover-text { order:1; }
   .plate.cover-plate { order:2; }
-  .cover-hi { margin-top:var(--space-xl); }
-  .cover h1 { font-size:clamp(4.4rem, 22vw, 9rem); margin-bottom:var(--space-md); }
+  .cover-thesis { max-width:none; font-size:clamp(1.9rem, 8.4vw, 2.8rem); }
+  .cover-actions { margin-top:var(--space-lg); row-gap:0; }
+  .cover-hi { margin:var(--space-xl) 0 var(--space-xs); padding-top:0; }
+  .cover h1 { font-size:clamp(4.4rem, 25vw, 9rem); margin-bottom:0; } /* name fills the width and stands on the plate, the mobile ledge */
   .plate.cover-plate { position:relative; inset:auto; width:auto; margin-inline:calc(var(--gutter) * -1); overflow:hidden; }
   .cover-plate .plate-art { height:auto; width:150%; } /* keep the correction in the crop with some of the length of the room */
   .cover-plate .plate-cap { position:static; max-width:none; margin:var(--space-md) var(--gutter) 0; box-shadow:none; padding:0; background:none; }
