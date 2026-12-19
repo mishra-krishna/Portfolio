@@ -9,6 +9,8 @@ stat_note: call centers
 summary: From the first recording to 40+ call centers and 2.5M+ recordings ingested at QwikGig.
 next: unfinished-audit
 skills: [sqs, assemblyai, redis]
+# The contact-sheet frame on the homepage: a frame from a public-domain film (notes/flair/films.md), the scorer's box [x, y, w, h] in its 640x480 space; the frame shows y 40-440, so keep the tab (30 above the box) below 40.
+sheet: {box: [140, 72, 290, 368], tag: "speech .98"}
 card:
   - Building AuditSail’s
   - big: call auditing

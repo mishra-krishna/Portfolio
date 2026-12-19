@@ -242,6 +242,9 @@ One filled recipe on a page: **Primary** (`.btn-primary`, used by "Write to me" 
 ### Films in the type
 The name on the cover and the footer words play muted public-domain loops inside their letters (films.js, sources in notes/flair/films.md): the film is printed in two tones of the word's own ink, the ink and a step three-quarters of the way to the paper, so the word keeps its colour and moves. The real text stays in the page with a clear fill; reduced motion, no canvas or a failed load leave it as set. Films play only on screen. The name carries fingers on a Linotype keyboard.
 
+### Work contact sheet
+The selected work is a 2×2 contact sheet (one column on phones). Each project is a frame from a public-domain film, printed as a one-ink plate at 16:10 on a paper-2 sheet with the print shadow, and read in like the other plates (`data-resolve`). The scorer boxes and tabs it from the work file's `sheet:` front matter. The pick, 01, is ringed in red grease pencil, as a photographer marks a contact sheet. The audit that passed carries the lemon (unsure) tab.
+
 ### Tallies
 The work index's figures count up once, over 900ms, the first time they are read; "$1.27 → $0.17" holds the before and counts the after down from it (press.js). A screen reader gets each figure whole.
 

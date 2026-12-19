@@ -7,6 +7,8 @@ category: Pipeline note
 summary: A shared pool of expiring slots kept independently scaling workers within one provider account’s limit.
 next: call-platform
 skills: [redis, lua, sqs]
+# The contact-sheet frame on the homepage: a frame from a public-domain film (notes/flair/films.md), the scorer's box [x, y, w, h] in its 640x480 space; the frame shows y 40-440, so keep the tab (30 above the box) below 40.
+sheet: {box: [300, 72, 330, 368], tag: "pool 500/500"}
 card:
   - How Redis kept
   - transcription within

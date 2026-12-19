@@ -9,6 +9,8 @@ stat_note: scorers swept for the same gap
 summary: When a model stopped mid-answer, the missing verdict could let an asset pass a compliance check.
 next: reading-the-same-ad
 skills: [llm-evaluation, pydantic]
+# The contact-sheet frame on the homepage: a frame from a public-domain film (notes/flair/films.md), the scorer's box [x, y, w, h] in its 640x480 space; the frame shows y 40-440, so keep the tab (30 above the box) below 40.
+sheet: {box: [80, 278, 360, 140], tag: "pass .58", unsure: true}
 card:
   - When an
   - unfinished audit

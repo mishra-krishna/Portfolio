@@ -9,6 +9,8 @@ stat_note: per benchmark bundle
 summary: One benchmark bundle went from $1.27 to $0.17, with matching verdicts on 10 of 10 rules.
 next: redis-slots
 skills: [multimodal-models, llm-evaluation, google-gemini]
+# The contact-sheet frame on the homepage: a frame from a public-domain film (notes/flair/films.md), the scorer's box [x, y, w, h] in its 640x480 space; the frame shows y 40-440, so keep the tab (30 above the box) below 40.
+sheet: {box: [210, 72, 400, 320], tag: "ad .97"}
 card:
   - Reading
   - the same ad

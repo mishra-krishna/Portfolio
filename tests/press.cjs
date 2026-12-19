@@ -31,6 +31,21 @@ assert.equal(tally('no number', 0.3), 'no number');
 assert.deepEqual([...w.document.querySelectorAll('.index-stat b .sr-only')].map(s => s.textContent), ['40+', '6', '$1.27 → $0.17']);
 assert.deepEqual([...w.document.querySelectorAll('.index-stat b [aria-hidden]')].map(s => s.textContent), ['0+', '0', '$1.27 → $1.27']);
 
+// The work is a contact sheet: every frame is a one-ink plate the scorer has boxed and tabbed; only the pick is in pencil.
+const frames = [...w.document.querySelectorAll('.index-entry')];
+assert.equal(frames.length, 4);
+frames.forEach(f => {
+  assert.match(f.querySelector('.sheet-plate .plate-ink').getAttribute('style'), /work-[a-z-]+\.webp/);
+  assert.ok(f.querySelector('.mk-box') && f.querySelector('.mk-tag text').textContent.trim(), 'boxed and tabbed');
+  assert.equal(f.querySelector('.sheet-plate').getAttribute('aria-hidden'), 'true');
+});
+assert.deepEqual(frames.map(f => !!f.querySelector('.sheet-pick')), [true, false, false, false]);
+assert.equal(frames[1].querySelector('.mk-box').classList.contains('is-unsure'), true, 'the audit that passed is the unsure one');
+for (const f of frames) {
+  const [x, y, , h] = ['x', 'y', 'width', 'height'].map(a => +f.querySelector('.mk-box').getAttribute(a));
+  assert.ok(y - 30 >= 40 && y + h <= 440, 'box and tab inside the 16:10 crop');
+}
+
 // The pinned case's budget meter is decoration; the readout text still says MAX_TOKENS.
 assert.equal(w.document.querySelector('.case-budget').getAttribute('aria-hidden'), 'true');
 
