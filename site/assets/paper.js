@@ -27,6 +27,16 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wide = matchMedia('(min-width: 761px)');
   const sheets = [...document.querySelectorAll('main > section[data-paper]')];
+  // 4. Every sheet carries the marks of a press proof: crop ticks outside its corners, a slug line along the top
+  //    (sheet number, stock, a tint ramp of its one ink, a registration target) and its number large behind the type.
+  const stock = { news: 'newsprint', knock: 'violet', lilac: 'lilac', pink: 'pink', yellow: 'yellow', red: 'red' };
+  const pad = n => String(n).padStart(2, '0');
+  sheets.forEach((s, i) => s.insertAdjacentHTML('afterbegin',
+    '<div class="press-marks" aria-hidden="true"><span class="press-crop"></span>' +
+    `<span class="press-slug"><span>sheet ${pad(i + 1)} of ${pad(sheets.length)} · ${stock[s.dataset.paper] || s.dataset.paper} stock</span>` +
+    '<span class="press-bar"><i></i><i></i><i></i><i></i></span>' +
+    '<svg class="press-reg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2.2"/><path d="M12 1v22M1 12h22"/></svg></span>' +
+    `<span class="press-no">${pad(i + 1)}</span></div>`));
   if (sheets.length > 1 && !reduced) {
     sheets.forEach(s => { const w = document.createElement('div'); w.className = 'sheet'; s.before(w); w.append(s); });
     const hold = () => sheets.forEach(s => s.style.setProperty('--hold', `${Math.min(0, innerHeight - s.offsetHeight)}px`));

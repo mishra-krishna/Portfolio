@@ -23,6 +23,22 @@
 /* With JS the stock lives on <html>, so the page changes paper at once. The footer keeps its own red. */
 :root.paper-flow:not(.is-stacked) main [data-paper] { --bg:inherit; --ink:inherit; --pencil:inherit; }
 /* paper.js, wide screens: each spread a sheet laid on the last. It holds once its foot meets the bottom of the screen. */
+/* paper.js: the marks of a press proof on every sheet. Crop ticks sit outside the corners, the slug line in the top
+   margin, the sheet number behind the type (z-index -1 inside the sheet's own stacking context). */
+:where(main section[data-paper]) { position:relative; isolation:isolate; }
+.press-marks { position:absolute; inset:0; z-index:-1; pointer-events:none; color:var(--color-ink); }
+.press-crop { position:absolute; inset:0; opacity:.55; --t:linear-gradient(currentColor, currentColor);
+  background:var(--t) left 0 top 24px / 16px 1px, var(--t) left 24px top 0 / 1px 16px, var(--t) right 0 top 24px / 16px 1px, var(--t) right 24px top 0 / 1px 16px,
+    var(--t) left 0 bottom 24px / 16px 1px, var(--t) left 24px bottom 0 / 1px 16px, var(--t) right 0 bottom 24px / 16px 1px, var(--t) right 24px bottom 0 / 1px 16px;
+  background-repeat:no-repeat; }
+.press-slug { position:absolute; top:5px; left:40px; right:40px; display:flex; align-items:center; gap:var(--space-sm); font:500 11px/14px var(--font-outlier); color:var(--color-muted); }
+.press-slug > span:first-child { margin-right:auto; }
+.press-bar { display:flex; }
+.press-bar i { width:12px; height:10px; background:var(--color-ink); }
+.press-bar i:nth-child(2) { opacity:.75; } .press-bar i:nth-child(3) { opacity:.5; } .press-bar i:nth-child(4) { opacity:.25; }
+#story :is(.press-bar,.press-reg) { display:none; } /* the cover plate bleeds under them */
+.press-reg { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:1; }
+.press-no { position:absolute; right:calc(var(--gutter) - .06em); bottom:28px; font:400 clamp(7rem, 15vw, 14rem)/.8 var(--font-display); font-variation-settings:'opsz' 72; letter-spacing:-.04em; font-variant-numeric:lining-nums; opacity:.08; }
 :root.is-stacked .sheet > section { position:sticky; top:var(--hold, 0px); isolation:isolate; }
 :root.is-stacked .sheet:not(:last-child) { margin-bottom:-100vh; }
 :root.is-stacked .sheet:not(:last-child)::after { content:''; display:block; height:100vh; } /* the one screen it holds for */
