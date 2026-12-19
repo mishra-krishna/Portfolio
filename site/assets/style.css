@@ -525,7 +525,11 @@ body::after { content:''; position:fixed; inset:0; z-index:70; pointer-events:no
 .foot-letter { display:grid; grid-template-columns:minmax(0, 8fr) minmax(0, 4fr); gap:var(--space-2xl); align-items:end; padding-bottom:var(--space-2xl); border-bottom:1px solid color-mix(in srgb, var(--foot-ink) 24%, transparent); }
 .foot-display { font:500 clamp(3rem, 8.4vw, 9rem)/.92 var(--font-display); font-variation-settings:'opsz' 72; letter-spacing:-.035em; text-wrap:balance; }
 .foot-display em { font-style:italic; font-weight:400; }
-.foot-display .pl { transition:font-weight .5s var(--ease-out); } /* press.js: easing back after the pointer leaves */
+/* films.js: a public-domain loop printed inside the word in two tones of its ink; the text stays, its fill goes clear. */
+[data-film] { position:relative; display:inline-block; }
+[data-film].is-filmed { -webkit-text-fill-color:transparent; }
+.film { position:absolute; pointer-events:none; }
+.film-source { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
 .foot-sign { display:grid; gap:var(--space-sm); padding-bottom:var(--space-xs); }
 .foot-name { display:flex; flex-wrap:wrap; align-items:baseline; gap:var(--space-sm); font:italic 400 clamp(2rem, 3vw, 2.8rem)/1 var(--font-display); }
 .foot-jp { font:400 var(--text-sm) var(--font-body); color:var(--foot-dim); }

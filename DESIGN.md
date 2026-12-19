@@ -239,6 +239,9 @@ An SVG `.plate-marks` in the plate's own coordinates. Machine: `.mk-box` (solid 
 ### Buttons
 One filled recipe on a page: **Primary** (`.btn-primary`, used by "Write to me" and "Check the circled call"): ink ground, paper text, a red-pencil edge under it; it springs (`--ease-spring`) when pressed. **Rule** (`.btn-rule`, `.lab-btn`): transparent with a strong hairline; hover fills with ink. 44px tall at least. Focus everywhere: 2px solid, 3px offset.
 
+### Films in the type
+The name on the cover and the footer words play muted public-domain loops inside their letters (films.js, sources in notes/flair/films.md): the film is printed in two tones of the word's own ink, the ink and a step three-quarters of the way to the paper, so the word keeps its colour and moves. The real text stays in the page with a clear fill; reduced motion, no canvas or a failed load leave it as set. Films play only on screen. The name carries fingers on a Linotype keyboard.
+
 ### Tallies
 The work index's figures count up once, over 900ms, the first time they are read; "$1.27 → $0.17" holds the before and counts the after down from it (press.js). A screen reader gets each figure whole.
 
@@ -255,7 +258,7 @@ The keyboard, the shelf, the medal and the Pi are tiles on one 12-column desk un
 Each case study opens with a Newsreader title card and a hatched rule. The same hatching frames the keyboard and closes the footer. The scoring sheet carries the cover correction into the trace with a struck-out verdict, a pencil annotation, and a link to the write-up. Mint tabs carry span names and the compact moments stay on the same grid. The layoff turn is a full-bleed red sheet with large italic type and a shorter, text-sized layout on phones. After the trace, scrolling advances Game of Life on violet. The grid pins on wide screens and flows with the page on phones. Off hours opens with Plate 4 in red pencil beside the streamed sentence.
 
 ### Footer
-One red sheet (#c2291b) printed in #fbf1ea, set as a letter's close: the display line "Inference, Craft & Autonomy.", the signature with the katakana, the address and Bengaluru's local time, then the link columns, the "Instruments & Craft" toy row and the vault counter. On a fine pointer the display line is type under pressure (press.js): letters within 220px of the pointer thicken toward 760 (the italic from 400) and ease back when it leaves. A screen reader gets the line once, whole.
+One red sheet (#c2291b) printed in #fbf1ea, set as a letter's close: the display line "Inference, Craft & Autonomy.", the signature with the katakana, the address and Bengaluru's local time, then the link columns, the "Instruments & Craft" toy row and the vault counter. Each word of the display line carries its own public-domain film (films.js): Inference a switchboard, Craft a rotary press, Autonomy Muybridge's horse; the & stays solid.
 
 ### Hidden layer
 Kept, per PRODUCT.md: the 3D keyboard with its SINGULARITY space-bar egg and paper-world colourways (sapphire, miku, porcelain), the 3D Pi on the violet knockout, all footer toys (terminal, proportion grid, telemetry, ex-libris pass, vault counter), the hidden terminal commands, and the once-per-visit katakana beat on the name (Noto Serif CJK in red pencil, 900ms). These reward digging and never block a skimmer.
