@@ -210,6 +210,13 @@ body::after { content:''; position:fixed; inset:0; z-index:70; pointer-events:no
 .case-fix { font:italic 500 clamp(2.4rem, 4.6vw, 4.6rem)/1 var(--font-display); color:var(--color-accent); transform-origin:left bottom; }
 .case .pencil-character { transition:opacity var(--dur-short) ease, transform var(--dur-long) var(--ease-spring); } /* the one character moment: the pencil's word lands with a spring */
 .case-fix span { margin-right:.15em; }
+/* The output budget: the machine's mint fill, stepped like its other marks, runs into the limit at step 1. */
+.case-budget { display:grid; grid-template-columns:auto minmax(0, 1fr) auto; align-items:center; gap:var(--space-sm); font:500 var(--text-xs)/1 var(--font-outlier); color:var(--color-muted); }
+.case-budget-bar { position:relative; height:.65rem; box-shadow:inset 0 0 0 1px var(--color-rule-strong); }
+.case-budget-bar i { position:absolute; inset:0; background:var(--mint); transform-origin:left; transition:transform 1.2s steps(12, end); }
+.case-budget-bar::after { content:''; position:absolute; right:-1px; top:-.4rem; bottom:-.4rem; width:3px; background:var(--color-accent); transition:background-color var(--dur-short) steps(1, end) 1.2s; }
+.js .case[data-step="0"] .case-budget-bar i { transform:scaleX(0); transition-duration:var(--dur-short); }
+.js .case[data-step="0"] .case-budget-bar::after { background:var(--color-muted); transition-delay:0s; }
 .case-readout figcaption { max-width:44ch; font:var(--text-md)/1.55 var(--font-body); color:var(--color-ink-2); }
 /* The steps, driven by journey.js through data-step on the section. */
 .js .case[data-step] .case-steps li { opacity:.32; }
@@ -518,6 +525,7 @@ body::after { content:''; position:fixed; inset:0; z-index:70; pointer-events:no
 .foot-letter { display:grid; grid-template-columns:minmax(0, 8fr) minmax(0, 4fr); gap:var(--space-2xl); align-items:end; padding-bottom:var(--space-2xl); border-bottom:1px solid color-mix(in srgb, var(--foot-ink) 24%, transparent); }
 .foot-display { font:500 clamp(3rem, 8.4vw, 9rem)/.92 var(--font-display); font-variation-settings:'opsz' 72; letter-spacing:-.035em; text-wrap:balance; }
 .foot-display em { font-style:italic; font-weight:400; }
+.foot-display .pl { transition:font-weight .5s var(--ease-out); } /* press.js: easing back after the pointer leaves */
 .foot-sign { display:grid; gap:var(--space-sm); padding-bottom:var(--space-xs); }
 .foot-name { display:flex; flex-wrap:wrap; align-items:baseline; gap:var(--space-sm); font:italic 400 clamp(2rem, 3vw, 2.8rem)/1 var(--font-display); }
 .foot-jp { font:400 var(--text-sm) var(--font-body); color:var(--foot-dim); }
@@ -694,6 +702,7 @@ body::after { content:''; position:fixed; inset:0; z-index:70; pointer-events:no
 @media (prefers-reduced-motion:reduce) {
   html { transition:none; }
   .scorer i,.scorer b,.case-pass,.case-fix,.case-steps li { transition:none; }
+  .case-budget-bar i,.case-budget-bar::after { transition:none; }
   .shelf-window { overflow-x:auto; }
 }
 @media print {

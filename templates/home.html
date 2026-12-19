@@ -70,6 +70,7 @@
     <div class="case-pin">
       <figure class="case-readout" data-score="verdict .99">
         {% set a, arrow, b = case.readout.partition(' → ') %}
+        <div class="case-budget" aria-hidden="true"><span>output</span><span class="case-budget-bar"><i></i></span><span>limit</span></div>
         <p class="case-line"><code class="case-reason">{{ a }}</code><span class="case-arrow" aria-hidden="true">→</span><span class="case-verdict"><span class="case-pass">{{ b }}</span><span class="case-fix pencil-character"><span aria-hidden="true">‸</span>{{ case.correction }}</span></span></p>
         <figcaption>{{ case.consequence }}</figcaption>
       </figure>

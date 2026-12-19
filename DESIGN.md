@@ -239,11 +239,14 @@ An SVG `.plate-marks` in the plate's own coordinates. Machine: `.mk-box` (solid 
 ### Buttons
 One filled recipe on a page: **Primary** (`.btn-primary`, used by "Write to me" and "Check the circled call"): ink ground, paper text, a red-pencil edge under it; it springs (`--ease-spring`) when pressed. **Rule** (`.btn-rule`, `.lab-btn`): transparent with a strong hairline; hover fills with ink. 44px tall at least. Focus everywhere: 2px solid, 3px offset.
 
+### Tallies
+The work index's figures count up once, over 900ms, the first time they are read; "$1.27 → $0.17" holds the before and counts the after down from it (press.js). A screen reader gets each figure whole.
+
 ### Scorer (signature)
 On a fine pointer, `journey.js` draws four mint corners and a tab around any `[data-score="label .97"]` element the pointer is over; under .6 it turns lemon. The desk plate carries no `data-score`: it is the one plate the scorer never labelled.
 
 ### The case
-One trace moment flagged `case: true` in `trace.yaml` opens as a pinned case on violet: three `case_steps` scroll past a sticky readout that goes blank, then pass, then struck with "undetermined" in red pencil. The scoring sheet waits in a closed fold under it.
+One trace moment flagged `case: true` in `trace.yaml` opens as a pinned case on violet: three `case_steps` scroll past a sticky readout that goes blank, then pass, then struck with "undetermined" in red pencil. The scoring sheet waits in a closed fold under it. Above the verdict, the output budget (`.case-budget`) is a mint bar that fills in 12 steps and runs into the limit at step 1; the limit tick turns red pencil once it is hit.
 
 ### Off hours
 The keyboard, the shelf, the medal and the Pi are tiles on one 12-column desk under a streamed sentence. Their old ids (`#keyboard`, `#monograph`, `#node`) stay on the tiles.
@@ -252,7 +255,7 @@ The keyboard, the shelf, the medal and the Pi are tiles on one 12-column desk un
 Each case study opens with a Newsreader title card and a hatched rule. The same hatching frames the keyboard and closes the footer. The scoring sheet carries the cover correction into the trace with a struck-out verdict, a pencil annotation, and a link to the write-up. Mint tabs carry span names and the compact moments stay on the same grid. The layoff turn is a full-bleed red sheet with large italic type and a shorter, text-sized layout on phones. After the trace, scrolling advances Game of Life on violet. The grid pins on wide screens and flows with the page on phones. Off hours opens with Plate 4 in red pencil beside the streamed sentence.
 
 ### Footer
-One red sheet (#c2291b) printed in #fbf1ea, set as a letter's close: the display line "Inference, Craft & Autonomy.", the signature with the katakana, the address and Bengaluru's local time, then the link columns, the "Instruments & Craft" toy row and the vault counter.
+One red sheet (#c2291b) printed in #fbf1ea, set as a letter's close: the display line "Inference, Craft & Autonomy.", the signature with the katakana, the address and Bengaluru's local time, then the link columns, the "Instruments & Craft" toy row and the vault counter. On a fine pointer the display line is type under pressure (press.js): letters within 220px of the pointer thicken toward 760 (the italic from 400) and ease back when it leaves. A screen reader gets the line once, whole.
 
 ### Hidden layer
 Kept, per PRODUCT.md: the 3D keyboard with its SINGULARITY space-bar egg and paper-world colourways (sapphire, miku, porcelain), the 3D Pi on the violet knockout, all footer toys (terminal, proportion grid, telemetry, ex-libris pass, vault counter), the hidden terminal commands, and the once-per-visit katakana beat on the name (Noto Serif CJK in red pencil, 900ms). These reward digging and never block a skimmer.
