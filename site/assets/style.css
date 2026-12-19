@@ -699,8 +699,10 @@ body::after { content:''; position:fixed; inset:0; z-index:70; pointer-events:no
   .index-list { grid-template-columns:minmax(0, 1fr); gap:var(--space-xl); }
   .index-entry { grid-template-areas:"plate plate" "no title" "no stat" "no cat"; grid-template-columns:auto minmax(0, 1fr); }
   .index-stat { align-items:flex-start; text-align:left; }
+  .index-stat small { max-width:none; }
   .off-index { grid-template-columns:minmax(0,1fr); }
   .desk-tile { padding:var(--space-lg); }
+  .fern-plate { top:auto; margin-top:var(--space-xl); } /* static position = top of the board canvas, so the roots hang under the board as on desktop, not behind the buttons */
   .kbd-meta-open { grid-template-columns:minmax(0,1fr) auto; }
   .kbd-lcd-inline { grid-column:1 / -1; grid-row:1; text-align:left; }
   .spec-table > div { grid-template-columns:1fr; gap:var(--space-2xs); }
